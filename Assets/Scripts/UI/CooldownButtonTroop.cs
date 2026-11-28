@@ -132,6 +132,12 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         _anim.SetBool("pressed", true);
     }
 
+    public void StartNotEnough()
+    {
+        _anim.SetBool("pressed", false);
+        StartCoroutine(NotEnoughButtonAnim());
+    }
+
 
     public void UpdateObserver(GameEvent<int> data)
     {
@@ -149,11 +155,15 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         {
             Debug.Log("Error");
             cooldownImage.fillAmount = 0f;
-            _anim.SetBool("pressed" , false);
-            StartCoroutine(NotEnoughButtonAnim());
+            
+         //  StartNotEnough();
             return;
         }
-        else if(data.logicEvent == LogicEvent.TROOP_PLACED)
+        
+        
+        
+        
+        if(data.logicEvent == LogicEvent.TROOP_PLACED)
         {
             switch (data.data)
             {
