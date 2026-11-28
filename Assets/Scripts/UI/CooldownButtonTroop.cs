@@ -89,6 +89,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         isOnCooldown = false;
         button.interactable = true;
 
+        _anim.SetBool("pressed", false);
 
         Debug.Log("FIN COOLDOWN");
     }
@@ -128,7 +129,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         if (isOnCooldown)
             return;
 
-        _anim.SetTrigger("pressed");
+        _anim.SetBool("pressed", true);
     }
 
 
