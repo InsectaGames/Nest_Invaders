@@ -149,7 +149,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         {
             Debug.Log("Error");
             cooldownImage.fillAmount = 0f;
-            _anim.ResetTrigger("pressed");
+            _anim.SetBool("pressed" , false);
             StartCoroutine(NotEnoughButtonAnim());
             return;
         }
