@@ -6,9 +6,8 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
 {
     [SerializeField] private Button[] buttons;
 
-    [Header("Control de invocación")]
-    [SerializeField, Min(0.05f)]
-    private float summonInputCooldown = 0.25f;
+    //[Header("Control de invocación")]
+    //[SerializeField, Min(0.05f)] private float summonInputCooldown = 0.25f;
 
     private bool[] isSummoning;
 
@@ -19,12 +18,9 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
 
     public void UIGenerateEntity(int id)
     {
-        if (id < 0 || id > buttons.Length || isSummoning[id])
+        if (id < 0 || id > buttons.Length || isSummoning[id]) return;
 
-
-
-            return;
-
+          
         StartCoroutine(SummonEntity(id));
     }
 
@@ -39,7 +35,9 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
 
         UpdateObservers(troopSummon);
 
-        yield return new WaitForSeconds(summonInputCooldown);
+        // yield return new WaitForSeconds(summonInputCooldown);
+
+        yield return null;
 
         isSummoning[id] = false;
 

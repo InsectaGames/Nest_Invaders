@@ -5,7 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 
-public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, ISubject<GameEvent<int>>
+public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubject<GameEvent<int>>
 {
     [Header("Configuración")]
     [SerializeField] private Button button;
@@ -140,6 +140,17 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, ISubject
     }
 
 
+
+
+    public void PressSucess()
+    {
+
+        PlayPressedAnimation();
+
+    }
+
+
+
     public void UpdateObserver(GameEvent<int> data)
     {
 
@@ -151,7 +162,9 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, ISubject
         if (LevelSession.SelectedLevel._tutorial && data.data == 1)
             UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, 0));
 
+    }
 
+/*
         if (data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES)
         {
             Debug.Log("Error");
@@ -188,7 +201,9 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, ISubject
             //_anim.ResetTrigger("not_enough_resources");
             PlayPressedAnimation();
         }
-    }
+
+       
+    } */
 
     #region OBSERVER
 

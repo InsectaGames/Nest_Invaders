@@ -531,7 +531,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 {
                     Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");
                  
-                    UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
+                    //UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
+
+
                     buttons[definition.ID].StartNotEnough();
                     return null;
                 }
@@ -550,7 +552,11 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 resources[leavesIndex].cantidad -= definition.recursos[0].cantidad;
 
                 UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHER_1, new ResourceSlot(Resource.FUNGUS, resources[leavesIndex].cantidad)));
+
                 UpdateObservers(new GameEvent<int>(LogicEvent.TROOP_PLACED, definition.ID));
+               
+                buttons[definition.ID].PressSucess();
+
                 Debug.Log($"Tropa aliada creada: {definition.Name}. Hojas restantes: {resources[leavesIndex].cantidad}");
             }
             else
