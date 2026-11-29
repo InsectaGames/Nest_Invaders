@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,10 +19,10 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
 
     public void UIGenerateEntity(int id)
     {
-        if (id < 0 || id >= buttons.Length)
-            return;
+        if (id < 0 || id > buttons.Length || isSummoning[id])
 
-        if (isSummoning[id])
+
+
             return;
 
         StartCoroutine(SummonEntity(id));
@@ -32,15 +31,19 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
     private IEnumerator SummonEntity(int id)
     {
         isSummoning[id] = true;
+        // buttons[id].interactable = false;
 
-        // Solicitar creación de tropa.
-        GameEvent<int> troopSummon =
-            new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
+        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.TROOP_PLACED, id);
+
+
 
         UpdateObservers(troopSummon);
 
         yield return new WaitForSeconds(summonInputCooldown);
 
         isSummoning[id] = false;
+
+        //if (buttons[id] != null)
+        //  buttons[id].interactable = true;
     }
 }

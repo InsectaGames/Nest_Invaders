@@ -532,7 +532,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                     Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");
                  
                     UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
-                  //  buttons[definition.ID].StartNotEnough();
+                    buttons[definition.ID].StartNotEnough();
                     return null;
                 }
             }
@@ -649,8 +649,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
     public void UpdateObserver(GameEvent<int> data)
     {
-        if (data.logicEvent == LogicEvent.SPAWN_TROOP_REQUEST &&
-            faction == Faction.ALLY)
+        if (data.logicEvent == LogicEvent.TROOP_PLACED && faction == Faction.ALLY)
         {
             SpawnUnit(data.data);
         }
