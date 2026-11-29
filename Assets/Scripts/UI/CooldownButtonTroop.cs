@@ -23,6 +23,9 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
 
+    private Coroutine notEnoughCoroutine;
+    private Coroutine cooldownCoroutine;
+
     private void Start()
     {
         _anim = GetComponent<Animator>();
@@ -95,14 +98,14 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
     }
 
 
+
     private IEnumerator NotEnoughButtonAnim()
     {
-        Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
-
+        Color textColor = new Color(1f, 155f / 255f, 155f / 255f);
 
         troopImg.color = Color.red;
         button.image.color = Color.red;
-        cost_text.color = text_color;
+        cost_text.color = textColor;
 
         float duration = 0.5f;
         float elapsedTime = 0f;
@@ -111,18 +114,22 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         {
             elapsedTime += Time.deltaTime;
 
-            troopImg.color = Color.Lerp(Color.red, Color.white, elapsedTime / duration);
-            button.image.color = Color.Lerp(Color.red, Color.white, elapsedTime / duration);
-            cost_text.color = Color.Lerp(text_color, Color.white, elapsedTime / duration);
+            float t = Mathf.Clamp01(elapsedTime / duration);
+
+            troopImg.color = Color.Lerp(Color.red, Color.white, t);
+            button.image.color = Color.Lerp(Color.red, Color.white, t);
+            cost_text.color = Color.Lerp(textColor, Color.white, t);
 
             yield return null;
         }
 
         troopImg.color = Color.white;
         button.image.color = Color.white;
-        cost_text.color =    Color.white;
-        yield return null;
+        cost_text.color = Color.white;
+
+        notEnoughCoroutine = null;
     }
+
 
     public void PlayPressedAnimation()
     {
@@ -132,39 +139,60 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         _anim.SetBool("pressed", true);
     }
 
+
     public void StartNotEnough()
     {
-        _anim.SetBool("pressed", false);
-        StartCoroutine(NotEnoughButtonAnim());
+        // Evitamos que el estado pressed interfiera con el feedback rojo.
+        if (_anim != null)
+            _anim.SetBool("pressed", false);
+
+        // Si ya existe una animación roja, la reiniciamos.
+        if (notEnoughCoroutine != null)
+            StopCoroutine(notEnoughCoroutine);
+
+        notEnoughCoroutine = StartCoroutine(NotEnoughButtonAnim());
     }
 
 
+    private void StartCooldown()
+    {
+        if (isOnCooldown)
+            return;
+
+        cooldownCoroutine = StartCoroutine(CooldownCoroutine());
+    }
+
     public void UpdateObserver(GameEvent<int> data)
     {
-
         Debug.Log("EVENTO RECIBIDO: " + data.logicEvent);
-        // Solo reaccionamos si el ID coincide con el botón.
+
         if (data.data != buttonID)
             return;
 
-        if (LevelSession.SelectedLevel._tutorial && data.data == 1)
-         UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, 0));
-
-
+        // CASO 1: NO HAY RECURSOS
         if (data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES)
         {
-            Debug.Log("Error");
+            Debug.Log("RECURSOS INSUFICIENTES");
+
             cooldownImage.fillAmount = 0f;
-            
-         //  StartNotEnough();
+
+            // Feedback visual rojo.
+            StartNotEnough();
+
             return;
         }
-        
-        
-        
-        
-        if(data.logicEvent == LogicEvent.TROOP_PLACED)
+
+        // CASO 2: TROPA CREADA CORRECTAMENTE
+        if (data.logicEvent == LogicEvent.TROOP_PLACED)
         {
+            // Tutorial: solo avanzar si la tropa se ha creado.
+            if (LevelSession.SelectedLevel._tutorial && data.data == 1)
+            {
+                UpdateObservers(
+                    new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, 0)
+                );
+            }
+
             switch (data.data)
             {
                 case 0:
@@ -184,13 +212,17 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
                     break;
             }
 
-            //_anim.ResetTrigger("not_enough_resources");
-            PlayPressedAnimation(); 
+            // Animación de pulsación correcta.
+            PlayPressedAnimation();
+
+            // Cooldown únicamente tras crear la tropa.
+            StartCooldown();
         }
     }
 
+
     #region OBSERVER
-    
+
     public void AddObserver(IObserver<GameEvent<int>> obs)
     {
         _observers.Add(obs);

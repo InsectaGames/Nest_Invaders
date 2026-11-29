@@ -649,7 +649,8 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
     public void UpdateObserver(GameEvent<int> data)
     {
-        if (data.logicEvent == LogicEvent.TROOP_PLACED && faction == Faction.ALLY)
+        if (data.logicEvent == LogicEvent.SPAWN_TROOP_REQUEST &&
+            faction == Faction.ALLY)
         {
             SpawnUnit(data.data);
         }

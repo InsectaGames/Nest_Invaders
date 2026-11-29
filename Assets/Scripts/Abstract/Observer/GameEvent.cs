@@ -3,6 +3,7 @@ public enum LogicEvent
     NULL,
     GAME_START,
     GAME_END,
+    SPAWN_TROOP_REQUEST,
     TROOP_PLACED,
     RESOURCE_GATHER_1,
     RESOURCE_GATHERED_1,
