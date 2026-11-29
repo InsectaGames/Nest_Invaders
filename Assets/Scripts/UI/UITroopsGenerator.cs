@@ -33,7 +33,7 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
         isSummoning[id] = true;
         // buttons[id].interactable = false;
 
-        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.TROOP_PLACED, id);
+        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
 
 
 
