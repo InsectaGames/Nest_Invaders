@@ -29,7 +29,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, ISubject
         _anim = GetComponent<Animator>();
         button = this.GetComponent<Button>();
 
-        GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
+        //GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
 
         if (LevelSession.SelectedLevel._tutorial)
             AddObserver(GameObject.FindGameObjectWithTag("tutorial").GetComponent<Tutorial_canvas>());
