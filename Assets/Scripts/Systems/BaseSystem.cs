@@ -532,7 +532,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                     Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");
                  
                     UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
-                    buttons[definition.ID].StartNotEnough();
+                  //  buttons[definition.ID].StartNotEnough();
                     return null;
                 }
             }
