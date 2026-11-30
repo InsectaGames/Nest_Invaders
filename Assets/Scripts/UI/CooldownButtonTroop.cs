@@ -65,7 +65,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
     {
         Debug.Log("INICIO COOLDOWN");
         isOnCooldown = true;
-        button.interactable = false;
+        //button.interactable = false;
 
         cooldownImage.gameObject.SetActive(true);
 

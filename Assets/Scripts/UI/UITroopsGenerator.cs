@@ -20,14 +20,16 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
     {
         if (id < 0 || id > buttons.Length || isSummoning[id]) return;
  
-        StartCoroutine(SummonEntity(id));
+        buttons[id].interactable = false;
+        StartCoroutine(SummonEntity(id));   
+        
+
     }
 
     private IEnumerator SummonEntity(int id)
     {
         isSummoning[id] = true;
-        // buttons[id].interactable = false;
-
+     
         GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
 
         UpdateObservers(troopSummon);
