@@ -84,7 +84,7 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     private void Start()
     {
         if (Instance != this) return;
-        
+
         CheckReferences();
     }
 
@@ -112,7 +112,7 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         {
             if (sfxSliderGO == null && go.CompareTag("SFX_Slider")) sfxSliderGO = go;
             if (musicSliderGO == null && go.CompareTag("Music_Slider")) musicSliderGO = go;
-            
+
             if (sfxSliderGO != null && musicSliderGO != null) break;
         }
 
@@ -169,20 +169,20 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         DayNightSystem dayNightSystem = FindFirstObjectByType<DayNightSystem>();
         UIMenuController uIMenuController = FindFirstObjectByType<UIMenuController>();
 
-        switch(SceneManager.GetActiveScene().name)
+        switch (SceneManager.GetActiveScene().name)
         {
             case "Main_arena":
-                if(dayNightSystem != null && !dayNightSystem.ContainsObserver(this))
+                if (dayNightSystem != null && !dayNightSystem.ContainsObserver(this))
                     dayNightSystem.AddObserver(this);
-            break;
+                break;
 
             default:
                 if (uIMenuController != null && !uIMenuController.ContainsObserver(this))
                     uIMenuController.AddObserver(this);
 
-                if(dayNightSystem != null && dayNightSystem.ContainsObserver(this))
+                if (dayNightSystem != null && dayNightSystem.ContainsObserver(this))
                     dayNightSystem.RemoveObserver(this);
-            break;
+                break;
         }
     }
 
@@ -242,17 +242,38 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
 
         currentDayTime = dayTime;
 
+        // Configurar las dos canciones.
         dayMusicSource.clip = dayClip;
         nightMusicSource.clip = nightClip;
 
+        dayMusicSource.loop = true;
+        nightMusicSource.loop = true;
+
+        dayMusicSource.playOnAwake = false;
+        nightMusicSource.playOnAwake = false;
+
+        // La canción nocturna SIEMPRE permanece al 100%.
+        nightMusicSource.volume = 1f;
+
+        // La canción diurna depende del ciclo actual.
         dayMusicSource.volume = dayTime == DayTime.DAY ? 1f : 0f;
-        nightMusicSource.volume = dayTime == DayTime.NIGHT ? 1f : 0f;
 
-        if (!dayMusicSource.isPlaying)
-            dayMusicSource.Play();
+        // Iniciar ambas canciones exactamente en el mismo instante.
+        if (!dayMusicSource.isPlaying && !nightMusicSource.isPlaying)
+        {
+            double startTime = AudioSettings.dspTime + 0.1;
 
-        if (!nightMusicSource.isPlaying)
-            nightMusicSource.Play();
+            dayMusicSource.PlayScheduled(startTime);
+            nightMusicSource.PlayScheduled(startTime);
+        }
+        else
+        {
+            if (!dayMusicSource.isPlaying)
+                dayMusicSource.Play();
+
+            if (!nightMusicSource.isPlaying)
+                nightMusicSource.Play();
+        }
     }
 
     private void CrossfadeDayNight(DayTime dayTime)
@@ -263,7 +284,10 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         currentDayTime = dayTime;
 
         if (musicFadeCoroutine != null)
+        {
             StopCoroutine(musicFadeCoroutine);
+            musicFadeCoroutine = null;
+        }
 
         musicFadeCoroutine = StartCoroutine(FadeDayNightMusic(dayTime));
     }
@@ -271,11 +295,7 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     private IEnumerator FadeDayNightMusic(DayTime dayTime)
     {
         float startDay = dayMusicSource.volume;
-        float startNight = nightMusicSource.volume;
-
         float targetDay = dayTime == DayTime.DAY ? 1f : 0f;
-        float targetNight = dayTime == DayTime.NIGHT ? 1f : 0f;
-
         float elapsed = 0f;
 
         while (elapsed < musicFadeDuration)
@@ -283,15 +303,14 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
             elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / musicFadeDuration);
 
+            // Transición progresiva de la música diurna.
             dayMusicSource.volume = Mathf.Lerp(startDay, targetDay, t);
-            nightMusicSource.volume = Mathf.Lerp(startNight, targetNight, t);
 
             yield return null;
         }
 
         dayMusicSource.volume = targetDay;
-        nightMusicSource.volume = targetNight;
-
+        nightMusicSource.volume = 1f;
         musicFadeCoroutine = null;
     }
 
@@ -358,12 +377,12 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         // Si se encuentra el sonido, se reproduce. Si no, salta error.
         if (audioClips.TryGetValue(clipName, out AudioClip clip))
         {
-            if(delay > 0.0f)
+            if (delay > 0.0f)
             {
                 // Si el delay no es nulo, se reproduce el audio al instante.
                 StartCoroutine(WaitAndPlaySound(clip, delay));
-            } 
-            else if(delay == 0.0f)
+            }
+            else if (delay == 0.0f)
             {
                 // En caso contrario, esperará el tiempo necesario.
                 audioSource.PlayOneShot(clip);
@@ -373,7 +392,7 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
                 // En caso de que sea negativo el delay, dará error.
                 Debug.LogWarning($"AudioManager: No se puede reproducir un audio con duración '{delay}'");
             }
-            
+
         }
         else
         {
@@ -390,8 +409,8 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     }
 
     // Método para comprobar si se reproduce la música de fondo.
-    public bool IsBackgroundMusicPlaying() =>  musicSource.isPlaying || dayMusicSource.isPlaying || nightMusicSource.isPlaying;
-    
+    public bool IsBackgroundMusicPlaying() => musicSource.isPlaying || dayMusicSource.isPlaying || nightMusicSource.isPlaying;
+
     // Método para iniciar la música de fondo.
     public void PlayBackgroundMusic(string musicName)
     {
@@ -415,10 +434,10 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         if (musicSource.isPlaying)
         {
             musicSource.Stop();
-            musicSource.clip = null; // Limpia el clip para evitar reinicios accidentales.
-
-            StopDayNightMusic();
+            musicSource.clip = null;
         }
+
+        StopDayNightMusic();
     }
 
     // Método para pausar la música de fondo.
