@@ -20,7 +20,6 @@ public struct TroopInstance
     public int id;
 }
 
-
 [System.Serializable]
 public class DebugTroopEntry
 {
@@ -74,6 +73,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
 
     public Faction GetFaction() => faction;
+    public HealthComponent GetHealth() => health;
 
     public int GetLeaves() => GetResourceAmount(Resource.FUNGUS);
     public int GetSticks() => GetResourceAmount(Resource.SPIDERWEBS);
@@ -533,7 +533,6 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                  
                     //UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
 
-
                     buttons[definition.ID].StartNotEnough();
                     return null;
                 }
@@ -684,8 +683,6 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
         Debug.Log($"Ahora tengo {resources[index].cantidad} del recurso " + resources[index].res);
     }
-
-  
 
     public void UpdateObservers(GameEvent<int> data)
     {

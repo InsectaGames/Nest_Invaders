@@ -19,8 +19,7 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
     public void UIGenerateEntity(int id)
     {
         if (id < 0 || id > buttons.Length || isSummoning[id]) return;
-
-          
+ 
         StartCoroutine(SummonEntity(id));
     }
 
@@ -30,8 +29,6 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
         // buttons[id].interactable = false;
 
         GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
-
-
 
         UpdateObservers(troopSummon);
 

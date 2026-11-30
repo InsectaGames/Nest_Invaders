@@ -7,13 +7,25 @@ public class RangedProjectile : MonoBehaviour
     [SerializeField, Min(0.1f)] private float lifetime = 5f;
 
     private ATroop attacker;
-    private ATroop target;
+    private ATroop troopTarget;
+    private BaseSystem baseTarget;
     private int damage;
 
     public void Initialize(ATroop attacker, ATroop target, int damage)
     {
         this.attacker = attacker;
-        this.target = target;
+        troopTarget = target;
+        baseTarget = null;
+        this.damage = damage;
+
+        Destroy(gameObject, lifetime);
+    }
+
+    public void Initialize(ATroop attacker, BaseSystem target, int damage)
+    {
+        this.attacker = attacker;
+        baseTarget = target;
+        troopTarget = null;
         this.damage = damage;
 
         Destroy(gameObject, lifetime);
@@ -21,13 +33,36 @@ public class RangedProjectile : MonoBehaviour
 
     private void Update()
     {
-        if (!CombatSystem.IsValidEnemy(attacker, target))
+        if (troopTarget != null)
         {
-            Destroy(gameObject);
+            if (!CombatSystem.IsValidEnemy(attacker, troopTarget))
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            MoveTowardsTarget(troopTarget.transform.position);
             return;
         }
 
-        Vector3 direction = target.transform.position - transform.position;
+        if (baseTarget != null)
+        {
+            if (baseTarget.IsDestroyed() || attacker.GetFaction() == baseTarget.GetFaction())
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            MoveTowardsTarget(baseTarget.transform.position);
+            return;
+        }
+
+        Destroy(gameObject);
+    }
+
+    private void MoveTowardsTarget(Vector3 targetPosition)
+    {
+        Vector3 direction = targetPosition - transform.position;
         float distance = direction.magnitude;
         float movement = speed * Time.deltaTime;
 
@@ -37,7 +72,7 @@ public class RangedProjectile : MonoBehaviour
             return;
         }
 
-        transform.position = Vector3.MoveTowards(transform.position, target.transform.position, movement);
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, movement);
 
         if (direction.sqrMagnitude > 0.001f)
         {
@@ -48,9 +83,21 @@ public class RangedProjectile : MonoBehaviour
 
     private void HitTarget()
     {
-        if (CombatSystem.IsValidEnemy(attacker, target))
+        if (troopTarget != null && CombatSystem.IsValidEnemy(attacker, troopTarget))
         {
-            HealthComponent health = target.GetHealth();
+            HealthComponent health = troopTarget.GetHealth();
+
+            if (health != null)
+            {
+                health.TakeDamage(damage);
+
+                if (health.IsDead())
+                    health.Die();
+            }
+        }
+        else if (baseTarget != null && !baseTarget.IsDestroyed() && attacker.GetFaction() != baseTarget.GetFaction())
+        {
+            HealthComponent health = baseTarget.GetHealth();
 
             if (health != null)
             {

@@ -29,7 +29,7 @@ MonoBehaviour:
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: -12.57, y: -4.68}
-  allyBaseHealth: 20
+  allyBaseHealth: 1200
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: -0.73, y: -7.61}
@@ -38,7 +38,7 @@ MonoBehaviour:
   enemyBases:
   - type: 0
     position: {x: 8.92, y: 5.72}
-    health: 20
+    health: 1200
     spawnInterval: 12
     minSpawnAmount: 1
     maxSpawnAmount: 2

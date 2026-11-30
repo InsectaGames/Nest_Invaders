@@ -15,6 +15,8 @@ public class UpdateVisuals : MonoBehaviour
 
     private Vector3 offset = new Vector3(-0.041f, 0.752f, 0f);
 
+    [SerializeField] private float flipThreshold = 0.1f;
+
     private bool initialized;
 
     private void Awake()
@@ -88,11 +90,15 @@ public class UpdateVisuals : MonoBehaviour
 
     private void FlipSprite34()
     {
-        if (nvm.destination.x > nvm.transform.position.x)
+        // Usar velocity.x refleja hacia dónde se mueve realmente el personaje en ese frame
+        float horizontalMovement = nvm.velocity.x;
+
+        // Solo cambia la orientación si supera el umbral; si está dentro de [-0.1, 0.1], conserva el valor anterior
+        if (horizontalMovement > flipThreshold)
         {
             spr.flipX = false;
         }
-        else if (nvm.destination.x < nvm.transform.position.x)
+        else if (horizontalMovement < -flipThreshold)
         {
             spr.flipX = true;
         }

@@ -243,6 +243,23 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         return null;
     }
 
+    public BaseSystem FindBaseSystem(Faction f)
+    {
+        if (bases == null)
+            return null;
+
+        foreach (BaseSystem baseSystem in bases)
+        {
+            if (baseSystem == null || baseSystem.IsDestroyed())
+                continue;
+
+            if (baseSystem.GetFaction() == f)
+                return baseSystem;
+        }
+
+        return null;
+    }
+
     public void SetTarget(Transform target)
     {
         if (target == null || agent == null || !agent.enabled)
@@ -304,6 +321,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
     #region TRIGGER Y EVENTOS
 
     // Cuando entra en el trigger de una base. Es un comportamiento común a todas las tropas.
+    /*
     private void OnTriggerEnter2D(Collider2D col)
     {
         if(sceneFaction == Faction.NEUTRAL)
@@ -331,6 +349,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
             ReturnToPool();
         }
     }
+    */
 
     // Comunicar recursos a los observadores de la tropa.
     public void SendResourceEvent(LogicEvent logicEvent, ResourceSlot resourceSlot) =>

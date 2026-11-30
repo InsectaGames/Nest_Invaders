@@ -34,7 +34,6 @@ public class CameraController : MonoBehaviour
             gameFlowController = FindFirstObjectByType<GameFlowController>();
     }
 
-
     private void Update()
     {
         if (gameFlowController != null && gameFlowController.GamePaused)

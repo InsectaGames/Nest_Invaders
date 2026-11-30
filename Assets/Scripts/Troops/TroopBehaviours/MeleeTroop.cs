@@ -20,6 +20,9 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     private bool isAttacking;
     private ATroop attackTarget;
 
+    private BaseSystem baseToAttack;
+    private BaseSystem baseAttackTarget;
+
     private float nextAttackTime = 0f;
     private float enemyStartTime;
     private float nextTargetUpdateTime;
@@ -50,6 +53,25 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         if (troop == null || troop.GetDefinition() == null)
             return;
 
+        if (baseToAttack != null)
+        {
+            if (baseToAttack.IsDestroyed())
+            {
+                baseToAttack = null;
+                baseAttackTarget = null;
+                returningToBase = false;
+                isAttacking = false;
+
+                _animator.SetBool(attackAnimation, false);
+                troop.SetMovementStopped(false);
+            }
+            else if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
+            {
+                HandleBaseAttack();
+                return;
+            }
+        }
+
         if (Time.time >= nextBossCheckTime)
         {
             nextBossCheckTime = Time.time + targetUpdateInterval;
@@ -68,7 +90,6 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         {
             enemyToAttack = null;
             troop.SetMovementStopped(false);
-            returningToBase = false;
 
             // Buscar un nuevo enemigo.
             ATroop closestEnemy = CombatSystem.FindClosestEnemy(troop, troop.GetDefinition().attackReach);
@@ -127,6 +148,9 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
         enemyStartTime = Time.time;
 
+        baseToAttack = null;
+        baseAttackTarget = null;
+
         enemyToAttack = null;
         nextAttackTime = 0f;
         nextTargetUpdateTime = 0f;
@@ -151,6 +175,9 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
     public void ResetBehaviour()
     {
+        baseToAttack = null;
+        baseAttackTarget = null;
+
         enemyToAttack = null;
         nextAttackTime = 0f;
         nextBossCheckTime = 0f;
@@ -218,17 +245,31 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
         Faction enemyFaction = troop.GetFaction() == Faction.ALLY ? Faction.ENEMY : Faction.ALLY;
 
-        Transform enemyBase = troop.FindBaseTransform(enemyFaction);
+        if (baseToAttack == null || baseToAttack.IsDestroyed())
+            baseToAttack = troop.FindBaseSystem(enemyFaction);
 
-        if (enemyBase != null)
+        if (baseToAttack == null)
         {
-            returningToBase = true;
-            troop.SetTarget(enemyBase);
+            Debug.LogWarning($"{name}: no se ha encontrado una base enemiga.");
+            return;
         }
-        else
-        {
-            Debug.LogWarning($"{name}: no se ha encontrado la base enemiga.");
-        }
+
+        returningToBase = true;
+        troop.SetMovementStopped(false);
+        troop.SetTarget(baseToAttack.transform);
+
+        nextTargetUpdateTime = Time.time + targetUpdateInterval;
+    }
+
+    private void HandleBaseAttack()
+    {
+        if (baseToAttack == null || baseToAttack.IsDestroyed())
+            return;
+
+        troop.SetMovementStopped(true);
+
+        if (Time.time >= nextAttackTime && !isAttacking)
+            AttackBase();
     }
 
     #endregion
@@ -249,9 +290,37 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         _animator.SetBool(attackAnimation, true);
     }
 
+    private void AttackBase()
+    {
+        if (isAttacking || baseToAttack == null || baseToAttack.IsDestroyed())
+            return;
+
+        isAttacking = true;
+        baseAttackTarget = baseToAttack;
+
+        nextAttackTime = Time.time + attackCooldown;
+
+        troop.SetMovementStopped(true);
+        _animator.SetBool(attackAnimation, true);
+    }
+
     public void ApplyAttackDamage()
     {
-        if (!isAttacking || !CombatSystem.IsValidEnemy(troop, attackTarget))
+        if (!isAttacking)
+            return;
+
+        // Ataque a una base.
+        if (baseAttackTarget != null)
+        {
+            if (baseAttackTarget.IsDestroyed() || !CombatSystem.CloseEnoughToAttack(troop, baseAttackTarget))
+                return;
+
+            CombatSystem.PerformAttack(troop, baseAttackTarget);
+            return;
+        }
+
+        // Ataque a otra tropa.
+        if (!CombatSystem.IsValidEnemy(troop, attackTarget))
             return;
 
         if (!CombatSystem.CloseEnoughToAttack(troop, attackTarget))
@@ -267,18 +336,23 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
                 troop.GambleForSticks(attackTarget.GetDefinition());
 
             targetHealth.Die();
-
             enemyToAttack = null;
         }
     }
 
     public void FinishAttackAnimation()
     {
+        bool wasAttackingBase = baseAttackTarget != null;
+
         isAttacking = false;
         attackTarget = null;
+        baseAttackTarget = null;
 
         if (_animator != null)
             _animator.SetBool(attackAnimation, false);
+
+        if (wasAttackingBase)
+            return;
 
         if (!HasValidTarget())
         {

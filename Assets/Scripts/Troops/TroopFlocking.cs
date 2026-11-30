@@ -61,11 +61,7 @@ public class TroopFlocking : MonoBehaviour
 
     private void Update()
     {
-        if (!initialized ||
-            agent == null ||
-            !agent.enabled ||
-            !agent.isOnNavMesh ||
-            agent.isStopped)
+        if (!initialized || agent == null || !agent.enabled || !agent.isOnNavMesh || agent.isStopped)
         {
             return;
         }
@@ -100,22 +96,12 @@ public class TroopFlocking : MonoBehaviour
             return;
         }
 
-        Vector2 correctedDestination =
-            (Vector2)originalDestination +
-            correction.normalized * correctionDistance;
+        Vector2 correctedDestination = (Vector2) originalDestination + correction.normalized * correctionDistance;
 
-        Vector3 desiredPosition = new Vector3(
-            correctedDestination.x,
-            correctedDestination.y,
-            originalDestination.z
-        );
+        Vector3 desiredPosition = new Vector3(correctedDestination.x, correctedDestination.y, originalDestination.z);
 
         // Asegurar que el nuevo destino pertenece al NavMesh.
-        if (NavMesh.SamplePosition(
-            desiredPosition,
-            out NavMeshHit hit,
-            correctionDistance + 1f,
-            agent.areaMask))
+        if (NavMesh.SamplePosition(desiredPosition, out NavMeshHit hit, correctionDistance + 1f, agent.areaMask))
         {
             agent.SetDestination(hit.position);
             lastAppliedDestination = hit.position;
@@ -124,11 +110,7 @@ public class TroopFlocking : MonoBehaviour
 
     private Vector2 CalculateCorrection()
     {
-        Collider2D[] neighbours = Physics2D.OverlapCircleAll(
-            transform.position,
-            neighbourRadius,
-            troopLayers
-        );
+        Collider2D[] neighbours = Physics2D.OverlapCircleAll(transform.position, neighbourRadius, troopLayers);
 
         Vector2 separation = Vector2.zero;
         Vector2 alignment = Vector2.zero;
@@ -154,13 +136,10 @@ public class TroopFlocking : MonoBehaviour
             NavMeshAgent otherAgent =
                 otherTroop.GetComponent<NavMeshAgent>();
 
-            if (otherAgent == null ||
-                !otherAgent.enabled ||
-                !otherAgent.isOnNavMesh)
+            if (otherAgent == null || !otherAgent.enabled || !otherAgent.isOnNavMesh)
                 continue;
 
-            Vector2 difference =
-                myPosition - (Vector2)otherTroop.transform.position;
+            Vector2 difference = myPosition - (Vector2)otherTroop.transform.position;
 
             float distance = difference.magnitude;
 
@@ -175,10 +154,7 @@ public class TroopFlocking : MonoBehaviour
                 separationCount++;
             }
 
-            alignment += new Vector2(
-                otherAgent.velocity.x,
-                otherAgent.velocity.y
-            );
+            alignment += new Vector2(otherAgent.velocity.x, otherAgent.velocity.y);
         }
 
         if (neighbourCount == 0)

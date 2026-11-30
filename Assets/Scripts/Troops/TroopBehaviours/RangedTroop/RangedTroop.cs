@@ -34,6 +34,8 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
     private NavMeshAgent agent;
 
     private ATroop currentTarget;
+    private BaseSystem baseToAttack;
+    private bool attackingBase;
     private ATroop dangerTarget;
 
     private float nextTargetUpdateTime;
@@ -62,6 +64,12 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
             return;
 
         UpdateSpriteVisuals();
+
+        if (attackingBase)
+        {
+            HandleBaseAttack();
+            return;
+        }
 
         // Actualizar periódicamente los objetivos.
         if (Time.time >= nextTargetUpdateTime)
@@ -137,6 +145,11 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
         currentTarget = null;
         dangerTarget = null;
 
+        baseToAttack = null;
+        attackingBase = false;
+        isShooting = false;
+        shootingTarget = null;
+
         nextTargetUpdateTime = 0f;
         nextAttackTime = 0f;
         nextRepositionTime = 0f;
@@ -157,6 +170,11 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
     {
         currentTarget = null;
         dangerTarget = null;
+
+        baseToAttack = null;
+        attackingBase = false;
+        isShooting = false;
+        shootingTarget = null;
 
         nextTargetUpdateTime = 0f;
         nextAttackTime = 0f;
@@ -201,6 +219,37 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
         }
     }
 
+    private void HandleBaseAttack()
+    {
+        if (baseToAttack == null || baseToAttack.IsDestroyed())
+        {
+            baseToAttack = null;
+            attackingBase = false;
+            returningToBase = false;
+            isShooting = false;
+            shootingTarget = null;
+
+            if (animator != null)
+                animator.ResetTrigger("shoot");
+
+            troop.SetMovementStopped(false);
+            return;
+        }
+
+        if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
+        {
+            troop.SetMovementStopped(true);
+
+            if (!isShooting && Time.time >= nextAttackTime)
+                StartShootingBase();
+        }
+        else
+        {
+            troop.SetMovementStopped(false);
+            troop.SetTarget(baseToAttack.transform);
+        }
+    }
+
     private void StartShooting()
     {
         if (isShooting || animator == null)
@@ -217,25 +266,52 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
         animator.SetTrigger("shoot");
     }
 
+    private void StartShootingBase()
+    {
+        if (isShooting || animator == null || baseToAttack == null)
+            return;
+
+        isShooting = true;
+        shootingTarget = null;
+
+        nextAttackTime = Time.time + attackCooldown;
+        animator.SetTrigger("shoot");
+    }
+
     public void ShootProjectile()
     {
         if (!isShooting || projectilePrefab == null || projectileSpawnPoint == null)
-            return;
-
-        if (!CombatSystem.IsValidEnemy(troop, shootingTarget))
             return;
 
         GameObject projectileObject = Instantiate(projectilePrefab, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
 
         RangedProjectile projectile = projectileObject.GetComponent<RangedProjectile>();
 
-        if (projectile != null)
+        if (projectile == null)
         {
-            projectile.Initialize(troop, shootingTarget, troop.GetDefinition().strength);
+            Destroy(projectileObject);
+            return;
+        }
+
+        if (attackingBase)
+        {
+            if (baseToAttack == null || baseToAttack.IsDestroyed())
+            {
+                Destroy(projectileObject);
+                return;
+            }
+
+            projectile.Initialize(troop, baseToAttack, troop.GetDefinition().strength);
         }
         else
         {
-            Destroy(projectileObject);
+            if (!CombatSystem.IsValidEnemy(troop, shootingTarget))
+            {
+                Destroy(projectileObject);
+                return;
+            }
+
+            projectile.Initialize(troop, shootingTarget, troop.GetDefinition().strength);
         }
     }
 
@@ -342,14 +418,15 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
 
         Faction enemyFaction = troop.GetFaction() == Faction.ALLY ? Faction.ENEMY : Faction.ALLY;
 
-        Transform enemyBase = troop.FindBaseTransform(enemyFaction);
+        baseToAttack = troop.FindBaseSystem(enemyFaction);
 
-        if (enemyBase != null)
-        {
-            returningToBase = true;
-            troop.SetMovementStopped(false);
-            troop.SetTarget(enemyBase);
-        }
+        if (baseToAttack == null)
+            return;
+
+        returningToBase = true;
+        attackingBase = true;
+        troop.SetMovementStopped(false);
+        troop.SetTarget(baseToAttack.transform);
     }
 
     #endregion

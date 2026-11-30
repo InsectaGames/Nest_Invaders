@@ -4,10 +4,8 @@ public class CallGameFlow : MonoBehaviour
 {
     [SerializeField] private GameFlowController gfc;
     
-
-   public void OnCreditsEnded()
+    public void OnCreditsEnded()
     {
         gfc.ReturnToMenu();
-
     }
 }

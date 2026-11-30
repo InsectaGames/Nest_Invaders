@@ -14,6 +14,22 @@ public class CombatSystem
         ApplyDamage(target.gameObject, attacker.GetDefinition().strength);
     }
 
+    public static void PerformAttack(ATroop attacker, BaseSystem target)
+    {
+        if (attacker == null || target == null || target.IsDestroyed())
+            return;
+
+        if (attacker.GetFaction() == target.GetFaction())
+            return;
+
+        HealthComponent health = target.GetHealth();
+
+        if (health == null || health.IsDead())
+            return;
+
+        health.TakeDamage(attacker.GetDefinition().strength);
+    }
+
     // Aplicar el daño.
     private static void ApplyDamage(GameObject obj, int damage = 0)
     {
@@ -74,6 +90,20 @@ public class CombatSystem
         }
 
         return sqrDistance <= attackReachSqr;
+    }
+
+    public static bool CloseEnoughToAttack(ATroop attacker, BaseSystem target)
+    {
+        if (attacker == null || target == null || target.IsDestroyed())
+            return false;
+
+        if (attacker.GetDefinition() == null || attacker.GetFaction() == target.GetFaction())
+            return false;
+
+        float attackReach = attacker.GetDefinition().attackReach;
+        float sqrDistance = (target.transform.position - attacker.transform.position).sqrMagnitude;
+
+        return sqrDistance <= attackReach * attackReach;
     }
 
     // Buscar la tropa enemiga más cercana dentro del radio de detección.

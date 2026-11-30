@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
@@ -29,10 +28,10 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         _anim = GetComponent<Animator>();
         button = this.GetComponent<Button>();
 
-        //GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
+        // GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
 
         if (LevelSession.SelectedLevel._tutorial)
-            AddObserver(GameObject.FindGameObjectWithTag("tutorial").GetComponent<Tutorial_canvas>());
+            AddObserver(FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include).GetComponent<Tutorial_canvas>());
 
         GameObject[] _go = GameObject.FindGameObjectsWithTag("Base");
 
@@ -64,7 +63,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
     private IEnumerator CooldownCoroutine()
     {
-
         Debug.Log("INICIO COOLDOWN");
         isOnCooldown = true;
         button.interactable = false;
@@ -99,7 +97,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
     private IEnumerator NotEnoughButtonAnim()
     {
         Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
-
 
         troopImg.color = Color.red;
         button.image.color = Color.red;
@@ -139,29 +136,18 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         StartCoroutine(NotEnoughButtonAnim());
     }
 
-
-
-
-    public void PressSucess()
-    {
-
-        PlayPressedAnimation();
-
-    }
-
-
+    public void PressSucess() => PlayPressedAnimation();
 
     public void UpdateObserver(GameEvent<int> data)
     {
-
         Debug.Log("EVENTO RECIBIDO: " + data.logicEvent);
-        // Solo reaccionamos si el ID coincide con el botón.
+
+        // Solo se reacciona si el ID coincide con el botón.
         if (data.data != buttonID)
             return;
 
         if (LevelSession.SelectedLevel._tutorial && data.data == 1)
             UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, 0));
-
     }
 
 /*
@@ -170,12 +156,9 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
             Debug.Log("Error");
             cooldownImage.fillAmount = 0f;
 
-            //  StartNotEnough();
+            // StartNotEnough();
             return;
         }
-
-
-
 
         if (data.logicEvent == LogicEvent.TROOP_PLACED)
         {
@@ -201,8 +184,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
             //_anim.ResetTrigger("not_enough_resources");
             PlayPressedAnimation();
         }
-
-       
     } */
 
     #region OBSERVER

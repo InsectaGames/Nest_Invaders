@@ -16,7 +16,7 @@ public class UIMenuController : ASubject<GameEvent<string>> , ISubject<GameEvent
         if (SceneManager.GetActiveScene().name == "Main_arena")
         {
            if(LevelSession.SelectedLevel._tutorial)
-            AddObserver(GameObject.FindGameObjectWithTag("tutorial").GetComponent<Tutorial_canvas>());
+            AddObserver(FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include).GetComponent<Tutorial_canvas>());
         }
     }
 

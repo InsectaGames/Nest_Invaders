@@ -28,7 +28,7 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
 
     private float WaitedTime = 0f;
 
-    private Transform enemyBase;
+    private BaseSystem baseToAttack;
     private bool attackingBase;
 
     private Transform gatherPoint;
@@ -94,6 +94,7 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
             agent = GetComponent<NavMeshAgent>();
 
         currentTarget = null;
+        baseToAttack = null;
 
         nextTargetUpdateTime = 0f;
         nextAttackTime = 0f;
@@ -119,7 +120,7 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         WaitedTime = 0f;
         nextWanderTime = 0f;
 
-        enemyBase = null;
+        baseToAttack = null;
         attackingBase = false;
 
         if (troop != null)
@@ -136,16 +137,8 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
 
     private void FindEnemyBase()
     {
-        BaseSystem[] bases = FindObjectsByType<BaseSystem>(FindObjectsSortMode.None);
-
-        foreach (BaseSystem baseSystem in bases)
-        {
-            if (baseSystem.GetFaction() == Faction.ALLY)
-            {
-                enemyBase = baseSystem.transform;
-                return;
-            }
-        }
+        Faction enemyFaction = troop.GetFaction() == Faction.ALLY ? Faction.ENEMY : Faction.ALLY;
+        baseToAttack = troop.FindBaseSystem(enemyFaction);
     }
 
     #endregion
@@ -296,18 +289,32 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
 
     private void AttackBase()
     {
-        if (enemyBase == null)
+        if (baseToAttack == null || baseToAttack.IsDestroyed())
         {
+            baseToAttack = null;
             FindEnemyBase();
 
-            if (enemyBase == null)
+            if (baseToAttack == null)
                 return;
         }
 
-        troop.SetMovementStopped(false);
+        if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
+        {
+            troop.SetMovementStopped(true);
 
-        if (!agent.hasPath || agent.destination != enemyBase.position)
-            agent.SetDestination(enemyBase.position);
+            if (Time.time >= nextAttackTime)
+            {
+                CombatSystem.PerformAttack(troop, baseToAttack);
+                nextAttackTime = Time.time + attackCooldown;
+            }
+        }
+        else
+        {
+            troop.SetMovementStopped(false);
+
+            if (!agent.hasPath || (agent.destination - baseToAttack.transform.position).sqrMagnitude > 0.1f)
+                troop.SetTarget(baseToAttack.transform);
+        }
     }
 
     #endregion
