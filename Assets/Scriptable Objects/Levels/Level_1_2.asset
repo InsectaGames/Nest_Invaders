@@ -66,15 +66,12 @@ MonoBehaviour:
     pos: {x: -14.84, y: 3.94}
   - obsType: 8
     pos: {x: -10.46, y: 9.39}
-  AllyBaseLocation: {x: -9.93, y: 4.26}
-  EnemyBaseLocation: {x: 12.96, y: 5.93}
-  GatherPointLocation: {x: -1.26, y: -6.31}
-  hasSpecialBase: 0
-  SpecialBaseLocation: {x: 0, y: 0}
+  AllyBaseLocation: {x: -9.99, y: 4.36}
+  GatherPointLocation: {x: -1.2, y: -6.28}
   enemyBase: {fileID: 4358978796533573320, guid: a52b9479d369c4b4badde94a0d1fc21d, type: 3}
   enemyBases:
   - type: 0
-    position: {x: 8.92, y: 5.72}
+    position: {x: 12.78221, y: 5.984345}
     health: 1200
     spawnInterval: 12
     minSpawnAmount: 1

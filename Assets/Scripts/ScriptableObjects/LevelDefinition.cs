@@ -85,11 +85,9 @@ public class LevelDefinition : ScriptableObject
 
     [Header("Obstáculos")]
     public Obstacle[] obstacles;
-    public Vector2 AllyBaseLocation ;
-    public Vector2 EnemyBaseLocation;
+    public Vector2 AllyBaseLocation;
     public Vector2 GatherPointLocation;
-    public bool hasSpecialBase;
-    public Vector2 SpecialBaseLocation;
+  
 
     [Header("Bases enemigas")]
     public GameObject enemyBase;

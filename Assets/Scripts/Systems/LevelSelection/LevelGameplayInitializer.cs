@@ -39,8 +39,8 @@ public class LevelGameplayInitializer : MonoBehaviour
         if (gameFlowController == null)
             Debug.LogError("LevelGameplayInitializer: No se ha encontrado GameFlowController.", this);
 
-        Vector2 allyPosition = GetRandomPosition(level.allyBasePositions, allyBaseSpawnPoint);
-        Vector2 resourceAreaPosition = GetRandomPosition(level.resourceAreaPositions, resourceAreaSpawnPoint);
+        Vector2 allyPosition = level.AllyBaseLocation;
+        Vector2 resourceAreaPosition = level.GatherPointLocation;
 
         EnemyBaseDefinition[] enemyDefinitions = GetEnemyBaseDefinitions(level);
         Vector2 enemyPosition = enemyDefinitions[0].position;
