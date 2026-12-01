@@ -64,6 +64,10 @@ MonoBehaviour:
     pos: {x: 12.37, y: -7.49}
   - obsType: 1
     pos: {x: 1.2, y: -7.34}
+  AllyBaseLocation: {x: -9.57, y: 2.22}
+  EnemyBaseLocation: {x: 8.85, y: 4.7}
+  GatherPointLocation: {x: -3.88, y: -4.14}
+  SpecialBaseLocation: {x: 0, y: 0}
   enemyBase: {fileID: 4358978796533573320, guid: a52b9479d369c4b4badde94a0d1fc21d, type: 3}
   enemyBases:
   - type: 0
