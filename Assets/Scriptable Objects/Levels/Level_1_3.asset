@@ -33,7 +33,35 @@ MonoBehaviour:
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: 0, y: 5.69}
-  obstacles: []
+  obstacles:
+  - obsType: 16
+    pos: {x: -5.14, y: -2.48}
+  - obsType: 11
+    pos: {x: -1.12, y: 0.35}
+  - obsType: 3
+    pos: {x: -13.43, y: -5.44}
+  - obsType: 5
+    pos: {x: -13.59, y: 4.4}
+  - obsType: 7
+    pos: {x: -10.74, y: 8.63}
+  - obsType: 8
+    pos: {x: -7.35, y: 10.23}
+  - obsType: 6
+    pos: {x: 6.19, y: -2.8}
+  - obsType: 10
+    pos: {x: 10.62, y: -4.42}
+  - obsType: 1
+    pos: {x: 4.61, y: -7.18}
+  - obsType: 0
+    pos: {x: 6.65, y: -5.14}
+  - obsType: 2
+    pos: {x: -3.9, y: -9.47}
+  - obsType: 15
+    pos: {x: -3.47, y: -8.16}
+  - obsType: 4
+    pos: {x: -3.07, y: 7.02}
+  - obsType: 12
+    pos: {x: -11.53, y: -0.15}
   enemyBase: {fileID: 4358978796533573320, guid: a52b9479d369c4b4badde94a0d1fc21d, type: 3}
   enemyBases:
   - type: 0
@@ -42,9 +70,6 @@ MonoBehaviour:
     spawnInterval: 16
     minSpawnAmount: 1
     maxSpawnAmount: 2
-  enemyBasePositions:
-  - {x: -5.24, y: -7.12}
-  enemyBaseHealth: 20
   chanceToSpawnMore: 30
   enemyTroops:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}

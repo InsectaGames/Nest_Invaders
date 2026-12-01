@@ -33,7 +33,41 @@ MonoBehaviour:
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: -6.39, y: -5.93}
-  obstacles: []
+  obstacles:
+  - obsType: 4
+    pos: {x: -0.28, y: -3.26}
+  - obsType: 7
+    pos: {x: 5.74, y: -6.89}
+  - obsType: 1
+    pos: {x: 7.46, y: -4.12}
+  - obsType: 13
+    pos: {x: 11.53, y: 0.39}
+  - obsType: 12
+    pos: {x: 12.81, y: 1.29}
+  - obsType: 16
+    pos: {x: 15.46, y: 5.42}
+  - obsType: 6
+    pos: {x: 4.56, y: 7.2}
+  - obsType: 14
+    pos: {x: 5.76, y: 0.9}
+  - obsType: 0
+    pos: {x: -0.09, y: 2.22}
+  - obsType: 8
+    pos: {x: -5.38, y: -0.52}
+  - obsType: 3
+    pos: {x: -11.49, y: 5.73}
+  - obsType: 2
+    pos: {x: -4.04, y: 4.47}
+  - obsType: 11
+    pos: {x: -17.16, y: -1.83}
+  - obsType: 5
+    pos: {x: -9.73, y: 1.27}
+  - obsType: 15
+    pos: {x: -16.11, y: 4.31}
+  - obsType: 9
+    pos: {x: -9.38, y: -6.41}
+  - obsType: 10
+    pos: {x: -2.72, y: -6.6}
   enemyBase: {fileID: 4358978796533573320, guid: a52b9479d369c4b4badde94a0d1fc21d, type: 3}
   enemyBases:
   - type: 0
