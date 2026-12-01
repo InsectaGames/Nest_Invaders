@@ -130,7 +130,7 @@ public class HealthComponent : MonoBehaviour
 
     }
 
-    public bool IsDead() => Health == 0;
+    public bool IsDead() => Health <= 0;
 
     public void Die()
     {
