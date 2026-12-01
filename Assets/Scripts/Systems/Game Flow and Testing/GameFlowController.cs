@@ -111,11 +111,11 @@ public class GameFlowController : MonoBehaviour
 
     public void RestartLevel()
     {
+        Time.timeScale = 1f;
+        gamePaused = false;
+
         if (GameTestMode.IsBehaviourTestScene)
         {
-            Time.timeScale = 1f;
-            gamePaused = false;
-
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             return;
         }
@@ -126,10 +126,7 @@ public class GameFlowController : MonoBehaviour
             ReturnToLevelSelection();
             return;
         }
-
-        Time.timeScale = 1f;
-        gamePaused = false;
-
+        
         SetSceneChange(gameplayScene);
     }
 
@@ -248,6 +245,9 @@ public class GameFlowController : MonoBehaviour
 
         // SceneManager.LoadScene(victoryScene, LoadSceneMode.Additive);
         // ReturnToLevelSelection();
+        Time.timeScale = 0f;
+        gamePaused = true;
+
         vic_anim.gameObject.SetActive(true);
         vic_anim.SetTrigger("trigger_victory");
     }
@@ -261,11 +261,12 @@ public class GameFlowController : MonoBehaviour
             return;
         }
 
-        Time.timeScale = 1f;
-        gamePaused = false;
+        Time.timeScale = 0f;
+        gamePaused = true;
 
-            // SceneManager.LoadScene(defeatScene , LoadSceneMode.Additive);
-       def_anim.SetTrigger("trigger_defeat");
+        // SceneManager.LoadScene(defeatScene, LoadSceneMode.Additive);
+        def_anim.gameObject.SetActive(true);
+        def_anim.SetTrigger("trigger_defeat");
       
     }
 

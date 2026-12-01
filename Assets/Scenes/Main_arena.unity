@@ -3952,8 +3952,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 686ff1d8ceb14434e8ad64f41c5b89af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  limiteInferior: {x: -18.5, y: -10}
-  limiteSuperior: {x: 18.5, y: 10}
+  limiteInferior: {x: -20.8, y: -12.4}
+  limiteSuperior: {x: 20.8, y: 12.4}
   keyboardSpeed: 6
   mouseDragSpeed: 0.02
   zoomMinimo: 2
@@ -5501,7 +5501,7 @@ PrefabInstance:
       objectReference: {fileID: -1564963981683614496, guid: 8972b537b0d50dc4ba13acd60eabff59, type: 3}
     - target: {fileID: 6148888313420318171, guid: b9eda667e033bbb4fa5001c621a8fe5d, type: 3}
       propertyPath: m_fontSize
-      value: 24.45
+      value: 24.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11358,10 +11358,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Defeat
       objectReference: {fileID: 0}
-    - target: {fileID: 1736080079974395144, guid: a63400218e775fa438d27167210d4f24, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2314108568560280115, guid: a63400218e775fa438d27167210d4f24, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -11467,10 +11463,6 @@ PrefabInstance:
     - target: {fileID: 1529304821406679981, guid: d94b92176b719f54097683889943fe9d, type: 3}
       propertyPath: m_Name
       value: Victory
-      objectReference: {fileID: 0}
-    - target: {fileID: 1529304821406679981, guid: d94b92176b719f54097683889943fe9d, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2633872142605084663, guid: d94b92176b719f54097683889943fe9d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

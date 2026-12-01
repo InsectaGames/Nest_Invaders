@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,6 +8,8 @@ public class HealthComponent : MonoBehaviour
     public int Health { get; private set; }
     public int MaxHealth { get; private set; }
     public GameObject obj { get; private set; }
+
+    public event Action<int> OnDamageTaken;
 
     [SerializeField] private GameObject canv_health;
 
@@ -60,6 +63,11 @@ public class HealthComponent : MonoBehaviour
 
     public void TakeDamage(int amount = 1)
     {
+        if (Health <= 0 || amount <= 0)
+            return;
+
+        OnDamageTaken?.Invoke(amount);
+        
         int result = Health - amount;
         Health = (result < 0) ? 0 : result;
 

@@ -40,6 +40,15 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private SpriteRenderer effectRenderer;
 
+    [Header("Apariencia de bases enemigas")]
+    [SerializeField] private Sprite normalBaseSprite;
+    [SerializeField] private Sprite specialBaseSprite;
+
+    [SerializeField] private Color normalFallbackTint = Color.white;
+    [SerializeField] private Color specialFallbackTint = new Color(1f, 0.5f, 0.2f);
+
+    private Sprite defaultBaseSprite;
+
     [Header("Recursos")]
     [SerializeField] private ResourceSlot[] resources;
     [SerializeField] private int[] maxResources;
@@ -61,6 +70,16 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     private Coroutine enemySpawnCoroutine;
 
     private bool destructionHandled = false;
+
+    [Header("Producción bajo ataque")]
+    [SerializeField, Min(1f)] private float attackProductionMultiplier = 2f;
+    [SerializeField, Min(0.1f)] private float attackedRecoveryDuration = 3f;
+
+    private float attackedTimer;
+
+    private bool IsUnderAttack => attackedTimer > 0f;
+
+    private float ProductionMultiplier => IsUnderAttack ? attackProductionMultiplier : 1f;
 
     [Header("Debug - Invocación de tropas")]
     [SerializeField] private bool enableDebugTroopSpawning = true;
@@ -98,6 +117,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
     private void Awake()
     {
+        if (spriteRenderer != null)
+            defaultBaseSprite = spriteRenderer.sprite;
+        
         if (faction == Faction.ALLY && !GameTestMode.IsBehaviourTestScene)
             ApplyInitialResources();
     }
@@ -111,7 +133,12 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
         health = GetComponent<HealthComponent>();
 
+        if (health != null)
+            health.OnDamageTaken += HandleDamageTaken;
+
         LevelDefinition level = GameTestMode.IsBehaviourTestScene ? null : LevelSession.SelectedLevel;
+
+        ConfigureBaseAppearance();
 
         if (health != null)
         {
@@ -170,6 +197,30 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         }
     }
 
+    private void ConfigureBaseAppearance()
+    {
+        if (faction != Faction.ENEMY || enemyBaseDefinition == null || spriteRenderer == null)
+            return;
+
+        Sprite selectedSprite = enemyBaseDefinition.type switch
+        {
+            EnemyBaseType.NORMAL => normalBaseSprite,
+            EnemyBaseType.SPECIAL => specialBaseSprite,
+            _ => null
+        };
+
+        if (selectedSprite != null)
+        {
+            spriteRenderer.sprite = selectedSprite;
+            spriteRenderer.color = Color.white;
+        }
+        else
+        {
+            spriteRenderer.sprite = defaultBaseSprite;
+            spriteRenderer.color = enemyBaseDefinition.type == EnemyBaseType.SPECIAL ? specialFallbackTint : normalFallbackTint;
+        }
+    }
+
     #region RECURSOS
 
     private void ApplyInitialResources()
@@ -224,7 +275,14 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
         while(true)
         {
-            yield return new WaitForSeconds(LevelSession.SelectedLevel.passiveCooldown);
+            float elapsedTime = 0f;
+            float cooldown = LevelSession.SelectedLevel.passiveCooldown;
+
+            while (elapsedTime < cooldown)
+            {
+                elapsedTime += Time.deltaTime * ProductionMultiplier;
+                yield return null;
+            }
 
             resources[leavesIndex].cantidad += LevelSession.SelectedLevel.passiveAmount;
 
@@ -296,7 +354,16 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     {
         while (true)
         {
-            yield return new WaitForSeconds(enemySpawnInterval);
+            float elapsedTime = 0f;
+
+            while (elapsedTime < enemySpawnInterval)
+            {
+                if (IsDestroyed())
+                    yield break;
+
+                elapsedTime += Time.deltaTime * ProductionMultiplier;
+                yield return null;
+            }
 
             if (IsDestroyed())
                 yield break;
@@ -606,6 +673,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
             return;
         }
 
+        if (attackedTimer > 0f)
+            attackedTimer = Mathf.Max(0f, attackedTimer - Time.deltaTime);
+
         // 2. Invocación múltiple de tropas: EXCLUSIVA de la escena de testing.
         if (GameTestMode.IsBehaviourTestScene && faction == Faction.ENEMY && enableDebugTroopSpawning && Utils.KeyPressed(debugSpawnKey))
         {
@@ -624,6 +694,14 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
             }
         }
         */
+    }
+
+    private void HandleDamageTaken(int damage)
+    {
+        if (IsDestroyed())
+            return;
+
+        attackedTimer = attackedRecoveryDuration;
     }
 
     private void HandleDestruction()
@@ -646,6 +724,12 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         }
 
         health.Die();
+    }
+
+    private void OnDestroy()
+    {
+        if (health != null)
+            health.OnDamageTaken -= HandleDamageTaken;
     }
 
     #endregion
