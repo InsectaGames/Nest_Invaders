@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Miner_hat
   m_EditorClassIdentifier: Assembly-CSharp::Shop_item
   tagItemID: 0_gatherer_miner_hat
-  shop_skin_img: {fileID: 3644887743195993881, guid: 52c87bf0f7f551a42849f7215cdcee69, type: 3}
+  shop_skin_img: {fileID: 3165334140310864237, guid: 1359afe601893a84bba39df0451ec87a, type: 3}
   skin_name: Miner
   price: 1.99

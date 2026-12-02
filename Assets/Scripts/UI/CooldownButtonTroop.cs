@@ -119,6 +119,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         troopImg.color = Color.white;
         button.image.color = Color.white;
         cost_text.color = Color.white;
+        button.interactable = true;
         yield return null;
     }
 
