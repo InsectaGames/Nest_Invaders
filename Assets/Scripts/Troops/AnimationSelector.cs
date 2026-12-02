@@ -6,6 +6,10 @@ public class AnimationSelector : MonoBehaviour
     [SerializeField] private Animator m_Animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    [Header("Distinción para enemigos normales y especiales")]
+    [SerializeField] private Color normalFallbackTint = Color.white;
+    [SerializeField] private Color specialFallbackTint = new Color(1f, 0.5f, 0.2f);
+
     private int troopParameterHash;
 
     private void Awake()
@@ -34,7 +38,7 @@ public class AnimationSelector : MonoBehaviour
         }
     }
 
-    public void Initialize(TroopDefinition definition)
+    public void Initialize(TroopDefinition definition, EnemyBaseType enemyBaseType = EnemyBaseType.NORMAL)
     {
         if (definition == null || m_Animator == null)
         {
@@ -52,6 +56,7 @@ public class AnimationSelector : MonoBehaviour
         {
             spriteRenderer.flipX = false;
             spriteRenderer.enabled = true;
+            spriteRenderer.color = enemyBaseType == EnemyBaseType.SPECIAL ? specialFallbackTint : normalFallbackTint;
         }
     }
 }

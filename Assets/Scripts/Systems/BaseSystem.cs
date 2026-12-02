@@ -480,7 +480,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         }
 
         // Inicializar la tropa como unidad independiente.
-        troop.Initialize(definition, faction, null);
+        EnemyBaseType baseType = enemyBaseDefinition != null ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
+
+        troop.Initialize(definition, faction, null, baseType);
 
         return troop;
     }
@@ -605,7 +607,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 }
             }
 
-            ATroop troop = troopPoolManager.Spawn(definition, faction, transform.position);
+            EnemyBaseType baseType = faction == Faction.ENEMY && enemyBaseDefinition != null ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
+
+            ATroop troop = troopPoolManager.Spawn(definition, faction, transform.position, baseType);
 
             if (troop == null)
             {

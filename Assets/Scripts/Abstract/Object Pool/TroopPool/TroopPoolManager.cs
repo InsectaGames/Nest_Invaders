@@ -48,7 +48,7 @@ public class TroopPoolManager : ASubject<GameEvent<ATroop>>
         return GetTroopCount(definition.type, faction) < definition.MaxActiveTroops;
     }
 
-    public ATroop Spawn(TroopDefinition definition,Faction faction, Vector3 position)
+    public ATroop Spawn(TroopDefinition definition, Faction faction, Vector3 position, EnemyBaseType enemyBaseType = EnemyBaseType.NORMAL)
     {
         if (pool == null || definition == null)
         {
@@ -71,7 +71,7 @@ public class TroopPoolManager : ASubject<GameEvent<ATroop>>
         troop.gameObject.SetActive(true);
 
         // No contabilizar unidades cuya inicialización haya fallado.
-        if (!troop.Initialize(definition, faction, this))
+        if (!troop.Initialize(definition, faction, this, enemyBaseType))
         {
             pool.Release(troop);
             return null;

@@ -118,7 +118,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         troopBehaviour.InitializeBehaviour();
     }
 
-    public bool Initialize(TroopDefinition troopDefinition, Faction f, TroopPoolManager owner)
+    public bool Initialize(TroopDefinition troopDefinition, Faction f, TroopPoolManager owner, EnemyBaseType enemyBaseType = EnemyBaseType.NORMAL)
     {
         if (troopDefinition == null)
             return false;
@@ -129,19 +129,19 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
 
         returningToPool = false;
 
-        // Inicializar la selección de animación.
-        AnimationSelector animationSelector = GetComponent<AnimationSelector>();
-
         updVis?.InitializeVisuals(definition.type);
-
-        if (animationSelector != null)
-            animationSelector.Initialize(definition);
 
         // Restablecer la vida para esta nueva utilización.
         if (health != null)
-            health.Initialize(sceneFaction ,definition.maxHealth);
+            health.Initialize(sceneFaction, definition.maxHealth);
 
         RefreshBaseReferences();
+
+        // Inicializar la selección de animación.
+        AnimationSelector animationSelector = GetComponent<AnimationSelector>();
+
+        if (animationSelector != null)
+            animationSelector.Initialize(definition, enemyBaseType);
 
         if (troopCollider != null)
             troopCollider.enabled = true;
