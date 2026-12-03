@@ -14,7 +14,8 @@ public enum LogicEvent
     NOT_ENOUGH_RESOURCES, 
     TUTORIAL_INCREMENT,
     UI_SOUND,
-    SHOP_ITEM_BOUGHT
+    SHOP_ITEM_BOUGHT,
+    LOW_LIFE_WARNING
 }
 
 [System.Serializable]

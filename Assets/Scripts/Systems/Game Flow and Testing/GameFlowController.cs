@@ -257,7 +257,7 @@ public class GameFlowController : MonoBehaviour
         gamePaused = true;
 
         vic_anim.gameObject.SetActive(true);
-        vic_anim.SetTrigger("trigger_victory");
+      //  vic_anim.SetTrigger("trigger_victory");
     }
 
     public void TriggerDefeat()
@@ -273,7 +273,7 @@ public class GameFlowController : MonoBehaviour
 
         // SceneManager.LoadScene(defeatScene, LoadSceneMode.Additive);
         def_anim.gameObject.SetActive(true);
-        def_anim.SetTrigger("trigger_defeat");
+        //def_anim.SetTrigger("trigger_defeat");
       
     }
 

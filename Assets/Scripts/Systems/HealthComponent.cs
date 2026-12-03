@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class HealthComponent : MonoBehaviour
+public class HealthComponent : ASubject<GameEvent<bool>>
 {
     public int Health { get; private set; }
     public int MaxHealth { get; private set; }
@@ -70,6 +70,8 @@ public class HealthComponent : MonoBehaviour
 
         if(this.gameObject.tag != "Base")
             StartCoroutine(RecieveDamageAnimation());
+
+
         
         UpdateHealthUI();
         // if(IsDead()) { Die(); }
@@ -108,6 +110,9 @@ public class HealthComponent : MonoBehaviour
 
         // Actualizar relleno.
         fillbar.fillAmount = healthPercent;
+
+        if (healthPercent < 0.35 && this.gameObject.tag == "Base")
+        UpdateObservers(new GameEvent<bool>(LogicEvent.LOW_LIFE_WARNING, true));
        
         /*
         // Interpolar colores.
