@@ -1,48 +1,100 @@
+
 using TMPro;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Shop_slot : MonoBehaviour
+public class Shop_slot : ASubject<GameEvent<Shop_item>>
 {
-    [SerializeField] private GameObject _bought_gray;
+    [Header("UI References")]
     [SerializeField] private Button buy_button;
-    [SerializeField] private GameObject sold_out;
+    [SerializeField] private Button use_button;
+
     [SerializeField] private Image skin;
     [SerializeField] private TMP_Text Skin_name;
+
     [SerializeField] private TMP_Text price_text;
+    [SerializeField] private TMP_Text apply_text;
+    [SerializeField] private Decorative_shop_overlay overlay;
 
-    [Header("Item_info")]
-    [SerializeField] private Shop_item shp_it;
 
-    private void Start()
+    private Animator _anim;
+
+    private Shop_item current_item;
+
+
+    private void Awake()
     {
-        if (PlayerPrefs.GetInt(shp_it.tagItemID) == 1)
-        {
-            buy_button.interactable = false;
-            _bought_gray.SetActive(true);
-            sold_out.SetActive(true);
-            Skin_name.text = shp_it.skin_name;
-            price_text.text = "Owned";
-            skin.sprite = shp_it.shop_skin_img;
-        }
-        else
-        {
-            buy_button.interactable = true;
-            _bought_gray.SetActive(false);
-            sold_out.SetActive(false);
-            Skin_name.text = shp_it.skin_name;
-            price_text.text = "â‚¬ " + shp_it.price;
-            skin.sprite = shp_it.shop_skin_img;
-        }
+        _anim = this.GetComponent<Animator>();
+
+       
     }
+
+    public void InitializeSlot(Shop_item item)
+    {
+        current_item = item;
+
+        if (current_item == null)
+            return;
+
+        skin.sprite = item.shop_skin_img;
+        Skin_name.text = item.skin_name;
+        price_text.text = "€ " + item.price.ToString();
+
+        if(PlayerPrefs.GetInt(item.tagItemID) == 1)
+        {
+            _anim.SetBool("already", true);
+            
+        }
+
+        if(PlayerPrefs.GetString(item.character.ToString()) == current_item.tagItemID && current_item.character != Character.NONE)
+        {
+
+            _anim.SetBool("already", true);
+            apply_text.text = "Using";
+            apply_text.color = Color.green;
+        }
+
+    }
+
+    public void BuyItem()
+    {
+        if (current_item == null)
+            return;
+
+        Debug.Log("Buying item: " + current_item.tagItemID);
+
+        PlayerPrefs.SetInt(current_item.tagItemID, 1);
+        PlayerPrefs.Save();
+
+
+        overlay.CallOverlay(current_item, this);
+
+    }
+
+
+
+    public void CallBoughtAnimation()
+    {
+
+        Debug.Log("Ya se ha comprado");
+        _anim.SetBool("bought", true);
+
+
+    }
+
+    public void OverlaySyncButton() { }
+
+    public void EquipSkin()
+    {
+
+        PlayerPrefs.SetString(current_item.character.ToString(), current_item.tagItemID);
+        PlayerPrefs.Save();
+        apply_text.text = "Using";
+        apply_text.color = Color.green;
+        
+
+    }
+
    
-    public void BuyItem(string tagItem)
-    {
-        PlayerPrefs.SetInt(tagItem, 1);
-        buy_button.interactable = false;
-        _bought_gray.SetActive(true);
-        sold_out.SetActive(true);
-        price_text.text = "Owned";
-        skin.sprite = shp_it.shop_skin_img;
-    }
 }

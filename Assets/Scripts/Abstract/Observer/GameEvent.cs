@@ -13,7 +13,8 @@ public enum LogicEvent
     TROOP_DEATH,
     NOT_ENOUGH_RESOURCES, 
     TUTORIAL_INCREMENT,
-    UI_SOUND
+    UI_SOUND,
+    SHOP_ITEM_BOUGHT
 }
 
 [System.Serializable]

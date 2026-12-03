@@ -35,24 +35,34 @@ public class GameFlowController : MonoBehaviour
     private void Update()
     {
         // Debug.Log("Estoy activo : " + this.isActiveAndEnabled);
+        /*
         if(SceneManager.GetActiveScene().name != gameplayScene && !GameTestMode.IsBehaviourTestScene)
             return;
+        */
+        string currentScene = SceneManager.GetActiveScene().name;
 
-        if(Utils.KeyPressed(UnityEngine.InputSystem.Key.Escape))
+        if (currentScene != "Menu" && !GameTestMode.IsBehaviourTestScene)
+            return;
+
+        if (Utils.KeyPressed(UnityEngine.InputSystem.Key.Escape))
         {
             if(gamePaused)
                 ResumeGame();
             else
                 PauseGame();
         }
+        
+        
+     
 
         #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (Utils.KeyPressed(UnityEngine.InputSystem.Key.V))
         {
-            TriggerVictory();
-            //TriggerDefeat();
+            DeleteShopBoughtInfo();
         }
         #endif
+
+        
     }
 
     #region MENU
@@ -272,8 +282,30 @@ public class GameFlowController : MonoBehaviour
     #region CREDITOS
 
     public void GoToCredits() => SetSceneChange(creditsScene);
-  
+
     #endregion
+
+    public void DeleteShopBoughtInfo()
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+
+        PlayerPrefs.DeleteKey(Character.GATHERER_SKIN.ToString());
+        PlayerPrefs.DeleteKey(Character.MELEE_SKIN.ToString());
+        PlayerPrefs.DeleteKey(Character.RANGED_SKIN.ToString());
+        PlayerPrefs.DeleteKey(Character.TANK_SKIN.ToString());
+
+        PlayerPrefs.DeleteKey("0_gatherer_miner_hat");
+
+        PlayerPrefs.Save();
+
+        Debug.Log("<color=yellow>[DEBUG SHOP]</color> Información de compras eliminada.");
+
+#else
+
+    Debug.LogWarning("Esta función solo está disponible en builds de desarrollo.");
+
+#endif
+    }
 
     #region TRANSICIONES
 
