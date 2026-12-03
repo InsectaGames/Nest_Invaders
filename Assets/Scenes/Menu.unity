@@ -1596,6 +1596,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fog_container
       objectReference: {fileID: 0}
+    - target: {fileID: 2759183271615919407, guid: ea0e689ec1992ce4eb381c0175574e6f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6020507270222405848, guid: ea0e689ec1992ce4eb381c0175574e6f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
