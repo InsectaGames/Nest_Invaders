@@ -1,6 +1,5 @@
 
 using TMPro;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,6 +53,12 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             apply_text.text = "Using";
             apply_text.color = Color.green;
         }
+        else
+        {
+            apply_text.text = "Apply";
+            apply_text.color = Color.white;
+
+        }
 
     }
 
@@ -83,16 +88,31 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
 
     }
 
-    public void OverlaySyncButton() { }
+    //public void OverlaySyncButton() { }
 
-    public void EquipSkin()
+    public void ToggleEquipSkin()
     {
+
+        if(PlayerPrefs.GetString(current_item.character.ToString()) == current_item.tagItemID)
+        {
+            PlayerPrefs.SetString(current_item.character.ToString(), "none");
+            PlayerPrefs.Save();
+            Debug.Log("Desequipada");
+            apply_text.text = "Apply";
+            apply_text.color = Color.white;
+
+        }
+        else
+        {
 
         PlayerPrefs.SetString(current_item.character.ToString(), current_item.tagItemID);
         PlayerPrefs.Save();
-        apply_text.text = "Using";
+            Debug.Log("Equipada");
+            apply_text.text = "Using";
         apply_text.color = Color.green;
-        
+
+
+        }
 
     }
 

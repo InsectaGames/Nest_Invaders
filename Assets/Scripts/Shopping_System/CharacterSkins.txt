@@ -1,0 +1,3 @@
+# SKIN DATABASE
+# ID|SKIN_NAME
+1|0_gatherer_miner_hat
