@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -205,8 +204,7 @@ public class GameFlowController : MonoBehaviour
             AudioManager.Instance?.StopBackgroundMusic();
 
         SetSceneChange("Menu");
-    }
-       
+    }  
 
     #endregion
 
@@ -251,7 +249,6 @@ public class GameFlowController : MonoBehaviour
         vic_anim.gameObject.SetActive(true);
         vic_anim.SetTrigger("trigger_victory");
     }
-
 
     public void TriggerDefeat()
     {

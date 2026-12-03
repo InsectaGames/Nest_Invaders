@@ -95,16 +95,6 @@ public class LevelGameplayInitializer : MonoBehaviour
         }
     }
 
-    private Vector2 GetRandomPosition(Vector2[] positions, Transform fallback)
-    {
-        if (positions != null && positions.Length > 0)
-        {
-            return positions[Utils.GetRandom(0, positions.Length)];
-        }
-
-        return fallback != null ? (Vector2) fallback.position : Vector2.zero;
-    }
-
     private GameObject SpawnBase(GameObject prefab, Vector2 position, string baseName)
     {
         if (prefab == null)

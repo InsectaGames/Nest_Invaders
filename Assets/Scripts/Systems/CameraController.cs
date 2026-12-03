@@ -32,6 +32,20 @@ public class CameraController : MonoBehaviour
         // Buscar GameFlowController si no está asignado
         if (gameFlowController == null)
             gameFlowController = FindFirstObjectByType<GameFlowController>();
+
+        // Posición inicial según nivel.
+        LevelDefinition level = LevelSession.SelectedLevel;
+
+        if(level != null)
+        {
+            transform.position = new Vector3(level.startingCameraPosition.x, level.startingCameraPosition.y, transform.position.z);
+
+            // Zoom inicial según nivel.
+            float startingZoom = level.startingCameraZoom;
+
+            if(camara != null)
+                camara.orthographicSize = Mathf.Clamp(startingZoom, zoomMinimo, zoomMaximo);
+        }
     }
 
     private void Update()
@@ -115,8 +129,8 @@ public class CameraController : MonoBehaviour
         Vector3 puntoAntes = new Vector3(posicionCursor.x, posicionCursor.y, distancia);
         Vector3 mundoAntes = camara.ScreenToWorldPoint(puntoAntes);
 
-        float nuevoTamaño = camara.orthographicSize - scroll * zoomSpeed;
-        camara.orthographicSize = Mathf.Clamp(nuevoTamaño, zoomMinimo, zoomMaximo);
+        float newSize = camara.orthographicSize - scroll * zoomSpeed;
+        camara.orthographicSize = Mathf.Clamp(newSize, zoomMinimo, zoomMaximo);
 
         Vector3 mundoDespues = camara.ScreenToWorldPoint(puntoAntes);
         transform.position += mundoAntes - mundoDespues;

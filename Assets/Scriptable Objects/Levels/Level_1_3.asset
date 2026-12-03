@@ -26,6 +26,8 @@ MonoBehaviour:
   - res: 1
     cantidad: 0
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}
+  startingCameraPosition: {x: 1.8, y: 0.8}
+  startingCameraZoom: 7
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: -11.59, y: 5.69}

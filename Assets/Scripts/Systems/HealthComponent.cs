@@ -24,7 +24,7 @@ public class HealthComponent : MonoBehaviour
     [SerializeField] private GameObject death_effect_ally;
     [SerializeField] private GameObject death_effect_enemy;
     
-    public void Initialize( Faction f , int maxHealth = 100)
+    public void Initialize(Faction f, int maxHealth = 100)
     {
         Health = maxHealth;
         MaxHealth = maxHealth;
@@ -44,10 +44,7 @@ public class HealthComponent : MonoBehaviour
 
         if (typeFill == null || typeFill.Length <= index || typeBg == null || typeBg.Length <= index)
         {
-            Debug.LogError(
-                $"Sprites insuficientes. Fill: {typeFill?.Length}, " +
-                $"BG: {typeBg?.Length}, Índice solicitado: {index}"
-            );
+            Debug.LogWarning($"Sprites insuficientes. Fill: {typeFill?.Length}, BG: {typeBg?.Length}, Índice solicitado: {index}");
             return;
         }
 

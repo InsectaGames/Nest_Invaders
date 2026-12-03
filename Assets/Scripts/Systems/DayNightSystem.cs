@@ -202,6 +202,7 @@ public class DayNightSystem : ASubject<GameEvent<DayTime>>
     {
         SetVelocityAnim(1f);
     }
+    
     /*
     public void AnimUpdateDay()
     {

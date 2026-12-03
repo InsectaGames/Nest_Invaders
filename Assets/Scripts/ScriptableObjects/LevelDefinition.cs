@@ -1,4 +1,4 @@
-
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEngine;
 
 public enum LevelDifficulty
@@ -49,8 +49,6 @@ public struct Obstacle
     public Vector2 pos;
 }
 
-
-
 [CreateAssetMenu(fileName = "LevelDefinition", menuName = "Scriptable Objects/LevelDefinition")]
 public class LevelDefinition : ScriptableObject
 {
@@ -73,6 +71,8 @@ public class LevelDefinition : ScriptableObject
 
     [Header("Mapa")]
     public Sprite Map;
+    public Vector2 startingCameraPosition = new Vector2(-6.8f, 0f);
+    [Min(0f)] public float startingCameraZoom = 6.64f;
 
     [Header("Base Aliada")]
     public GameObject allyBase;
@@ -87,7 +87,6 @@ public class LevelDefinition : ScriptableObject
     public Obstacle[] obstacles;
     public Vector2 AllyBaseLocation;
     public Vector2 GatherPointLocation;
-  
 
     [Header("Bases enemigas")]
     public GameObject enemyBase;

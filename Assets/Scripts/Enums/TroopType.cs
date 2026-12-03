@@ -1,6 +1,6 @@
 public enum TroopType
 {
-    none,
+    NONE,
     MELEE_ATTACKER,
     ENEMY_MELEE,
     GATHERER,

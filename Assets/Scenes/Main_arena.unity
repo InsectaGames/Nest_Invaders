@@ -3781,7 +3781,7 @@ MonoBehaviour:
   keyboardSpeed: 6
   mouseDragSpeed: 0.02
   zoomMinimo: 2
-  zoomMaximo: 7
+  zoomMaximo: 9
   zoomSpeed: 0.15
   gameFlowController: {fileID: 0}
 --- !u!1 &1098334747
@@ -4991,7 +4991,7 @@ PrefabInstance:
       objectReference: {fileID: 3405064141843487395, guid: 5dd7ec2c5822b8b469db6c310545c6ac, type: 3}
     - target: {fileID: 6148888313420318171, guid: b9eda667e033bbb4fa5001c621a8fe5d, type: 3}
       propertyPath: m_fontSize
-      value: 24.55
+      value: 24.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10918,7 +10918,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1320510276544021149, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_fontSize
-      value: 19.15
+      value: 19.1
       objectReference: {fileID: 0}
     - target: {fileID: 1320510276544021149, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_margin.w

@@ -68,7 +68,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         if (!returningToPool || definition == null)
             yield break;
 
-        TroopType behaviour = definition.behaviourType != TroopType.none ? definition.behaviourType : definition.type;
+        TroopType behaviour = definition.behaviourType != TroopType.NONE ? definition.behaviourType : definition.type;
 
         if (behaviour != TroopType.GATHERER)
         {
@@ -150,7 +150,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
 
         if (f == Faction.ALLY) ps.Play();
 
-        TroopType behaviour = definition.behaviourType != TroopType.none ? definition.behaviourType : definition.type;
+        TroopType behaviour = definition.behaviourType != TroopType.NONE ? definition.behaviourType : definition.type;
 
         // Configuración de navegación según el comportamiento.
         if (agent != null)
@@ -406,7 +406,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         // Restaurar el NavMeshAgent por si la tropa fue devuelta mientras estaba recolectando.
         if (agent != null)
         {
-            TroopType behaviour = definition != null ? (definition.behaviourType != TroopType.none  ? definition.behaviourType : definition.type) : TroopType.none;
+            TroopType behaviour = definition != null ? (definition.behaviourType != TroopType.NONE  ? definition.behaviourType : definition.type) : TroopType.NONE;
 
             if (behaviour == TroopType.GATHERER)
             {

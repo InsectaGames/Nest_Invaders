@@ -26,7 +26,6 @@ public class LevelSelectionButton : MonoBehaviour
 
     private bool isUnlocked;
 
-
     private void Awake()
     {
         if (pathParent != null)

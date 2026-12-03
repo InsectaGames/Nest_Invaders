@@ -10,7 +10,7 @@ public class TroopDefinition : ScriptableObject
     public TroopType type;
     
     [Tooltip("Comportamiento que ejecutará la tropa. Si es none, utilizará su propio tipo.")]
-    public TroopType behaviourType = TroopType.none;
+    public TroopType behaviourType = TroopType.NONE;
 
     [Header("Stats")]
     public int maxHealth;

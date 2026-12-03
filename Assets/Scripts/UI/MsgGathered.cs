@@ -7,6 +7,8 @@ public class MsgGathered : MonoBehaviour, IPoolable
     [SerializeField] private TMP_Text countText;
     [SerializeField] private Animator animator;
 
+    private System.Action<MsgGathered> onFinished;
+
     public void RecieveQuantity(int quantity = 0)
     {
         countText.text = "+ " + quantity;
@@ -22,29 +24,13 @@ public class MsgGathered : MonoBehaviour, IPoolable
             Debug.LogError($"No existe el estado 'Gathered' en el Animator de {name}.", animator);
     }
 
-    private System.Action<MsgGathered> onFinished;
+    public void Initialize(System.Action<MsgGathered> callback) => onFinished = callback;
 
-    public void Initialize(System.Action<MsgGathered> callback)
-    {
-        onFinished = callback;
-    }
+    public void AnimationFinished() =>  onFinished?.Invoke(this);
 
-    public void AnimationFinished()
-    {
-        onFinished?.Invoke(this);
-    }
-    public void OnSpawn()
-    {
-        gameObject.SetActive(true);
-    }
+    public void OnSpawn() => gameObject.SetActive(true);
 
-    public void OnDespawn()
-    {
-        gameObject.SetActive(false);
-    }
+    public void OnDespawn() => gameObject.SetActive(false);
 
-    public void ResetState()
-    {
-        countText.text = "";
-    }
+    public void ResetState() => countText.text = "";
 }
