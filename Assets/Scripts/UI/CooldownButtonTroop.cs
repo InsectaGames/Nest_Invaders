@@ -18,14 +18,19 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
     private bool isOnCooldown = false;
     public bool OnCoolDown => isOnCooldown;
+    public int ButtonID => buttonID;
 
     private Animator _anim;
 
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
 
+
+    private Coroutine cooldownCoroutine;
+    private Coroutine notEnoughCoroutine;
+
     private void Start()
     {
-        _anim = GetComponent<Animator>();
+        _anim = this.GetComponent<Animator>();
         button = this.GetComponent<Button>();
 
         // GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
@@ -53,19 +58,15 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         Debug.Log("ANIMATION EVENT EJECUTADO");
 
         if (isOnCooldown)
-        {
-            Debug.Log("BLOQUEADO POR COOLDOWN");
             return;
-        }
 
-        StartCoroutine(CooldownCoroutine());
+        cooldownCoroutine = StartCoroutine(CooldownCoroutine());
     }
 
     private IEnumerator CooldownCoroutine()
     {
-        Debug.Log("INICIO COOLDOWN");
         isOnCooldown = true;
-        //button.interactable = false;
+        button.interactable = false;
 
         cooldownImage.gameObject.SetActive(true);
 
@@ -90,9 +91,21 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
         _anim.SetBool("pressed", false);
 
+        cooldownCoroutine = null;
+
         Debug.Log("FIN COOLDOWN");
     }
 
+    public void StartCooldown()
+    {
+        if (isOnCooldown)
+            return;
+
+        if (cooldownCoroutine != null)
+            StopCoroutine(cooldownCoroutine);
+
+        cooldownCoroutine = StartCoroutine(CooldownCoroutine());
+    }
 
     private IEnumerator NotEnoughButtonAnim()
     {
@@ -121,23 +134,69 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         cost_text.color = Color.white;
         button.interactable = true;
         yield return null;
+        notEnoughCoroutine = null;
     }
 
-    public void PlayPressedAnimation()
-    {
-        if (isOnCooldown)
-            return;
 
-        _anim.SetBool("pressed", true);
+
+    public void RefreshButtonState()
+    {
+        if (button != null)
+            button.interactable = !isOnCooldown;
     }
 
     public void StartNotEnough()
     {
         _anim.SetBool("pressed", false);
-        StartCoroutine(NotEnoughButtonAnim());
+
+        if (notEnoughCoroutine != null)
+            StopCoroutine(notEnoughCoroutine);
+
+        notEnoughCoroutine = StartCoroutine(NotEnoughButtonAnim());
     }
 
-    public void PressSucess() => PlayPressedAnimation();
+    public void PressSucess()
+    {
+        PlayPressedAnimation();
+        StartCooldown();
+    }
+
+    private void PlayPressedAnimation()
+    {
+        if (_anim == null)
+            _anim = GetComponent<Animator>();
+
+        if (_anim != null)
+        {
+            Debug.Log("ACTIVANDO ANIMACIÓN PRESSED");
+            _anim.SetBool("pressed", true);
+        }
+        else
+        {
+            Debug.LogError("No se encuentra el Animator en el botón", this);
+        }
+    }
+
+
+    private void OnDisable()
+    {
+        if (cooldownCoroutine != null)
+        {
+            StopCoroutine(cooldownCoroutine);
+            cooldownCoroutine = null;
+        }
+
+        isOnCooldown = false;
+
+        if (cooldownImage != null)
+        {
+            cooldownImage.fillAmount = 0f;
+            cooldownImage.gameObject.SetActive(false);
+        }
+
+        if (button != null)
+            button.interactable = true;
+    }
 
     public void UpdateObserver(GameEvent<int> data)
     {

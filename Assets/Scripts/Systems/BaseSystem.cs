@@ -182,7 +182,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         {
             case Faction.ALLY:
                 buttons = FindObjectsByType<ButtonCooldown>(FindObjectsSortMode.InstanceID);
-                Array.Sort(buttons, (a, b) => string.Compare(a.gameObject.name, b.gameObject.name, StringComparison.Ordinal));
+                Array.Sort(buttons, (a, b) => a.ButtonID.CompareTo(b.ButtonID));
 
                 UITroopsGenerator generator = FindFirstObjectByType<UITroopsGenerator>();
                 generator?.AddObserver(this);
@@ -545,8 +545,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         if (faction != Faction.ALLY)
             return;
 
-        if (buttons[id].OnCoolDown)
-            return;
+      
 
        // buttons[id].OnButtonPressed();
 
@@ -554,7 +553,10 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         {
             Debug.LogWarning("ID fuera de los límites de la lista.");
             return;
-        }
+        }  
+        
+        if (buttons[id].OnCoolDown)
+            return;
 
         TroopDefinition definition = towerSummons[id].towerInfo;
 

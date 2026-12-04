@@ -18,29 +18,38 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
 
     public void UIGenerateEntity(int id)
     {
-        if (id < 0 || id > buttons.Length || isSummoning[id]) return;
- 
-        buttons[id].interactable = false;
-        StartCoroutine(SummonEntity(id));   
-        
+        if (id < 0 || id >= buttons.Length || isSummoning[id])
+            return;
 
+        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+
+        if (cooldown != null && cooldown.OnCoolDown)
+            return;
+
+        // Deshabilitar inmediatamente al pulsar.
+        buttons[id].interactable = false;
+
+        StartCoroutine(SummonEntity(id));
     }
 
     private IEnumerator SummonEntity(int id)
     {
         isSummoning[id] = true;
-     
-        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
+
+        GameEvent<int> troopSummon =
+            new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
 
         UpdateObservers(troopSummon);
-
-        // yield return new WaitForSeconds(summonInputCooldown);
 
         yield return null;
 
         isSummoning[id] = false;
 
-        //if (buttons[id] != null)
-        //  buttons[id].interactable = true;
+        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+
+        if (cooldown != null)
+            cooldown.RefreshButtonState();
+        else
+            buttons[id].interactable = true;
     }
 }
