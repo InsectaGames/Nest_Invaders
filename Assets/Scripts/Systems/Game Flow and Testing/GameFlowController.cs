@@ -41,8 +41,8 @@ public class GameFlowController : MonoBehaviour
         */
         string currentScene = SceneManager.GetActiveScene().name;
 
-        if (currentScene != "Menu" && !GameTestMode.IsBehaviourTestScene)
-            return;
+       // if (currentScene != "Menu" && !GameTestMode.IsBehaviourTestScene)
+         //   return;
 
         if (Utils.KeyPressed(UnityEngine.InputSystem.Key.Escape))
         {
@@ -60,9 +60,22 @@ public class GameFlowController : MonoBehaviour
         {
             DeleteShopBoughtInfo();
         }
+
+
+        if (Utils.KeyPressed(UnityEngine.InputSystem.Key.F1))
+        {
+
+            SetSceneChange("BlackScreen"); // Video only , to watch mush animation
+        }
+
+
+        if (Utils.KeyPressed(UnityEngine.InputSystem.Key.F2)){
+
+            ReturnToMenu();
+        }
         #endif
 
-        
+
     }
 
     #region MENU
