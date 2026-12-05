@@ -206,6 +206,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 UITroopsGenerator generator = FindFirstObjectByType<UITroopsGenerator>();
                 generator?.AddObserver(this);
 
+                UITroopsUpgrade upgrades = FindFirstObjectByType<UITroopsUpgrade>();
+                upgrades?.AddObserver(this);
+
                 passiveResourceGeneration = StartCoroutine(GenerateResourcesPassively());
                 break;
 
