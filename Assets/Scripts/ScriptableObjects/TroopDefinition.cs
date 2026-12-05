@@ -22,7 +22,7 @@ public class TroopDefinition : ScriptableObject
     [Header("Recursos")]
     public ResourceSlot[] recursos;  // <Resource, int>  ==== ResourceInventory   Cost[] cost;
     public ResourceSlot[] capacity;  // <Resource, int>
-
+    public int GatheringLevel = 0;
     [Header("Límite de tropas")]
     [SerializeField] private int maxActiveTroops = 10;
 

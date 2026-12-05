@@ -276,7 +276,8 @@ public class GathererTroop : MonoBehaviour, ITroop
 
     private void DeliverResources()
     {
-        troop.SendResourceEvent(LogicEvent.RESOURCE_GATHER_1, new ResourceSlot(Resource.FUNGUS, Utils.GetRandomInclusive(minAmount, maxAmount)));
+        int resourcesUpgrade = this.troop.GetDefinition().GatheringLevel;
+        troop.SendResourceEvent(LogicEvent.RESOURCE_GATHER_1, new ResourceSlot(Resource.FUNGUS, Utils.GetRandomInclusive(minAmount + resourcesUpgrade, maxAmount + resourcesUpgrade)));
 
         _anim?.SetBool("has_fungus", false);
 

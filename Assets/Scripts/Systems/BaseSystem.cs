@@ -27,7 +27,7 @@ public class DebugTroopEntry
     public ATroop prefab;
 }
 
-public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<int>> , IObserver<GameEvent<int>>, IObserver<GameEvent<ResourceSlot>>
+public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<int>>, IObserver<GameEvent<int>>, IObserver<GameEvent<ResourceSlot>>
 {
     [Header("Configuración")]
     [SerializeField] private Faction faction;
@@ -53,6 +53,25 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     [SerializeField] private ResourceSlot[] resources;
     [SerializeField] private int[] maxResources;
     private Coroutine passiveResourceGeneration;
+
+    // Mejoras de tropas.
+    [Header("Recursos necesarios para cada mejora y nivel")]
+    [SerializeField] private int AttackLv1 = 1;
+    [SerializeField] private int AttackLv2 = 3;
+    [SerializeField] private int AttackLv3 = 5;
+    [SerializeField] private int HealthLv1 = 1;
+    [SerializeField] private int HealthLv2 = 3;
+    [SerializeField] private int HealthLv3 = 5;
+    [SerializeField] private int GatherLv1 = 1;
+    [SerializeField] private int GatherLv2 = 3;
+    [SerializeField] private int GatherLv3 = 5;
+
+    // Esto tiene que ser público, no me lo toqueis.
+    public int HealthLevelUpgrade = 0;
+    public int GatheringLevelUpgrade = 0;
+    public int AttackLevelUpgrade = 0;
+    private const int MAX_UPGRADE_LEVEL = 3;
+
 
     [Header("Lógica de Spawner")]
     [SerializeField] private TroopPoolManager troopPoolManager;
@@ -95,7 +114,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     public HealthComponent GetHealth() => health;
 
     public int GetLeaves() => GetResourceAmount(Resource.FUNGUS);
-    public int GetSticks() => GetResourceAmount(Resource.SPIDERWEBS);
+    public int GetSpiderwebs() => GetResourceAmount(Resource.SPIDERWEBS);
 
     private EnemyBaseDefinition enemyBaseDefinition;
 
@@ -119,7 +138,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     {
         if (spriteRenderer != null)
             defaultBaseSprite = spriteRenderer.sprite;
-        
+
         if (faction == Faction.ALLY && !GameTestMode.IsBehaviourTestScene)
             ApplyInitialResources();
     }
@@ -161,7 +180,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
                     if (effectRenderer != null) effectRenderer.flipX = !shouldFaceRight;
 
-                    if (!shouldFaceRight) effectRenderer.gameObject.GetComponent<Transform>().localPosition = new Vector3(0.247f,-0.584f,-9.53f);
+                    if (!shouldFaceRight) effectRenderer.gameObject.GetComponent<Transform>().localPosition = new Vector3(0.247f, -0.584f, -9.53f);
                 }
                 else if (GetFaction() == Faction.ENEMY)
                 {
@@ -171,7 +190,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 }
             }
 
-            health.Initialize(GetFaction() ,initialHealth);
+            health.Initialize(GetFaction(), initialHealth);
         }
         else
         {
@@ -188,12 +207,12 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 generator?.AddObserver(this);
 
                 passiveResourceGeneration = StartCoroutine(GenerateResourcesPassively());
-            break;
+                break;
 
             case Faction.ENEMY:
-                if(level != null)
+                if (level != null)
                     ConfigureEnemySpawner();
-            break;
+                break;
         }
     }
 
@@ -273,7 +292,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     {
         int leavesIndex = GetResourceIndex(Resource.FUNGUS);
 
-        while(true)
+        while (true)
         {
             float elapsedTime = 0f;
             float cooldown = LevelSession.SelectedLevel.passiveCooldown;
@@ -460,7 +479,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         }
 
         // Buscar el prefab asociado a la definición.
-        DebugTroopEntry entry = debugTroops.Find( troop => troop != null && troop.definition == definition);
+        DebugTroopEntry entry = debugTroops.Find(troop => troop != null && troop.definition == definition);
 
         if (entry == null || entry.prefab == null)
         {
@@ -537,7 +556,195 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
     #endregion
 
-    #region GENERACIÓN DE TROPAS
+    #region GENERACIÓN Y MEJORA DE TROPAS 
+
+    public void UpgradeUnit(int id = 0)
+    {
+        int spiderwebIndex = GetResourceIndex(Resource.SPIDERWEBS);
+        int spiderwebsAmount = GetSpiderwebs();
+        switch (id)
+        {
+            case 0:
+                switch (HealthLevelUpgrade)
+                {
+                    case 0:
+                        if (spiderwebsAmount < HealthLv1)
+                            return;
+                        resources[spiderwebIndex].cantidad -= HealthLv1;
+                        HealthLevelUpgrade += 1;
+                        Debug.Log("Vida nivel 1");
+                        break;
+                    case 1:
+                        if (spiderwebsAmount < HealthLv2)
+                            return;
+                        resources[spiderwebIndex].cantidad -= HealthLv2;
+                        HealthLevelUpgrade += 1;
+                        Debug.Log("Vida nivel 2");
+                        break;
+
+                    case 2:
+                        if (spiderwebsAmount < HealthLv3)
+                            return;
+                        resources[spiderwebIndex].cantidad -= HealthLv3;
+                        HealthLevelUpgrade += 1;
+                        Debug.Log("Vida nivel 3");
+                        break;
+                    case MAX_UPGRADE_LEVEL:
+                        Debug.Log("No hay mas mejoras de vida disponibles");
+                        break;
+                }
+                break;
+            case 1:
+                switch (AttackLevelUpgrade)
+                {
+                    case 0:
+                        if (spiderwebsAmount < AttackLv1)
+                            return;
+                        resources[spiderwebIndex].cantidad -= AttackLv1;
+                        AttackLevelUpgrade += 1;
+                        Debug.Log("Ataque nivel 1");
+                        break;
+                    case 1:
+                        if (spiderwebsAmount < AttackLv2)
+                            return;
+                        resources[spiderwebIndex].cantidad -= AttackLv2;
+                        AttackLevelUpgrade += 1;
+                        Debug.Log("Ataque nivel 2");
+                        break;
+
+                    case 2:
+                        if (spiderwebsAmount < AttackLv3)
+                            return;
+                        resources[spiderwebIndex].cantidad -= AttackLv3;
+                        AttackLevelUpgrade += 1;
+                        Debug.Log("Ataque nivel 3");
+                        break;
+                    case MAX_UPGRADE_LEVEL:
+                        Debug.Log("No hay mas mejoras de ataque disponibles");
+                        break;
+                }
+                break;
+
+            case 2:
+                switch (GatheringLevelUpgrade)
+                {
+                    case 0:
+                        if (spiderwebsAmount < GatherLv1)
+                            return;
+                        resources[spiderwebIndex].cantidad -= GatherLv1;
+                        GatheringLevelUpgrade += 1;
+                        Debug.Log("Gathering nivel 1");
+                        break;
+                    case 1:
+                        if (spiderwebsAmount < GatherLv2)
+                            return;
+                        resources[spiderwebIndex].cantidad -= GatherLv2;
+                        GatheringLevelUpgrade += 1;
+                        Debug.Log("Gathering nivel 2");
+                        break;
+
+                    case 2:
+                        if (spiderwebsAmount < GatherLv3)
+                            return;
+                        resources[spiderwebIndex].cantidad -= GatherLv3;
+                        GatheringLevelUpgrade += 1;
+                        Debug.Log("Gathering nivel 3");
+                        break;
+                    case MAX_UPGRADE_LEVEL:
+                        Debug.Log("No hay mas mejoras de ataque disponibles");
+                        break;
+                }
+                break;
+        }
+    }
+    // Aumenta las características de las tropas.
+    public void AdjustTroopUpgrades(TroopDefinition definition)
+    {
+        if(definition.type == TroopType.GATHERER)
+        {
+            switch(GatheringLevelUpgrade)
+            {
+                case 0:
+                    Debug.Log("No hay mejora de recoleccion");
+                    break;
+                case 1:
+                    Debug.Log("Mejora de recoleccion 1");
+                    definition.GatheringLevel += 1;
+                    break;
+                case 2:
+                    Debug.Log("Mejora de recoleccion 2");
+                    definition.GatheringLevel += 1;
+                    break;
+                case 3:
+                    Debug.Log("Mejora de recoleccion 3");
+                    definition.GatheringLevel += 1;
+                    break;
+            }
+        }
+        // Mejora de vida.
+        if (definition.type == TroopType.TANK)
+        {
+            switch (HealthLevelUpgrade)
+            {
+                case 0:
+                    Debug.Log("No hay mejora de vida");
+                    break;
+                case 1:
+                    Debug.Log("Mejora de vida de 50");
+                    definition.maxHealth += 50;
+                    break;
+                case 2:
+                    Debug.Log("Mejora de vida de 100");
+                    definition.maxHealth += 100;
+                    break;
+                case 3:
+                    Debug.Log("Mejora de vida de 150");
+                    definition.maxHealth += 150;
+                    break;
+            }
+        }
+        else
+        {
+            switch (HealthLevelUpgrade)
+            {
+                case 0:
+                    Debug.Log("No hay mejora de vida");
+                    break;
+                case 1:
+                    Debug.Log("Mejora de vida de 20");
+                    definition.maxHealth += 20;
+                    break;
+                case 2:
+                    Debug.Log("Mejora de vida de 50");
+                    definition.maxHealth += 50;
+                    break;
+                case 3:
+                    Debug.Log("Mejora de vida de 80");
+                    definition.maxHealth += 80;
+                    break;
+            }
+        }
+
+        // Mejora de ataque.
+        switch (AttackLevelUpgrade)
+        {
+            case 0:
+                Debug.Log("No hay ataque de vida");
+                break;
+            case 1:
+                Debug.Log("Mejora de ataque de 50");
+                definition.strength += 10;
+                break;
+            case 2:
+                Debug.Log("Mejora de ataque de 100");
+                definition.strength += 25;
+                break;
+            case 3:
+                Debug.Log("Mejora de ataque de 150");
+                definition.strength += 40;
+                break;
+        }
+    }
 
     // Este método sigue siendo el punto de entrada para las invocaciones manuales de las tropas aliadas.
     public void SpawnUnit(int id = 0)
@@ -545,16 +752,16 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         if (faction != Faction.ALLY)
             return;
 
-      
 
-       // buttons[id].OnButtonPressed();
+
+        // buttons[id].OnButtonPressed();
 
         if (towerSummons == null || id < 0 || id >= towerSummons.Count)
         {
             Debug.LogWarning("ID fuera de los límites de la lista.");
             return;
-        }  
-        
+        }
+
         if (buttons[id].OnCoolDown)
             return;
 
@@ -601,7 +808,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 if (leavesIndex < 0 || resources[leavesIndex].cantidad < definition.recursos[0].cantidad)
                 {
                     Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");
-                 
+
                     //UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES,definition.ID));
 
                     buttons[definition.ID].StartNotEnough();
@@ -610,6 +817,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
             }
 
             EnemyBaseType baseType = faction == Faction.ENEMY && enemyBaseDefinition != null ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
+
+            if (faction == Faction.ALLY)
+                AdjustTroopUpgrades(definition);
 
             ATroop troop = troopPoolManager.Spawn(definition, faction, transform.position, baseType);
 
@@ -626,7 +836,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
                 UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHER_1, new ResourceSlot(Resource.FUNGUS, resources[leavesIndex].cantidad)));
 
                 UpdateObservers(new GameEvent<int>(LogicEvent.TROOP_PLACED, definition.ID));
-               
+
                 buttons[definition.ID].PressSucess();
 
                 Debug.Log($"Tropa aliada creada: {definition.Name}. Hojas restantes: {resources[leavesIndex].cantidad}");
@@ -745,9 +955,12 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     public void UpdateObserver(GameEvent<int> data)
     {
         if (data.logicEvent == LogicEvent.SPAWN_TROOP_REQUEST && faction == Faction.ALLY)
-        {
             SpawnUnit(data.data);
-        }
+
+
+        if (data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
+            UpgradeUnit(data.data);
+
     }
 
     public void UpdateObserver(GameEvent<ResourceSlot> data)
@@ -756,6 +969,9 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
             return;
 
         if (data.logicEvent != LogicEvent.RESOURCE_GATHER_1 && data.logicEvent != LogicEvent.RESOURCE_GATHER_2)
+            return;
+
+        if (data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
             return;
 
         int index = GetResourceIndex(data.data.res);

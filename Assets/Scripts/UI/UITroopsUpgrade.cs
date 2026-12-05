@@ -1,0 +1,51 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+
+public class UITroopsUpgrade : ASubject<GameEvent<int>>
+{
+    [SerializeField] private Button[] buttons;
+    private bool[] isUpgrading;
+
+    private void Awake()
+    {
+        isUpgrading = new bool[buttons.Length];
+    }
+
+    // PRIMER BOTON VIDA, SEGUNDO FUERZA Y TERCERO RECOLECCION, SI NO LO HACEIS ASI TENEIS QUE CAMBIAR EL METODO UpgradeUnit de BaseSystem
+    public void UIUpgradeTroop(int id)
+    {
+        if (id < 0 || id >= buttons.Length || isUpgrading[id])
+            return;
+
+        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+
+        if (cooldown != null && cooldown.OnCoolDown)
+            return;
+
+        // Deshabilitar inmediatamente al pulsar.
+        buttons[id].interactable = false;
+
+        StartCoroutine(UpgradeTroop(id));
+    }
+
+    private IEnumerator UpgradeTroop(int id)
+    {
+        isUpgrading[id] = true;
+
+        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.UPGRADE_TROOP_REQUEST, id);
+
+        UpdateObservers(troopSummon);
+
+        yield return null;
+
+        isUpgrading[id] = false;
+
+        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+
+        if (cooldown != null)
+            cooldown.RefreshButtonState();
+        else
+            buttons[id].interactable = true;
+    }
+}
