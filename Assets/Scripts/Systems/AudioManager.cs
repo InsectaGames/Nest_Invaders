@@ -44,6 +44,8 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     private Coroutine musicFadeCoroutine;
     private DayTime currentDayTime = DayTime.DAY;
 
+    private readonly HashSet<UIMenuController> subscribedMenuControllers = new();
+
     private Slider sfxSlider;
     private Slider musicSlider;
 
@@ -92,9 +94,11 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
+
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        UnsubscribeFromMenuControllers();
     }
 
     #endregion
@@ -103,6 +107,8 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
 
     private void CheckReferences()
     {
+        UnsubscribeFromMenuControllers();
+
         sfxSlider = null;
         musicSlider = null;
 
@@ -167,22 +173,27 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         // Debug.Log($"Slider Music encontrado: {musicSlider != null}");
 
         DayNightSystem dayNightSystem = FindFirstObjectByType<DayNightSystem>();
-        UIMenuController uIMenuController = FindFirstObjectByType<UIMenuController>();
+        GameFlowController gameFlowController = FindFirstObjectByType<GameFlowController>();
+
+        SubscribeToMenuControllers();
 
         switch (SceneManager.GetActiveScene().name)
         {
             case "Main_arena":
                 if (dayNightSystem != null && !dayNightSystem.ContainsObserver(this))
                     dayNightSystem.AddObserver(this);
-                break;
+
+                if (gameFlowController != null && !gameFlowController.ContainsObserver(this))
+                    gameFlowController.AddObserver(this);
+            break;
 
             default:
-                if (uIMenuController != null && !uIMenuController.ContainsObserver(this))
-                    uIMenuController.AddObserver(this);
-
                 if (dayNightSystem != null && dayNightSystem.ContainsObserver(this))
                     dayNightSystem.RemoveObserver(this);
-                break;
+
+                if (gameFlowController != null && gameFlowController.ContainsObserver(this))
+                    gameFlowController.RemoveObserver(this);
+            break;
         }
     }
 
@@ -352,19 +363,54 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
 
     public void UpdateObserver(GameEvent<string> data)
     {
-        if (data.logicEvent == LogicEvent.UI_SOUND)
+        switch(data.logicEvent)
         {
-            PlaySound("UI_Sound");
-        }
-        else if (data.logicEvent == LogicEvent.TROOP_DEATH && data.data.Equals("ALLY"))
-        {
-            PlaySound("Ally_Death_Sound");
+            case LogicEvent.UI_SOUND:
+                PlaySound("UI_Sound");
+            break;
+
+            case LogicEvent.TRIGGER_VICTORY:
+                StopDayNightMusic();
+                PlayResultMusic("Victory_Theme");
+            break;
+
+            case LogicEvent.TRIGGER_DEFEAT:
+                StopDayNightMusic();
+                PlayResultMusic("Defeat_Theme");
+            break;
         }
     }
 
     public void UpdateObserver(GameEvent<DayTime> data)
     {
         CrossfadeDayNight(data.data);
+    }
+
+    private void SubscribeToMenuControllers()
+    {
+        UIMenuController[] controllers = FindObjectsByType<UIMenuController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        foreach (UIMenuController controller in controllers)
+        {
+            if (controller == null || subscribedMenuControllers.Contains(controller))
+                continue;
+
+            if (!controller.ContainsObserver(this))
+                controller.AddObserver(this);
+
+            subscribedMenuControllers.Add(controller);
+        }
+    }
+
+    private void UnsubscribeFromMenuControllers()
+    {
+        foreach (UIMenuController controller in subscribedMenuControllers)
+        {
+            if (controller != null && controller.ContainsObserver(this))
+                controller.RemoveObserver(this);
+        }
+
+        subscribedMenuControllers.Clear();
     }
 
     #endregion
@@ -416,6 +462,8 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
     {
         if (audioClips.TryGetValue(musicName, out AudioClip musicClip))
         {
+            musicSource.loop = true;
+            
             if (musicSource.clip != musicClip || !musicSource.isPlaying)
             {
                 musicSource.clip = musicClip;
@@ -426,6 +474,20 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
         {
             Debug.LogWarning($"AudioManager: No se encontró un clip de música con el nombre '{musicName}'.");
         }
+    }
+
+    private void PlayResultMusic(string musicName)
+    {
+        if (!audioClips.TryGetValue(musicName, out AudioClip clip))
+        {
+            Debug.LogWarning($"AudioManager: No se encontró un clip con el nombre '{musicName}'.");
+            return;
+        }
+
+        musicSource.Stop();
+        musicSource.loop = false;
+        musicSource.clip = clip;
+        musicSource.Play();
     }
 
     // Método para detener la música de fondo.

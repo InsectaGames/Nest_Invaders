@@ -49,7 +49,7 @@ public class NavMeshUpdater : MonoBehaviour
 
             spr.sprite = obstacleSprites[(int)levelDefinition.obstacles[i].obsType];
 
-            AdjustCollider(spr , instance.GetComponent<CircleCollider2D>());        
+            AdjustCollider(spr, instance.GetComponent<CircleCollider2D>());        
         }
 
         Physics2D.SyncTransforms();

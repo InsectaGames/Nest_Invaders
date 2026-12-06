@@ -7,16 +7,11 @@ public class SkinDatabase : MonoBehaviour
     [Header("Base de datos")]
     [SerializeField] private TextAsset skinDatabaseFile;
 
-    private Dictionary<int, string> skinsByID =
-        new Dictionary<int, string>();
+    private Dictionary<int, string> skinsByID = new Dictionary<int, string>();
 
-    private Dictionary<string, int> skinsByName =
-        new Dictionary<string, int>();
+    private Dictionary<string, int> skinsByName = new Dictionary<string, int>();
 
-    private void Awake()
-    {
-        LoadDatabase();
-    }
+    private void Awake() => LoadDatabase();
 
     // -------------------------------------
     // PARSER
@@ -39,9 +34,8 @@ public class SkinDatabase : MonoBehaviour
         {
             string cleanLine = line.Trim();
 
-            // Ignorar líneas vacías y comentarios
-            if (string.IsNullOrEmpty(cleanLine) ||
-                cleanLine.StartsWith("#"))
+            // Ignorar lÃ­neas vacÃ­as y comentarios
+            if (string.IsNullOrEmpty(cleanLine) || cleanLine.StartsWith("#"))
                 continue;
 
             string[] values = cleanLine.Split('|');
@@ -54,7 +48,7 @@ public class SkinDatabase : MonoBehaviour
 
             if (!int.TryParse(values[0].Trim(), out int id))
             {
-                Debug.LogWarning("ID inválido: " + cleanLine);
+                Debug.LogWarning("ID invÃ¡lido: " + cleanLine);
                 continue;
             }
 
@@ -99,8 +93,5 @@ public class SkinDatabase : MonoBehaviour
         return -1;
     }
 
-    public bool HasSkin(int id)
-    {
-        return skinsByID.ContainsKey(id);
-    }
+    public bool HasSkin(int id) => skinsByID.ContainsKey(id);
 }

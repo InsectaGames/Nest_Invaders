@@ -446,6 +446,10 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 747a2538d0fde934ab0b3e3473805a7e, type: 3}
   - name: UI_Sound
     clip: {fileID: 8300000, guid: 417dbfc345d8f594ca77360fc2aeba70, type: 3}
+  - name: Victory_Theme
+    clip: {fileID: 8300000, guid: 93e4830bea0eaef4d80c470945d68b07, type: 3}
+  - name: Defeat_Theme
+    clip: {fileID: 8300000, guid: ec191f298ba068749a06e563f954a32f, type: 3}
   audioSource: {fileID: 8089611654623060656}
   musicSource: {fileID: 2993681959315497503}
   dayMusicSource: {fileID: 2555636955396373875}

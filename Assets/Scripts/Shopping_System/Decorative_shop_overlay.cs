@@ -3,20 +3,12 @@ using UnityEngine.UI;
 
 public class Decorative_shop_overlay : MonoBehaviour
 { 
-
-
     [SerializeField] private Image skin_highlight;
-
     [SerializeField] private Animator _anim;
 
     private Shop_slot current_slot;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _anim = this.GetComponent<Animator>();
-   
-    }
+    private void Start() => _anim = this.GetComponent<Animator>();
 
     public void CallOverlay(Shop_item data, Shop_slot slot)
     {
@@ -46,23 +38,17 @@ public class Decorative_shop_overlay : MonoBehaviour
             return;
         }
 
-        Debug.Log("[OVERLAY] Enviando animación a: " + current_slot.name);
-
+        Debug.Log("[OVERLAY] Enviando animaciÃ³n a: " + current_slot.name);
 
         HideOverlay();
 
         current_slot.CallBoughtAnimation();
     }
 
-  
-
     public void HideOverlay()
     {
-
-
         _anim.SetBool("item_bought", false);
         _anim.SetTrigger("back");
         
     }
-
 }

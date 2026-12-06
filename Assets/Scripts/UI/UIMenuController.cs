@@ -1,10 +1,8 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-public class UIMenuController : ASubject<GameEvent<string>> , ISubject<GameEvent<int>>
+public class UIMenuController : ASubject<GameEvent<string>>, ISubject<GameEvent<int>>
 {
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
     [SerializeField] private Animator _animDisplay;

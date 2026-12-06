@@ -10,11 +10,11 @@ public class InifniteFog : MonoBehaviour
 
     private float ancho;
 
-    void Start()
+    private void Start()
     {
         ancho = fog1.rect.width;
 
-        // Colocamos las im·genes juntas
+        // Se colocan las im√°genes juntas
         Vector2 pos1 = fog1.anchoredPosition;
         Vector2 pos2 = fog2.anchoredPosition;
 
@@ -25,13 +25,13 @@ public class InifniteFog : MonoBehaviour
         fog2.anchoredPosition = pos2;
     }
 
-    void Update()
+    private void Update()
     {
        ScrollFog(fog1);
        ScrollFog(fog2);
     }
 
-    void ScrollFog (RectTransform f)
+    private void ScrollFog(RectTransform f)
     {
         Vector2 pos = f.anchoredPosition;
 
@@ -45,5 +45,3 @@ public class InifniteFog : MonoBehaviour
         f.anchoredPosition = pos;
     }
 }
-
-

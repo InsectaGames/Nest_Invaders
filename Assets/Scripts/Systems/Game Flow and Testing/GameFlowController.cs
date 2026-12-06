@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameFlowController : MonoBehaviour
+public class GameFlowController : ASubject<GameEvent<string>>
 {
     [Header("Estado de juego")]
     [SerializeField] private GameObject pauseMenu;
@@ -51,31 +51,25 @@ public class GameFlowController : MonoBehaviour
             else
                 PauseGame();
         }
-        
-        
-     
 
-        #if UNITY_EDITOR || DEVELOPMENT_BUILD
+    #if UNITY_EDITOR || DEVELOPMENT_BUILD
+
         if (Utils.KeyPressed(UnityEngine.InputSystem.Key.V))
         {
             DeleteShopBoughtInfo();
         }
 
-
         if (Utils.KeyPressed(UnityEngine.InputSystem.Key.F1))
         {
-
             SetSceneChange("BlackScreen"); // Video only , to watch mush animation
         }
 
-
-        if (Utils.KeyPressed(UnityEngine.InputSystem.Key.F2)){
-
+        if (Utils.KeyPressed(UnityEngine.InputSystem.Key.F2))
+        {
             ReturnToMenu();
         }
-        #endif
 
-
+    #endif
     }
 
     #region MENU
@@ -270,7 +264,8 @@ public class GameFlowController : MonoBehaviour
         gamePaused = true;
 
         vic_anim.gameObject.SetActive(true);
-      //  vic_anim.SetTrigger("trigger_victory");
+        UpdateObservers(new GameEvent<string>(LogicEvent.TRIGGER_VICTORY, "VICTORY"));
+        // vic_anim.SetTrigger("trigger_victory");
     }
 
     public void TriggerDefeat()
@@ -286,8 +281,8 @@ public class GameFlowController : MonoBehaviour
 
         // SceneManager.LoadScene(defeatScene, LoadSceneMode.Additive);
         def_anim.gameObject.SetActive(true);
+        UpdateObservers(new GameEvent<string>(LogicEvent.TRIGGER_DEFEAT, "DEFEAT"));
         //def_anim.SetTrigger("trigger_defeat");
-      
     }
 
     #endregion

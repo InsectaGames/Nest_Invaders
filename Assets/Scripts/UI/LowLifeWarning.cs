@@ -1,15 +1,10 @@
 using UnityEngine;
 
-public class LowLifeWarning : MonoBehaviour , IObserver<GameEvent<bool>>
+public class LowLifeWarning : MonoBehaviour, IObserver<GameEvent<bool>>
 {
-
     private Animator _anim;
 
-    private BaseSystem[] bases;
-    
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         _anim = this.GetComponent<Animator>();
 
@@ -25,15 +20,10 @@ public class LowLifeWarning : MonoBehaviour , IObserver<GameEvent<bool>>
         }
     }
 
-
     public void UpdateObserver(GameEvent<bool> data)
     {
         if (data.logicEvent != LogicEvent.LOW_LIFE_WARNING) return;
-     
 
-         _anim.SetBool("low_life" , data.data);
-
-        
+        _anim.SetBool("low_life" , data.data);
     }
- 
 }

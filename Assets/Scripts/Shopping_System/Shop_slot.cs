@@ -16,18 +16,10 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
     [SerializeField] private TMP_Text apply_text;
     [SerializeField] private Decorative_shop_overlay overlay;
 
-
     private Animator _anim;
-
     private Shop_item current_item;
 
-
-    private void Awake()
-    {
-        _anim = this.GetComponent<Animator>();
-
-       
-    }
+    private void Awake() =>  _anim = this.GetComponent<Animator>();
 
     public void InitializeSlot(Shop_item item)
     {
@@ -38,17 +30,13 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
 
         skin.sprite = item.shop_skin_img;
         Skin_name.text = item.skin_name;
-        price_text.text = "€ " + item.price.ToString();
+        price_text.text = "â‚¬ " + item.price.ToString();
 
         if(PlayerPrefs.GetInt(item.tagItemID) == 1)
-        {
             _anim.SetBool("already", true);
-            
-        }
 
         if(PlayerPrefs.GetString(item.character.ToString()) == current_item.tagItemID && current_item.character != Character.NONE)
         {
-
             _anim.SetBool("already", true);
             apply_text.text = "Using";
             apply_text.color = Color.green;
@@ -57,9 +45,7 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
         {
             apply_text.text = "Apply";
             apply_text.color = Color.white;
-
         }
-
     }
 
     public void BuyItem()
@@ -72,27 +58,19 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
         PlayerPrefs.SetInt(current_item.tagItemID, 1);
         PlayerPrefs.Save();
 
-
         overlay.CallOverlay(current_item, this);
-
     }
-
-
 
     public void CallBoughtAnimation()
     {
-
         Debug.Log("Ya se ha comprado");
         _anim.SetBool("bought", true);
-
-
     }
 
     //public void OverlaySyncButton() { }
 
     public void ToggleEquipSkin()
     {
-
         if(PlayerPrefs.GetString(current_item.character.ToString()) == current_item.tagItemID)
         {
             PlayerPrefs.SetString(current_item.character.ToString(), "none");
@@ -100,21 +78,14 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             Debug.Log("Desequipada");
             apply_text.text = "Apply";
             apply_text.color = Color.white;
-
         }
         else
         {
-
-        PlayerPrefs.SetString(current_item.character.ToString(), current_item.tagItemID);
-        PlayerPrefs.Save();
+            PlayerPrefs.SetString(current_item.character.ToString(), current_item.tagItemID);
+            PlayerPrefs.Save();
             Debug.Log("Equipada");
             apply_text.text = "Using";
-        apply_text.color = Color.green;
-
-
+            apply_text.color = Color.green;
         }
-
     }
-
-   
 }

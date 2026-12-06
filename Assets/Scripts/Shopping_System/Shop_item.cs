@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public enum Character
 {
     NONE,
@@ -11,7 +10,6 @@ public enum Character
 }
 
 [CreateAssetMenu(fileName = "Shop", menuName = "Scriptable Objects/Shop_item")]
-
 public class Shop_item : ScriptableObject
 {       
     [SerializeField] public string tagItemID;
@@ -19,7 +17,4 @@ public class Shop_item : ScriptableObject
     [SerializeField] public Sprite shop_skin_img;
     [SerializeField] public string skin_name;
     [SerializeField] public float price;
-
-
-
 }

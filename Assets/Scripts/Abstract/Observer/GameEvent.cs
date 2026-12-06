@@ -2,7 +2,8 @@ public enum LogicEvent
 {
     NULL,
     GAME_START,
-    GAME_END,
+    TRIGGER_VICTORY,
+    TRIGGER_DEFEAT,
     SPAWN_TROOP_REQUEST,
     UPGRADE_TROOP_REQUEST,
     TROOP_PLACED,

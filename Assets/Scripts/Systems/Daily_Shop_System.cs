@@ -36,8 +36,6 @@ public class Daily_Shop_System : MonoBehaviour
             CheckDailyShop();
     }
 
-
-
     private void CheckDailyShop()
     {
         string today = DateTime.Now.ToString("yyyy-MM-dd");
@@ -72,9 +70,7 @@ public class Daily_Shop_System : MonoBehaviour
         // Barajar objetos aleatoriamente.
         for (int i = 0; i < availableItems.Count; i++)
         {
-            int randomIndex = UnityEngine.Random.Range(
-                i, availableItems.Count
-            );
+            int randomIndex = Utils.GetRandom(i, availableItems.Count);
 
             Shop_item temp = availableItems[i];
 
@@ -95,10 +91,8 @@ public class Daily_Shop_System : MonoBehaviour
                 current_shop_items[i] = fallback_shop_item;
             }
 
-            // Guardar índice para persistencia.
-            int savedIndex = i < availableItems.Count
-                ? Array.IndexOf(shop_slot_items_daily, availableItems[i])
-                : -1;
+            // Guardar Ã­ndice para persistencia.
+            int savedIndex = i < availableItems.Count ? Array.IndexOf(shop_slot_items_daily, availableItems[i]) : -1;
 
             PlayerPrefs.SetInt("DailyShopSlot_" + i, savedIndex);
 
@@ -114,16 +108,11 @@ public class Daily_Shop_System : MonoBehaviour
     {
         for (int i = 0; i < total_shop_slots; i++)
         {
-            int savedIndex = PlayerPrefs.GetInt(
-                "DailyShopSlot_" + i, -1
-            );
+            int savedIndex = PlayerPrefs.GetInt("DailyShopSlot_" + i, -1);
 
-            if (savedIndex >= 0 &&
-                savedIndex < shop_slot_items_daily.Length &&
-                shop_slot_items_daily[savedIndex] != null)
+            if (savedIndex >= 0 && savedIndex < shop_slot_items_daily.Length && shop_slot_items_daily[savedIndex] != null)
             {
-                current_shop_items[i] =
-                    shop_slot_items_daily[savedIndex];
+                current_shop_items[i] = shop_slot_items_daily[savedIndex];
             }
             else
             {
@@ -136,18 +125,14 @@ public class Daily_Shop_System : MonoBehaviour
 
     private void InitializeShopSlot(int index, Shop_item item)
     {
-        if (index >= shop_slots_go.Length ||
-            shop_slots_go[index] == null)
+        if (index >= shop_slots_go.Length || shop_slots_go[index] == null)
             return;
 
         Shop_slot slot = shop_slots_go[index].GetComponent<Shop_slot>();
 
         if (slot == null)
         {
-            Debug.LogWarning(
-                "No Shop_slot component found on: " +
-                shop_slots_go[index].name
-            );
+            Debug.LogWarning($"No Shop_slot component found on: {shop_slots_go[index].name}");
             return;
         }
 
@@ -155,7 +140,4 @@ public class Daily_Shop_System : MonoBehaviour
 
         Debug.Log($"Shop Slot {index}: {item.name}");
     }
-
-
-
 }
