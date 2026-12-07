@@ -938,6 +938,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         {
             GameObject controllerObject = GameObject.FindGameObjectWithTag("GameFlowController");
             GameFlowController gfc = controllerObject != null ? controllerObject.GetComponent<GameFlowController>() : null;
+            Debug.Log("GameFlow encontrado :" + gfc != null);
 
             gfc?.TriggerDefeat();
         }

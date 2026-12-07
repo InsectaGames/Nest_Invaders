@@ -1,5 +1,6 @@
 
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,16 +9,19 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
     [Header("Tutorial")]
     [SerializeField] public Sprite[] tutorial_but_sprites;
     [SerializeField] public Button but;
+    [SerializeField] public Button skip_but;
 
     [Header("Canvas")]
     [SerializeField] private GraphicRaycaster graphicRaycaster;
+    [SerializeField] private TMP_Text skip_text;
 
     [Header("Timing")]
     [SerializeField] private float initialDelay = 2f;
-    [SerializeField] private float stepDelay = 0.5f;
+    [SerializeField] private float stepDelay = 0.15f;
     [SerializeField] private float fadeDuration = 0.5f;
 
     private int tutorialSteps;
+    private bool skipTutorial = false;
     private bool canContinue;
     private bool waitingForEvent;
 
@@ -25,6 +29,10 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
     private readonly int[] observerSteps = { 4 ,6};
     private int observerEventsReceived;
     private const int MAX_OBSERVER_EVENTS = 2;
+
+
+  
+
 
     public void UpdateObserver(GameEvent<int> data)
     {
@@ -63,6 +71,12 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
         }
     }
 
+
+    public void OnSkipButtonPressed()
+    {
+        skipTutorial = true;
+    }
+
     void Start()
     {
         gameObject.SetActive(LevelSession.SelectedLevel._tutorial);
@@ -73,7 +87,9 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
         Color color = but.image.color;
         color.a = 0f;
         but.image.color = color;
+        skip_but.image.color = color;
 
+        skip_but.interactable = false;
         but.interactable = false;
         graphicRaycaster.enabled = false;
 
@@ -81,16 +97,46 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
     }
 
 
+    IEnumerator FinalFadeButtonTutorial()
+    {
+        float elapsed = 0f;
+        Color color = but.image.color;
+        Time.timeScale = 1f;
+
+
+        // FADE OUT.
+        elapsed = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            color.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+            but.image.color = color;
+            skip_text.color = color;
+            skip_but.image.color = color;
+
+            yield return null;
+        }
+
+        graphicRaycaster.enabled = false;
+        but.interactable = false;
+        skip_but.interactable = false;
+
+
+    }
+
     IEnumerator TutorialRoutine()
     {
         yield return new WaitForSecondsRealtime(initialDelay);
 
-        while (tutorialSteps < tutorial_but_sprites.Length)
+        while (tutorialSteps < tutorial_but_sprites.Length && !skipTutorial)
         {
             // El juego se pausa al comenzar cada explicación.
-            Time.timeScale = 0f;
+           
 
             yield return new WaitForSecondsRealtime(stepDelay);
+            Time.timeScale = 0f;
 
             // Preparar nuevo sprite.
             but.image.sprite = tutorial_but_sprites[tutorialSteps];
@@ -100,10 +146,13 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
             Color color = but.image.color;
             color.a = 0f;
             but.image.color = color;
+            skip_text.color = color;
+            skip_but.image.color = color;
+
 
             // Activar interacción.
             graphicRaycaster.enabled = true;
-            but.interactable = true;
+            
 
             // FADE IN.
             float elapsed = 0f;
@@ -114,9 +163,14 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
 
                 color.a = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
                 but.image.color = color;
+                skip_but.image.color = color;
+                skip_text.color = color;
 
                 yield return null;
             }
+            
+            but.interactable = true;
+            skip_but.interactable = true;
 
             color.a = 1f;
             but.image.color = color;
@@ -124,9 +178,17 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
             canContinue = true;
 
             // Esperar pulsación.
-            yield return new WaitUntil(() => !canContinue);
+            yield return new WaitUntil(() => !canContinue || skipTutorial);
 
             but.interactable = false;
+            skip_but.interactable = false;
+
+            if (skipTutorial)
+            {
+                StartCoroutine(FinalFadeButtonTutorial());
+                break;
+            }
+                
 
             // FADE OUT.
             elapsed = 0f;
@@ -137,12 +199,15 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
 
                 color.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
                 but.image.color = color;
+                skip_text.color = color;
+                skip_but.image.color = color;
 
                 yield return null;
             }
 
             color.a = 0f;
             but.image.color = color;
+            skip_but.image.color= color;
 
             // Desactivar interacción.
             graphicRaycaster.enabled = false;
@@ -162,6 +227,10 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
                 yield return new WaitForSeconds(stepDelay);
             }
         }
+
+
+        if (skipTutorial)
+            yield break;
 
         // Finalizar tutorial.
         Time.timeScale = 1f;

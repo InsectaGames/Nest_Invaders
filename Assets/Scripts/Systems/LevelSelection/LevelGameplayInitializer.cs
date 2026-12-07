@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections.Generic;
+using System;
 
 public class LevelGameplayInitializer : MonoBehaviour
 {
@@ -89,7 +90,10 @@ public class LevelGameplayInitializer : MonoBehaviour
         if (destroyedEnemyBases >= EnemyBaseInstances.Count)
         {
             if (gameFlowController != null)
+            {
                 gameFlowController.TriggerVictory();
+                Debug.Log("GameFlow encontrado :" + gameFlowController != null);
+            }
             else
                 Debug.LogError("No se puede activar la victoria: GameFlowController es null.");
         }
