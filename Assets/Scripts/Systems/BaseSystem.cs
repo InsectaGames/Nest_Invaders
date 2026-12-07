@@ -989,7 +989,22 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
         UpdateObservers(new GameEvent<ResourceSlot>(data.logicEvent, new ResourceSlot(data.data.res, resources[index].cantidad)));
 
-        UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_1, new ResourceSlot(Resource.FUNGUS, data.data.cantidad)));
+
+        switch (data.data.res)
+        {
+
+
+            case Resource.FUNGUS: 
+                UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_1, new ResourceSlot(Resource.FUNGUS, data.data.cantidad)));
+                break;
+
+
+            case Resource.SPIDERWEBS:
+                UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_2, new ResourceSlot(Resource.SPIDERWEBS, data.data.cantidad)));
+                break;
+        }
+
+       
 
         Debug.Log($"Ahora tengo {resources[index].cantidad} del recurso " + resources[index].res);
     }

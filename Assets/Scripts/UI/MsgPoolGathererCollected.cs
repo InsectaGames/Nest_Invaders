@@ -31,7 +31,7 @@ public class MsgPoolGathererCollected : MonoBehaviour, IObserver<GameEvent<Resou
 
     public void UpdateObserver(GameEvent<ResourceSlot> data)
     {
-        if (data.logicEvent != LogicEvent.RESOURCE_GATHERED_1)
+        if (data.logicEvent != LogicEvent.RESOURCE_GATHERED_1 && data.logicEvent != LogicEvent.RESOURCE_GATHERED_2)
             return;
 
         MsgGathered msg = pool.Get();
@@ -40,7 +40,7 @@ public class MsgPoolGathererCollected : MonoBehaviour, IObserver<GameEvent<Resou
             return;
 
         msg.Initialize(ReleaseMessage);
-        msg.RecieveQuantity(data.data.cantidad);
+        msg.RecieveQuantity(data.data.res,data.data.cantidad);
     }
 
     private void ReleaseMessage(MsgGathered msg)

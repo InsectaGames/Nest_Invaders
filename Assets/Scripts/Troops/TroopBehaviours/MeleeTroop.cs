@@ -333,7 +333,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         if (targetHealth != null && targetHealth.IsDead())
         {
             if (attackTarget.GetFaction() != Faction.ALLY)
-                troop.GambleForSticks(attackTarget.GetDefinition());
+                troop.GambleForSpiderWebs(attackTarget.GetDefinition());
 
             targetHealth.Die();
             enemyToAttack = null;

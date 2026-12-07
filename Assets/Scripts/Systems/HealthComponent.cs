@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,6 +24,8 @@ public class HealthComponent : ASubject<GameEvent<bool>>
 
     [SerializeField] private GameObject death_effect_ally;
     [SerializeField] private GameObject death_effect_enemy;
+
+    [SerializeField] private GameObject spiderweb_res; 
     
     public void Initialize(Faction f, int maxHealth = 100)
     {
@@ -142,8 +145,23 @@ public class HealthComponent : ASubject<GameEvent<bool>>
         {
             if (troop.GetFaction() == Faction.ALLY)
                 Instantiate(death_effect_ally, transform.position, Quaternion.identity);
-            else if (troop.GetFaction() == Faction.ENEMY)
+            else if (troop.GetFaction() == Faction.ENEMY || troop.GetFaction() == Faction.NEUTRAL)
                 Instantiate(death_effect_enemy, transform.position, Quaternion.identity);
+
+
+            if(troop.GetDefinition().type == TroopType.NIGHT_CREATURE)
+            {
+                int rnd_webs = Utils.GetRandomInclusive(1, 4);
+                
+                 for(int i = 0; i < rnd_webs; i++)
+                {
+                    Vector2 randomOffset = new Vector2(Utils.GetRandomFloat(0.1f,0.4f) , Utils.GetRandomFloat(0.1f,0.4f));
+                    Instantiate(spiderweb_res,(Vector2)this.transform.position + randomOffset,Quaternion.identity);
+
+                }
+
+            }
+          
 
             AudioManager.Instance.UpdateObserver(new GameEvent<string>(LogicEvent.TROOP_DEATH, troop.GetFaction().ToString()));
             troop.ReturnToPool();

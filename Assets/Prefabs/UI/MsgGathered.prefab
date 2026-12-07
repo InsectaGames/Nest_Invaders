@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.354, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000024676323, y: 0.00005054474}
-  m_SizeDelta: {x: -0.000049829, y: -0.0001}
+  m_AnchoredPosition: {x: -0.1776, y: -0.012890011}
+  m_SizeDelta: {x: -0.3552, y: -0.025781}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7221255927069546300
 CanvasRenderer:
@@ -74,8 +74,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291187309
-  m_fontColor: {r: 0.427451, g: 0.32156864, b: 0.77647066, a: 1}
+    rgba: 16223397
+  m_fontColor: {r: 0.64550495, g: 0.5471199, b: 0.96981126, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.95
+  m_fontSize: 0.65
   m_fontSizeBase: 1
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -176,8 +176,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0.7800293, y: 0.039978027}
-  m_SizeDelta: {x: 3.008, y: 0.9508}
+  m_AnchoredPosition: {x: 0.27120972, y: 0.15930176}
+  m_SizeDelta: {x: 1.9903, y: 0.7121}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &4541882436351260586
 Canvas:
@@ -254,6 +254,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd9881e9b85a20c4b9d49173b3f1692c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MsgGathered
+  resource_type:
+  - {fileID: -8359476550676043687, guid: 712747f49e6b73248a320ea8e43047f7, type: 3}
+  - {fileID: -84401901515556967, guid: a5a268fa03184e84eaa6b6685149cd88, type: 3}
+  resource: {fileID: 6597647300852383461}
   countText: {fileID: 982010278423877387}
   animator: {fileID: 1180374645710199381}
 --- !u!95 &1180374645710199381
@@ -290,7 +294,7 @@ GameObject:
   - component: {fileID: 2922220716887533997}
   - component: {fileID: 6597647300852383461}
   m_Layer: 5
-  m_Name: fungus
+  m_Name: resource
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -312,7 +316,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0.31164637, y: 1}
-  m_AnchoredPosition: {x: -0.00000047683716, y: -0.012780011}
+  m_AnchoredPosition: {x: -0.00000047683716, y: -0.012779951}
   m_SizeDelta: {x: -0.00000095367, y: -0.0258}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2922220716887533997
@@ -343,7 +347,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3345205881373461989, guid: 594f780d3befec64f91cc54bc0c78870, type: 3}
+  m_Sprite: {fileID: -8359476550676043687, guid: 712747f49e6b73248a320ea8e43047f7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

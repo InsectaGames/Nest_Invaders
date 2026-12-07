@@ -357,7 +357,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
 
     // Método para conseguir palos. De momento, simplemente será una tirada aleatoria en todos los enemigos.
     // En el futuro, solo se debe aplicar a los bichos que suelten palos.
-    public void GambleForSticks(TroopDefinition def)
+    public void GambleForSpiderWebs(TroopDefinition def)
     {
         if (Utils.GetRandomInclusive(0, 100) > def.chanceToDropSticks)
         {
