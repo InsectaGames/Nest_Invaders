@@ -22,7 +22,7 @@ MonoBehaviour:
   passiveAmount: 1
   initialResources:
   - res: 0
-    cantidad: 15
+    cantidad: 999
   - res: 1
     cantidad: 0
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}
@@ -31,7 +31,7 @@ MonoBehaviour:
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: 13.48, y: -6.21}
-  allyBaseHealth: 10
+  allyBaseHealth: 10000
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: 1.42, y: 3.4}
@@ -82,8 +82,8 @@ MonoBehaviour:
     chance: 30
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 4
-  IsMidBossStage: 0
+  IsMidBossStage: 1
   midBossSpawnDistance: 3
   _tutorial: 0
   IsMainBossStage: 0
-  bossPrefab: {fileID: 0}
+  bossPrefab: {fileID: 1358891150988844776, guid: a40c50e7a69cd944393c7840f0a1f4a0, type: 3}

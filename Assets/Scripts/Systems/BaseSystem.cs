@@ -117,6 +117,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
     public int GetSpiderwebs() => GetResourceAmount(Resource.SPIDERWEBS);
 
     private EnemyBaseDefinition enemyBaseDefinition;
+    private ATroop guardian;
 
     public void ConfigureEnemyBase(EnemyBaseDefinition definition) => enemyBaseDefinition = definition;
 
@@ -465,6 +466,27 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
     #endregion
 
+    #region MINIBOSS
+
+    public void ConfigureGuardian(ATroop miniBoss) =>  guardian = miniBoss;
+
+    public ATroop GetLivingGuardian()
+    {
+        if (guardian == null || !guardian.gameObject.activeInHierarchy)
+            return null;
+
+        HealthComponent guardianHealth = guardian.GetHealth();
+
+        if (guardianHealth == null || guardianHealth.IsDead())
+            return null;
+
+        return guardian;
+    }
+
+    public bool IsProtected() => GetLivingGuardian() != null;
+
+    #endregion
+
     #region DEBUG Y TESTING
 
     private ATroop SpawnConfiguredTroop(TroopDefinition definition, Vector3? spawnPosition = null)
@@ -755,8 +777,6 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         if (faction != Faction.ALLY)
             return;
 
-
-
         // buttons[id].OnButtonPressed();
 
         if (towerSummons == null || id < 0 || id >= towerSummons.Count)
@@ -992,19 +1012,14 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
 
         switch (data.data.res)
         {
-
-
             case Resource.FUNGUS: 
                 UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_1, new ResourceSlot(Resource.FUNGUS, data.data.cantidad)));
-                break;
-
+            break;
 
             case Resource.SPIDERWEBS:
                 UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_2, new ResourceSlot(Resource.SPIDERWEBS, data.data.cantidad)));
-                break;
+            break;
         }
-
-       
 
         Debug.Log($"Ahora tengo {resources[index].cantidad} del recurso " + resources[index].res);
     }

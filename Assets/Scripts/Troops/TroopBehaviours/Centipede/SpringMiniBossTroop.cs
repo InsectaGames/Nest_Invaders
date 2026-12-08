@@ -118,8 +118,6 @@ public class SpringMiniBossTroop : MonoBehaviour, ITroop
         if (bodyFollow == null)
             bodyFollow = GetComponent<CentipedeBodyFollow>();
 
-        FindBaseReferences();
-
         lastBodySegmentCount = -1;
         nextAttackTime = 0f;
         isInCombat = false;
@@ -148,24 +146,11 @@ public class SpringMiniBossTroop : MonoBehaviour, ITroop
         patrolInitialized = false;
     }
 
-    private void FindBaseReferences()
+    public void ConfigureProtectedBase(BaseSystem baseSystem)
     {
-        BaseSystem[] sceneBases = FindObjectsByType<BaseSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-
-        enemyBase = null;
-        enemyBaseSystem = null;
-
-        foreach (BaseSystem baseSystem in sceneBases)
-        {
-            if (baseSystem == null)
-                continue;
-
-            if (baseSystem.GetFaction() != Faction.ENEMY)
-                continue;
-
-            enemyBase = baseSystem.transform;
-            enemyBaseSystem = baseSystem;
-        }
+        enemyBaseSystem = baseSystem;
+        enemyBase = baseSystem != null ? baseSystem.transform : null;
+        patrolInitialized = false;
     }
 
     #region MERODEO
@@ -201,13 +186,10 @@ public class SpringMiniBossTroop : MonoBehaviour, ITroop
     private void HandlePatrol()
     {
         if (enemyBase == null)
-        {
-            FindBaseReferences();
-            InitializePatrol();
-        }
+            return;
 
         if (!patrolInitialized)
-            return;
+            InitializePatrol();
 
         Vector2 position = transform.position;
         Vector2 offset = position - patrolCenter;
@@ -368,25 +350,8 @@ public class SpringMiniBossTroop : MonoBehaviour, ITroop
 
         reinforcementsSpawned = true;
 
-        if (enemyBaseSystem == null)
-            FindEnemyBaseSystem();
-
         if (enemyBaseSystem != null)
             enemyBaseSystem.SpawnBossReinforcements(reinforcementCount);
-    }
-
-    private void FindEnemyBaseSystem()
-    {
-        BaseSystem[] bases = FindObjectsByType<BaseSystem>(FindObjectsSortMode.None);
-
-        foreach (BaseSystem baseSystem in bases)
-        {
-            if (baseSystem != null && baseSystem.GetFaction() == Faction.ENEMY)
-            {
-                enemyBaseSystem = baseSystem;
-                return;
-            }
-        }
     }
 
     #endregion

@@ -1,4 +1,3 @@
-
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -29,10 +28,6 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
     private readonly int[] observerSteps = { 4 ,6};
     private int observerEventsReceived;
     private const int MAX_OBSERVER_EVENTS = 2;
-
-
-  
-
 
     public void UpdateObserver(GameEvent<int> data)
     {
@@ -77,7 +72,7 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
         skipTutorial = true;
     }
 
-    void Start()
+    private void Start()
     {
         gameObject.SetActive(LevelSession.SelectedLevel._tutorial);
 
@@ -96,13 +91,11 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
         StartCoroutine(TutorialRoutine());
     }
 
-
-    IEnumerator FinalFadeButtonTutorial()
+    private IEnumerator FinalFadeButtonTutorial()
     {
         float elapsed = 0f;
         Color color = but.image.color;
         Time.timeScale = 1f;
-
 
         // FADE OUT.
         elapsed = 0f;
@@ -122,18 +115,15 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
         graphicRaycaster.enabled = false;
         but.interactable = false;
         skip_but.interactable = false;
-
-
     }
 
-    IEnumerator TutorialRoutine()
+    private IEnumerator TutorialRoutine()
     {
         yield return new WaitForSecondsRealtime(initialDelay);
 
         while (tutorialSteps < tutorial_but_sprites.Length && !skipTutorial)
         {
             // El juego se pausa al comenzar cada explicación.
-           
 
             yield return new WaitForSecondsRealtime(stepDelay);
             Time.timeScale = 0f;
@@ -149,10 +139,8 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
             skip_text.color = color;
             skip_but.image.color = color;
 
-
             // Activar interacción.
             graphicRaycaster.enabled = true;
-            
 
             // FADE IN.
             float elapsed = 0f;
@@ -227,7 +215,6 @@ public class Tutorial_canvas : MonoBehaviour, IObserver<GameEvent<int>>
                 yield return new WaitForSeconds(stepDelay);
             }
         }
-
 
         if (skipTutorial)
             yield break;

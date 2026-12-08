@@ -26,7 +26,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     private float nextAttackTime = 0f;
     private float enemyStartTime;
     private float nextTargetUpdateTime;
-    private float nextBossCheckTime;
+    private float nextThreatCheckTime;
 
     private bool returningToBase;
 
@@ -62,7 +62,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
                 returningToBase = false;
                 isAttacking = false;
 
-                _animator.SetBool(attackAnimation, false);
+                AttackAnimation(false);
                 troop.SetMovementStopped(false);
             }
             else if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
@@ -72,16 +72,27 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             }
         }
 
-        if (Time.time >= nextBossCheckTime)
+        if (Time.time >= nextThreatCheckTime)
         {
-            nextBossCheckTime = Time.time + targetUpdateInterval;
+            nextThreatCheckTime = Time.time + targetUpdateInterval;
 
-            if (troop.GetFaction() == Faction.ALLY)
+            ATroop nearbyEnemy = CombatSystem.FindClosestEnemy(troop, troop.GetDefinition().attackReach);
+            bool targetingBoss  = false;
+
+            if(enemyToAttack != null)
             {
-                ATroop boss = CombatSystem.GetLivingSpringMiniBoss(Faction.ENEMY);
+                TroopDefinition bossDefinition = enemyToAttack.GetDefinition();
+                targetingBoss = enemyToAttack != null && bossDefinition != null && bossDefinition.type == TroopType.SPRING_MINIBOSS;
+            }
 
-                if (boss != null && enemyToAttack != boss)
-                    SetCombatTarget(boss, true);
+            if (nearbyEnemy != null && (enemyToAttack == null || targetingBoss || baseAttackTarget != null))
+            {
+                baseAttackTarget = null;
+                isAttacking = false;
+
+                AttackAnimation(false);
+
+                SetCombatTarget(nearbyEnemy, true);
             }
         }
 
@@ -100,7 +111,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             }
             else
             {
-                _animator.SetBool("melee_attacking", false);
+                AttackAnimation(false);
                 ReturnToEnemyBase();
                 return;
             }
@@ -138,6 +149,8 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     private bool CanAttackNow() => 
         (troop.GetFaction() == Faction.ENEMY && Time.time < enemyStartTime + enemyAttackPriorityDelay) ? false : true;
 
+    private void SetAttackAnimation() => attackAnimation = troop.GetDefinition().type == TroopType.TANK ? "tank_attacking" : "melee_attacking";
+
     public void InitializeBehaviour()
     {
         if (troop == null)
@@ -154,23 +167,18 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         enemyToAttack = null;
         nextAttackTime = 0f;
         nextTargetUpdateTime = 0f;
-        nextBossCheckTime = 0f;
+        nextThreatCheckTime = 0f;
         returningToBase = false;
 
         isAttacking = false;
         attackTarget = null;
 
-        attackAnimation = troop.GetDefinition().type == TroopType.TANK ? "tank_attacking" : "melee_attacking";
+        SetAttackAnimation();
         _animator.SetBool(attackAnimation, false);
 
         troop.SetMovementStopped(false);
 
-        ATroop boss = troop.GetFaction() == Faction.ALLY ? CombatSystem.GetLivingSpringMiniBoss(Faction.ENEMY) : null;
-
-        if (boss != null)
-            SetCombatTarget(boss, true);
-        else
-            ReturnToEnemyBase();
+        ReturnToEnemyBase();
     }
 
     public void ResetBehaviour()
@@ -180,7 +188,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
         enemyToAttack = null;
         nextAttackTime = 0f;
-        nextBossCheckTime = 0f;
+        nextThreatCheckTime = 0f;
         enemyStartTime = 0f;
 
         isAttacking = false;
@@ -251,6 +259,14 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         if (baseToAttack == null)
         {
             Debug.LogWarning($"{name}: no se ha encontrado una base enemiga.");
+            return;
+        }
+
+        ATroop guardian = baseToAttack.GetLivingGuardian();
+
+        if (CombatSystem.IsValidEnemy(troop, guardian))
+        {
+            SetCombatTarget(guardian, true);
             return;
         }
 
@@ -349,7 +365,9 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         baseAttackTarget = null;
 
         if (_animator != null)
-            _animator.SetBool(attackAnimation, false);
+        {
+            AttackAnimation(false);
+        }
 
         if (wasAttackingBase)
             return;
@@ -360,6 +378,14 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             troop.SetMovementStopped(false);
             returningToBase = false;
         }
+    }
+
+    private void AttackAnimation(bool performed)
+    {
+        if(attackAnimation != "tank_attacking" || attackAnimation != "melee_attacking")
+            SetAttackAnimation();
+        
+        _animator.SetBool(attackAnimation, performed);
     }
 
     #endregion

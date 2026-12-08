@@ -71,16 +71,17 @@ public class HealthComponent : ASubject<GameEvent<bool>>
         int result = Health - amount;
         Health = (result < 0) ? 0 : result;
 
-        if(this.gameObject.tag != "Base")
+        if (this.gameObject.tag != "Base")
             StartCoroutine(RecieveDamageAnimation());
-
-
         
         UpdateHealthUI();
         // if(IsDead()) { Die(); }
     }
     private IEnumerator RecieveDamageAnimation()
     {
+        if(spriteRenderer == null)
+            yield break;
+        
         spriteRenderer.color = Color.red;
 
         float duration = 0.5f;
@@ -143,25 +144,18 @@ public class HealthComponent : ASubject<GameEvent<bool>>
 
         if (troop != null)
         {
-            if (troop.GetFaction() == Faction.ALLY)
-                Instantiate(death_effect_ally, transform.position, Quaternion.identity);
-            else if (troop.GetFaction() == Faction.ENEMY || troop.GetFaction() == Faction.NEUTRAL)
-                Instantiate(death_effect_enemy, transform.position, Quaternion.identity);
+            Instantiate(troop.GetFaction() == Faction.ALLY ? death_effect_ally : death_effect_enemy, transform.position, Quaternion.identity);
 
-
-            if(troop.GetDefinition().type == TroopType.NIGHT_CREATURE)
+            if(troop.GetDefinition().type == TroopType.NIGHT_CREATURE && spiderweb_res != null)
             {
                 int rnd_webs = Utils.GetRandomInclusive(1, 4);
                 
-                 for(int i = 0; i < rnd_webs; i++)
+                for(int i = 0; i < rnd_webs; i++)
                 {
                     Vector2 randomOffset = new Vector2(Utils.GetRandomFloat(0.1f,0.4f) , Utils.GetRandomFloat(0.1f,0.4f));
                     Instantiate(spiderweb_res,(Vector2)this.transform.position + randomOffset,Quaternion.identity);
-
                 }
-
             }
-          
 
             AudioManager.Instance.UpdateObserver(new GameEvent<string>(LogicEvent.TROOP_DEATH, troop.GetFaction().ToString()));
             troop.ReturnToPool();

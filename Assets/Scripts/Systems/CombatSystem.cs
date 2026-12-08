@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class CombatSystem
 {
-    private static ATroop cachedSpringMiniBoss;
-
     #region ATAQUE
 
     public static void PerformAttack(ATroop attacker, ATroop target)
@@ -20,6 +18,9 @@ public class CombatSystem
             return;
 
         if (attacker.GetFaction() == target.GetFaction())
+            return;
+
+        if (target.IsProtected())
             return;
 
         HealthComponent health = target.GetHealth();
@@ -100,6 +101,9 @@ public class CombatSystem
         if (attacker.GetDefinition() == null || attacker.GetFaction() == target.GetFaction())
             return false;
 
+        if (target.IsProtected())
+            return false;
+
         float attackReach = attacker.GetDefinition().attackReach;
         float sqrDistance = (target.transform.position - attacker.transform.position).sqrMagnitude;
 
@@ -111,12 +115,6 @@ public class CombatSystem
     {
         if (attacker == null || attacker.GetDefinition() == null)
             return null;
-
-        // El minijefe tiene prioridad absoluta mientras siga vivo.
-        ATroop boss = GetLivingSpringMiniBoss(attacker.GetFaction() == Faction.ALLY ? Faction.ENEMY : Faction.ALLY);
-
-        if (boss != null && IsValidEnemy(attacker, boss))
-            return boss;
 
         Collider2D[] detectedObjects = Physics2D.OverlapCircleAll(attacker.transform.position, detectionRadius);
 
@@ -160,48 +158,22 @@ public class CombatSystem
 
     #region MINI JEFE
 
-    public static ATroop GetLivingSpringMiniBoss(Faction faction)
+    public static ATroop GetProtectedGuardian(ATroop attacker)
     {
-        if (cachedSpringMiniBoss != null)
-        {
-            HealthComponent health = cachedSpringMiniBoss.GetHealth();
+        if (attacker == null)
+            return null;
 
-            if (IsValidMiniBoss(cachedSpringMiniBoss, faction, health))
-            {
-                return cachedSpringMiniBoss;
-            }
+        Faction enemyFaction = attacker.GetFaction() == Faction.ALLY ? Faction.ENEMY : Faction.ALLY;
 
-            cachedSpringMiniBoss = null;
-        }
+        BaseSystem targetBase = attacker.FindBaseSystem(enemyFaction);
 
-        ATroop[] troops = Object.FindObjectsByType<ATroop>(FindObjectsSortMode.None);
+        if (targetBase == null)
+            return null;
 
-        foreach (ATroop candidate in troops)
-        {
-            if (candidate == null || candidate.GetDefinition() == null)
-                continue;
+        ATroop guardian = targetBase.GetLivingGuardian();
 
-            if (candidate.GetDefinition().type != TroopType.SPRING_MINIBOSS || candidate.GetFaction() != faction)
-                continue;
-
-            HealthComponent health = candidate.GetHealth();
-
-            if (health == null || health.IsDead())
-                continue;
-
-            cachedSpringMiniBoss = candidate;
-            return cachedSpringMiniBoss;
-        }
-
-        return null;
+        return IsValidEnemy(attacker, guardian) ? guardian : null;
     }
-
-    private static bool IsValidMiniBoss(ATroop miniBoss, Faction faction, HealthComponent health) =>
-        miniBoss.gameObject.activeInHierarchy && miniBoss.GetDefinition() != null &&
-        miniBoss.GetDefinition().type == TroopType.SPRING_MINIBOSS &&
-        miniBoss.GetFaction() == faction && health != null && !health.IsDead();
-
-    public static bool HasLivingSpringMiniBoss(Faction faction) => GetLivingSpringMiniBoss(faction) != null;
 
     #endregion
 }
