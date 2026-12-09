@@ -995,9 +995,6 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
         if (data.logicEvent != LogicEvent.RESOURCE_GATHER_1 && data.logicEvent != LogicEvent.RESOURCE_GATHER_2)
             return;
 
-        if (data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
-            return;
-
         int index = GetResourceIndex(data.data.res);
 
         if (index < 0)
