@@ -32,18 +32,7 @@ public class HealthComponent : ASubject<GameEvent<bool>>
         Health = maxHealth;
         MaxHealth = maxHealth;
 
-        int index;
-
-        switch (f)
-        {
-            case Faction.ALLY:
-                index = 0;
-                break;
-
-            default:
-                index = 1;
-                break;
-        }
+        int index = (f == Faction.ALLY) ? 0 : 1;
 
         if (typeFill == null || typeFill.Length <= index || typeBg == null || typeBg.Length <= index)
         {
@@ -133,12 +122,11 @@ public class HealthComponent : ASubject<GameEvent<bool>>
             fillbar.color = Color.Lerp(Color.red, Color.yellow, t);
         }
         */
-
     }
 
     public bool IsDead() => Health <= 0;
 
-    public void Die()
+    public void Die(ATroop attacker = null)
     {
         ATroop troop = GetComponent<ATroop>();
 
@@ -146,18 +134,13 @@ public class HealthComponent : ASubject<GameEvent<bool>>
         {
             Instantiate(troop.GetFaction() == Faction.ALLY ? death_effect_ally : death_effect_enemy, transform.position, Quaternion.identity);
 
-            if(troop.GetDefinition().type == TroopType.NIGHT_CREATURE && spiderweb_res != null)
+            TroopDefinition troopDefinition = troop.GetDefinition();
+
+            if(troopDefinition != null && troopDefinition.type == TroopType.NIGHT_CREATURE && attacker != null && attacker.GetFaction() == Faction.ALLY)
             {
-                int rnd_webs = Utils.GetRandomInclusive(1, 4);
-                
-                for(int i = 0; i < rnd_webs; i++)
-                {
-                    Vector2 randomOffset = new Vector2(Utils.GetRandomFloat(0.1f,0.4f) , Utils.GetRandomFloat(0.1f,0.4f));
-                    Instantiate(spiderweb_res,(Vector2)this.transform.position + randomOffset,Quaternion.identity);
-                }
+                troop.GambleForSpiderWebs(troopDefinition);
             }
 
-            AudioManager.Instance.UpdateObserver(new GameEvent<string>(LogicEvent.TROOP_DEATH, troop.GetFaction().ToString()));
             troop.ReturnToPool();
             return;
         }

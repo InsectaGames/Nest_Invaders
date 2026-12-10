@@ -9,7 +9,7 @@ public class CombatSystem
         if (!IsValidEnemy(attacker, target))
             return;
 
-        ApplyDamage(target.gameObject, attacker.GetDefinition().strength);
+        ApplyDamage(target.gameObject, attacker.GetDefinition().strength, attacker);
     }
 
     public static void PerformAttack(ATroop attacker, BaseSystem target)
@@ -32,7 +32,7 @@ public class CombatSystem
     }
 
     // Aplicar el daño.
-    private static void ApplyDamage(GameObject obj, int damage = 0)
+    private static void ApplyDamage(GameObject obj, int damage = 0, ATroop attacker = null)
     {
         HealthComponent health = obj.GetComponent<HealthComponent>();
 
@@ -40,6 +40,9 @@ public class CombatSystem
             return;
 
         health.TakeDamage(damage);
+
+        if (health.IsDead())
+            health.Die(attacker);
     }
 
     #endregion

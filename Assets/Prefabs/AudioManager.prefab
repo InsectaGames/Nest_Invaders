@@ -442,8 +442,6 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 0359c533e42f21a4984dc5092f692e64, type: 3}
   - name: Night_Theme
     clip: {fileID: 8300000, guid: fac4021f5e36e1c40a731bb2e2d9d203, type: 3}
-  - name: Ally_Death_Sound
-    clip: {fileID: 8300000, guid: 747a2538d0fde934ab0b3e3473805a7e, type: 3}
   - name: UI_Sound
     clip: {fileID: 8300000, guid: 417dbfc345d8f594ca77360fc2aeba70, type: 3}
   - name: Victory_Theme

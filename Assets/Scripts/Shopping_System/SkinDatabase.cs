@@ -89,7 +89,7 @@ public class SkinDatabase : MonoBehaviour
         if (skinsByName.TryGetValue(skinName, out int id))
             return id;
 
-        Debug.LogWarning("Skin no encontrada: " + skinName);
+        // Debug.LogWarning("Skin no encontrada: " + skinName);
         return -1;
     }
 

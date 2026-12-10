@@ -17,7 +17,7 @@ MonoBehaviour:
   difficulty: 1
   nextLevel: {fileID: 11400000, guid: 44fc952439a48a3489f5d7f76c1cdfe6, type: 2}
   dayLength: 100
-  nightLength: 30
+  nightLength: 300
   passiveCooldown: 30
   passiveAmount: 2
   initialResources:

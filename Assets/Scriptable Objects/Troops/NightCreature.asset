@@ -20,7 +20,11 @@ MonoBehaviour:
   speed: 5
   strength: 50
   attackReach: 2
-  chanceToDropSticks: 50
+  canDropCobwebs: 1
+  chanceToDropWebs: 100
+  chanceToDropMore: 50
   recursos: []
   capacity: []
+  GatheringLevel: 0
+  maxActiveTroops: 10
   bhvRunner: {fileID: 0}

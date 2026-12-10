@@ -359,10 +359,13 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
     // En el futuro, solo se debe aplicar a los bichos que suelten palos.
     public void GambleForSpiderWebs(TroopDefinition def)
     {
-        if (Utils.GetRandomInclusive(0, 100) > def.chanceToDropSticks)
-        {
-            this.SendResourceEvent(LogicEvent.RESOURCE_GATHER_2, new ResourceSlot(Resource.SPIDERWEBS, 1));
-        }
+        if(!def.canDropCobwebs)
+            return;
+        
+        int randomNumber = Utils.GetRandomInclusive(0, 100);
+        bool dropsWeb = randomNumber <= def.chanceToDropWebs;
+        bool dropsMore = randomNumber <= def.chanceToDropMore;
+        SendResourceEvent(LogicEvent.RESOURCE_GATHER_2, new ResourceSlot(Resource.SPIDERWEBS, dropsWeb ? (dropsMore ? 2 : 1) : 0));
     }
 
     #endregion

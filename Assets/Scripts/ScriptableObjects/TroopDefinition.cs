@@ -17,7 +17,11 @@ public class TroopDefinition : ScriptableObject
     public float speed;
     public int strength;
     public int attackReach;
-    public int chanceToDropSticks = 0;
+
+    [Header("Cobwebs")]
+    public bool canDropCobwebs = false;
+    public int chanceToDropWebs = 0;
+    public int chanceToDropMore = 0;
 
     [Header("Recursos")]
     public ResourceSlot[] recursos;  // <Resource, int>  ==== ResourceInventory   Cost[] cost;

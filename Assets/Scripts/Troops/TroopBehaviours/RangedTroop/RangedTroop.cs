@@ -11,7 +11,7 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
     [Header("Detección")]
     [SerializeField, Min(1f)] private float detectionRadius = 10f;
     [SerializeField, Min(0.1f)] private float dangerRadius = 3f;
-    //[SerializeField, Min(0.05f)] private float targetUpdateInterval = 0.2f;
+    [SerializeField, Min(0.05f)] private float targetUpdateInterval = 0.2f;
 
     [Header("Combate")]
     [SerializeField, Min(0.1f)] private float attackCooldown = 1.5f;
@@ -46,7 +46,6 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
 
     private bool repositioning;
     private bool returningToBase;
-    private Vector3 repositionDestination;
 
     private void Awake()
     {
@@ -65,44 +64,42 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
 
         UpdateSpriteVisuals();
 
-        if (attackingBase)
-        {
-            HandleBaseAttack();
-            return;
-        }
-
         // Actualizar periódicamente los objetivos.
         if (Time.time >= nextTargetUpdateTime)
         {
+            nextTargetUpdateTime = Time.time + targetUpdateInterval;
+
             dangerTarget = CombatSystem.FindClosestEnemy(troop, dangerRadius);
 
-            ATroop nearbyEnemy = CombatSystem.FindClosestEnemy(troop, detectionRadius);
-            bool targetingBoss = false;
-
-            if(currentTarget != null)
+            if (!attackingBase)
             {
-                TroopDefinition bossDefinition = currentTarget.GetDefinition();
-                targetingBoss = currentTarget != null && bossDefinition != null && bossDefinition.type == TroopType.SPRING_MINIBOSS;
-            }
+                ATroop nearbyEnemy = CombatSystem.FindClosestEnemy(troop, detectionRadius);
 
-            if (nearbyEnemy != null && (!IsInCombat || targetingBoss || attackingBase))
-            {
-                currentTarget = nearbyEnemy;
-                attackingBase = false;
-                returningToBase = false;
+                if (nearbyEnemy != null && currentTarget == null && nearbyEnemy != currentTarget)
+                {
+                    if (repositioning)
+                        FinishRepositioning();
+
+                    currentTarget = nearbyEnemy;
+                    returningToBase = false;
+                    repositioning = false;
+                    agent.speed = normalSpeed;
+
+                    troop.SetMovementStopped(false);
+                }
             }
+        }
+
+        if (attackingBase || returningToBase)
+        {
+            HandleBaseAttack();
+            return;
         }
 
         if (repositioning && IsInCombat && currentTarget.GetDefinition().type == TroopType.SPRING_MINIBOSS)
         {
             FinishRepositioning();
-        }
-
-        if (attackingBase && !IsInCombat)
-        {
-            HandleBaseAttack();
-            return;
-        }
+        } 
 
         // Si ya está reposicionándose, debe terminar el desplazamiento.
         if (repositioning)
@@ -239,6 +236,9 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
 
         if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
         {
+            attackingBase = true;
+            returningToBase = false;
+
             troop.SetMovementStopped(true);
 
             if (!isShooting && Time.time >= nextAttackTime)
@@ -358,7 +358,6 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
                 continue;
 
             repositioning = true;
-            repositionDestination = agent.destination;
 
             nextRepositionTime = Time.time + repositionCooldown;
 
@@ -438,7 +437,7 @@ public class RangedTroop : MonoBehaviour, ITroop, ICombatState
         }
 
         returningToBase = true;
-        attackingBase = true;
+        attackingBase = false;
         troop.SetMovementStopped(false);
         troop.SetTarget(baseToAttack.transform);
     }
