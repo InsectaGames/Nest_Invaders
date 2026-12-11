@@ -50,6 +50,8 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
 
         if (spriteRenderer != null)
             originalColor = spriteRenderer.color;
+
+        this.agent.isStopped = true;
     }
 
     private void Update()
@@ -60,7 +62,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)
             return;
 
-        UpdateSpriteVisuals();
+        //UpdateSpriteVisuals();
 
         // Buscar o actualizar el objetivo periódicamente.
         if (Time.time >= nextTargetUpdateTime)
@@ -118,6 +120,10 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         if (troop != null)
             troop.SetMovementStopped(false);
     }
+
+    public void OnPrepareMovement() => this.agent.isStopped = false;
+    public void OnStopMovement() => this.agent.isStopped = true;
+
 
     public void ResetBehaviour()
     {
@@ -270,7 +276,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
 
     private void HandleWandering()
     {
-        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh || agent.isStopped)
             return;
 
         // Si ya tiene un destino válido, mantenerlo.
