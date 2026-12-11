@@ -35,9 +35,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
         // GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
 
-        if (LevelSession.SelectedLevel._tutorial)
-            AddObserver(FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include).GetComponent<Tutorial_canvas>());
-
         GameObject[] _go = GameObject.FindGameObjectsWithTag("Base");
 
         foreach (var go in _go)
@@ -205,9 +202,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         // Solo se reacciona si el ID coincide con el botón.
         if (data.data != buttonID)
             return;
-
-        if (LevelSession.SelectedLevel._tutorial && data.data == 1)
-            UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, 0));
     }
 
 /*

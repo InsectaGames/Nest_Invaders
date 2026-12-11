@@ -25,7 +25,7 @@ public class HealthComponent : ASubject<GameEvent<bool>>
     [SerializeField] private GameObject death_effect_ally;
     [SerializeField] private GameObject death_effect_enemy;
 
-    [SerializeField] private GameObject spiderweb_res; 
+    
     
     public void Initialize(Faction f, int maxHealth = 100)
     {

@@ -11,11 +11,7 @@ public class UIMenuController : ASubject<GameEvent<string>>, ISubject<GameEvent<
     {
         _animDisplay = GetComponent<Animator>();
 
-        if (SceneManager.GetActiveScene().name == "Main_arena")
-        {
-           if(LevelSession.SelectedLevel._tutorial)
-            AddObserver(FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include).GetComponent<Tutorial_canvas>());
-        }
+      
     }
 
     public void OnUIButtonPressed()
