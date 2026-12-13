@@ -826,6 +826,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 347150125}
     m_Modifications:
+    - target: {fileID: 643590458144136223, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -15.982544
+      objectReference: {fileID: 0}
+    - target: {fileID: 1056155387674946352, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -15.657227
+      objectReference: {fileID: 0}
     - target: {fileID: 1137754338019286690, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: shp_it
       value: 
@@ -840,7 +848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1725189065527461213, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.99998474
+      value: -0.9999695
       objectReference: {fileID: 0}
     - target: {fileID: 2377983347581233978, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_Pivot.x
@@ -932,10 +940,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
@@ -943,7 +955,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 347150126}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 805413032}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
@@ -951,11 +971,23 @@ PrefabInstance:
       value: OnUIButtonPressed
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: BuyItem
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: UIMenuController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Shop_slot, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -968,6 +1000,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4062008077862665118, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
   m_PrefabInstance: {fileID: 805413030}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &805413032 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1137754338019286690, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+  m_PrefabInstance: {fileID: 805413030}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 805413031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dcee72bd16e7747b73c9d0b445e16a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shop_slot
 --- !u!1 &964756524
 GameObject:
   m_ObjectHideFlags: 0
@@ -1486,6 +1529,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Daily_Shop_System
   shop_slot_items_daily:
   - {fileID: 11400000, guid: 03e4d8ab28ce20249a9ede872e251c44, type: 2}
+  - {fileID: 11400000, guid: 26fd95584f8290d47908594b998cd1bf, type: 2}
+  - {fileID: 11400000, guid: 4e9874a9372ac254ea99fc512b2fe852, type: 2}
+  - {fileID: 11400000, guid: cdad0f545ce7c7b4e9cc960a051b16cd, type: 2}
   fallback_shop_item: {fileID: 11400000, guid: d4fd3f7675e45744aa77365b926f6925, type: 2}
   shop_slots_go:
   - {fileID: 4529106860037748796}
@@ -1770,6 +1816,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 347150125}
     m_Modifications:
+    - target: {fileID: 643590458144136223, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -15.982605
+      objectReference: {fileID: 0}
+    - target: {fileID: 1056155387674946352, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -15.657288
+      objectReference: {fileID: 0}
     - target: {fileID: 1137754338019286690, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: shp_it
       value: 
@@ -1876,27 +1930,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 347150126}
+      objectReference: {fileID: 1901492724}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnUIButtonPressed
+      value: BuyItem
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UIMenuController, Assembly-CSharp
+      value: Shop_slot, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Shop_slot, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1912,6 +1978,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4062008077862665118, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
   m_PrefabInstance: {fileID: 1901492722}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1901492724 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1137754338019286690, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+  m_PrefabInstance: {fileID: 1901492722}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901492723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dcee72bd16e7747b73c9d0b445e16a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Shop_slot
 --- !u!1001 &627956714439589293
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2005,6 +2082,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0.000022888184
       objectReference: {fileID: 0}
+    - target: {fileID: 1725189065527461213, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.99998474
+      objectReference: {fileID: 0}
     - target: {fileID: 2377983347581233978, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2088,6 +2169,34 @@ PrefabInstance:
     - target: {fileID: 4062008077862665118, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
       propertyPath: m_Name
       value: Shopping_slot_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 347150126}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: OnUIButtonPressed
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UIMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8037859229676572328, guid: a8d1ffe60a61ec447b7f83c7874995b0, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

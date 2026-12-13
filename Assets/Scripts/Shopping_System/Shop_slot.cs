@@ -21,21 +21,36 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
 
     private void Awake() =>  _anim = this.GetComponent<Animator>();
 
+
     public void InitializeSlot(Shop_item item)
     {
         current_item = item;
 
         if (current_item == null)
+        {
+            Debug.LogError($"[{gameObject.name}] Shop_item is NULL!");
             return;
+        }
+
+        if (skin == null || Skin_name == null || price_text == null)
+        {
+            Debug.LogError($"[{gameObject.name}] Missing UI references!");
+            return;
+        }
+
+        Debug.Log($"[{gameObject.name}] Initializing: {item.name}");
 
         skin.sprite = item.shop_skin_img;
         Skin_name.text = item.skin_name;
         price_text.text = "€ " + item.price.ToString();
 
-        if(PlayerPrefs.GetInt(item.tagItemID) == 1)
+        if (PlayerPrefs.GetInt(item.tagItemID) == 1)
             _anim.SetBool("already", true);
+        else
+            _anim.SetBool("already", false);
 
-        if(PlayerPrefs.GetString(item.character.ToString()) == current_item.tagItemID && current_item.character != Character.NONE)
+        if (PlayerPrefs.GetString(item.character.ToString()) == current_item.tagItemID &&
+            current_item.character != Character.NONE)
         {
             _anim.SetBool("already", true);
             apply_text.text = "Using";
@@ -47,6 +62,7 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             apply_text.color = Color.white;
         }
     }
+
 
     public void BuyItem()
     {

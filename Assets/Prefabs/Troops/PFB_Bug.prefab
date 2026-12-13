@@ -549,6 +549,11 @@ MonoBehaviour:
   spriteRenderer: {fileID: 2716294022404114053}
   normalFallbackTint: {r: 1, g: 1, b: 1, a: 1}
   specialFallbackTint: {r: 1, g: 0.5, b: 0.2, a: 1}
+  skinDatabase: {fileID: 0}
+  Gath_skin_num: 0
+  Melee_skin_num: 0
+  Ranged_skin_num: 0
+  Tank_skin_num: 0
 --- !u!114 &5970411232637596535
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,6 @@
 # SKIN DATABASE
 # ID|SKIN_NAME
 1|0_gatherer_miner_hat
+2|1_party_hat_ranged
+3|2_nerdy_golem_glasses
+4|3_moustache_ant
