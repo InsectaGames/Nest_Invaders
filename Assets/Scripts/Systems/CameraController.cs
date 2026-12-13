@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class CameraController : MonoBehaviour
 {
@@ -17,10 +19,19 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float zoomMaximo = 7f;
     [SerializeField] private float zoomSpeed = 0.15f;
 
+    [Header("Configuración táctil")]
+    [SerializeField] private float touchDragSpeed = 1f;
+    [SerializeField] private float touchZoomSpeed = 0.01f;
+
     private Camera camara;
 
     private Vector3 lastMousePosition;
     private bool isDragging = false;
+
+    private Vector2 lastTouchPosition;
+    private bool isTouchDragging = false;
+
+    private float lastPinchDistance = 0f;
 
     [Header("Referencias")]
     [SerializeField] private GameFlowController gameFlowController;
@@ -36,16 +47,26 @@ public class CameraController : MonoBehaviour
         // Posición inicial según nivel.
         LevelDefinition level = LevelSession.SelectedLevel;
 
-        if(level != null)
+        if (level != null)
         {
             transform.position = new Vector3(level.startingCameraPosition.x, level.startingCameraPosition.y, transform.position.z);
 
             // Zoom inicial según nivel.
             float startingZoom = level.startingCameraZoom;
 
-            if(camara != null)
+            if (camara != null)
                 camara.orthographicSize = Mathf.Clamp(startingZoom, zoomMinimo, zoomMaximo);
         }
+    }
+
+    private void OnEnable()
+    {
+        EnhancedTouchSupport.Enable();
+    }
+
+    private void OnDisable()
+    {
+        EnhancedTouchSupport.Disable();
     }
 
     private void Update()
@@ -53,14 +74,23 @@ public class CameraController : MonoBehaviour
         if (gameFlowController != null && gameFlowController.GamePaused)
         {
             isDragging = false;
+            isTouchDragging = false;
+            lastPinchDistance = 0f;
             return;
         }
+
         HandleKeyboardMovement();
         HandleMouseDrag();
+        HandleTouchDrag();
         HandleMouseZoom();
+        HandleTouchZoom();
+
         ApplyCameraLimits();
     }
 
+    // ----------------------------------
+    // MOVIMIENTO CON TECLADO
+    // ----------------------------------
     private void HandleKeyboardMovement()
     {
         float horizontalInput = 0f;
@@ -78,8 +108,14 @@ public class CameraController : MonoBehaviour
         transform.Translate(direction * keyboardSpeed * Time.deltaTime, Space.World);
     }
 
+    // ----------------------------------
+    // MOVIMIENTO CON RATON
+    // ----------------------------------
     private void HandleMouseDrag()
     {
+        if (Touch.activeTouches.Count > 0)
+            return;
+
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
             isDragging = false;
@@ -114,9 +150,69 @@ public class CameraController : MonoBehaviour
         lastMousePosition = currentMousePosition;
     }
 
+    // ----------------------------------
+    // MOVIMIENTO TACTIL
+    // ----------------------------------
+
+    private void HandleTouchDrag()
+    {
+        var touches = Touch.activeTouches;
+
+        if (touches.Count == 0)
+        {
+            isTouchDragging = false;
+            return;
+        }
+
+        // Dos dedos en pantalla solo para zoom.
+        if (touches.Count >= 2)
+        {
+            isTouchDragging = false;
+            return;
+        }
+
+        Touch touch = touches[0];
+
+        // Evitar mover la cámara al interactuar con la UI.
+        if (touch.phase == UnityEngine.InputSystem.TouchPhase.Began)
+        {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.touchId))
+            {
+                isTouchDragging = false;
+                return;
+            }
+
+            lastTouchPosition = touch.screenPosition;
+            isTouchDragging = true;
+            return;
+        }
+
+        if (!isTouchDragging)
+            return;
+
+        if (touch.phase == UnityEngine.InputSystem.TouchPhase.Moved)
+        {
+            Vector2 delta = touch.screenPosition - lastTouchPosition;
+
+            float worldUnitsPerPixel = (camara.orthographicSize * 2f) / Screen.height;
+
+            Vector3 movement = new Vector3(-delta.x, -delta.y, 0f);
+
+            transform.Translate(movement * worldUnitsPerPixel * touchDragSpeed, Space.World);
+
+            lastTouchPosition = touch.screenPosition;
+        }
+
+        if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended || touch.phase == UnityEngine.InputSystem.TouchPhase.Canceled)
+            isTouchDragging = false;
+    }
+
+    // ----------------------------------
+    // ZOOM CON RATON
+    // ----------------------------------
     private void HandleMouseZoom()
     {
-        if (!Utils.MouseActive() || camara == null || !camara.orthographic)
+        if (!Utils.MouseActive() || camara == null || !camara.orthographic || Mouse.current == null)
             return;
 
         float scroll = Mouse.current.scroll.ReadValue().y;
@@ -135,6 +231,45 @@ public class CameraController : MonoBehaviour
         Vector3 mundoDespues = camara.ScreenToWorldPoint(puntoAntes);
         transform.position += mundoAntes - mundoDespues;
     }
+
+    // ----------------------------------
+    // ZOOM TACTIL
+    // ----------------------------------
+
+    private void HandleTouchZoom()
+    {
+        if (camara == null || !camara.orthographic)
+            return;
+
+        var touches = Touch.activeTouches;
+
+        if (touches.Count < 2)
+        {
+            lastPinchDistance = 0f;
+            return;
+        }
+
+        Vector2 touch0 = touches[0].screenPosition;
+        Vector2 touch1 = touches[1].screenPosition;
+
+        float currentDistance = Vector2.Distance(touch0, touch1);
+
+        if (lastPinchDistance <= 0f)
+        {
+            lastPinchDistance = currentDistance;
+            return;
+        }
+
+        float deltaDistance = currentDistance - lastPinchDistance;
+        float newSize = camara.orthographicSize - deltaDistance * touchZoomSpeed;
+        camara.orthographicSize = Mathf.Clamp(newSize, zoomMinimo, zoomMaximo);
+
+        lastPinchDistance = currentDistance;
+    }
+
+    // ----------------------------------
+    // LIMITES DE CAMARA
+    // ----------------------------------
 
     private void ApplyCameraLimits()
     {
