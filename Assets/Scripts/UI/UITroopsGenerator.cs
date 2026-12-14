@@ -36,8 +36,7 @@ public class UITroopsGenerator : ASubject<GameEvent<int>>
     {
         isSummoning[id] = true;
 
-        GameEvent<int> troopSummon =
-            new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
+        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.SPAWN_TROOP_REQUEST, id);
 
         UpdateObservers(troopSummon);
 

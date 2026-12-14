@@ -41,9 +41,7 @@ public class Daily_Shop_System : MonoBehaviour
     {
         string today = DateTime.Now.ToString("yyyy-MM-dd");
 
-        string lastShopDate = PlayerPrefs.GetString(
-            LAST_SHOP_DATE_KEY, ""
-        );
+        string lastShopDate = PlayerPrefs.GetString(LAST_SHOP_DATE_KEY, "");
 
         if (today != lastShopDate)
         {
@@ -100,10 +98,7 @@ public class Daily_Shop_System : MonoBehaviour
             {
                 current_shop_items[i] = availableItems[i];
 
-                savedIndex = Array.IndexOf(
-                    shop_slot_items_daily,
-                    availableItems[i]
-                );
+                savedIndex = Array.IndexOf(shop_slot_items_daily, availableItems[i]);
             }
             else
             {
@@ -148,15 +143,11 @@ public class Daily_Shop_System : MonoBehaviour
             shop_slots_go[index] == null)
             return;
 
-        Shop_slot slot =
-            shop_slots_go[index].GetComponent<Shop_slot>();
+        Shop_slot slot = shop_slots_go[index].GetComponent<Shop_slot>();
 
         if (slot == null)
         {
-            Debug.LogWarning(
-                $"No Shop_slot component found on: {shop_slots_go[index].name}"
-            );
-
+            Debug.LogWarning($"No Shop_slot component found on: {shop_slots_go[index].name}");
             return;
         }
 

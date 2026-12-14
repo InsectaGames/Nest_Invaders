@@ -24,7 +24,7 @@ public class NavMeshUpdater : MonoBehaviour
 
         LevelDefinition levelDefinition = GameTestMode.IsBehaviourTestScene ? null : LevelSession.SelectedLevel;
 
-        Debug.Log("Nivel actual" + levelDefinition);
+        Debug.Log("Nivel actual: " + levelDefinition);
 
         int obstacleNumber = (levelDefinition != null) ? levelDefinition.obstacles.Length : 0;
 

@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7161240001875280500}
   - component: {fileID: 3642012754493789810}
-  - component: {fileID: 4515393678459361443}
+  - component: {fileID: 4814779980971575824}
   - component: {fileID: 7766060302503241086}
   - component: {fileID: 1412585909268355574}
   m_Layer: 0
@@ -187,7 +187,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4515393678459361443
+--- !u!114 &4814779980971575824
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -196,27 +196,31 @@ MonoBehaviour:
   m_GameObject: {fileID: 4358978796533573320}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e2ff3ae357626241bcaf43da6b40258, type: 3}
+  m_Script: {fileID: 11500000, guid: a93f252444ac8d6439d6f0b812be2d03, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseSystem
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBase
   faction: 2
   standaloneBaseHealth: 100
   spriteRenderer: {fileID: 3642012754493789810}
   effectRenderer: {fileID: 110230442399937202}
-  resources: []
-  maxResources: 
+  attackProductionMultiplier: 2
+  attackedRecoveryDuration: 3
   troopPoolManager: {fileID: 0}
-  towerSummons:
-  - towerInfo: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
-    key: 0
-  buttons: []
-  enableDebugTroopSpawning: 0
+  normalBaseSprite: {fileID: 0}
+  specialBaseSprite: {fileID: 0}
+  normalFallbackTint: {r: 1, g: 1, b: 1, a: 1}
+  specialFallbackTint: {r: 1, g: 0.5, b: 0.2, a: 1}
+  enableDebugTroopSpawning: 1
   debugSpawnKey: 34
   debugTroops:
   - definition: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
     prefab: {fileID: 6056719398558215712, guid: 635548a63e85ac345aca59f0048ac24d, type: 3}
-  debugSpawnPoint: {fileID: 0}
-  debugSpawnRadius: 2
+  - definition: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
+    prefab: {fileID: 6056719398558215712, guid: 635548a63e85ac345aca59f0048ac24d, type: 3}
+  - definition: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
+    prefab: {fileID: 6056719398558215712, guid: 635548a63e85ac345aca59f0048ac24d, type: 3}
+  debugSpawnPoint: {fileID: 7161240001875280500}
+  debugSpawnRadius: 3
 --- !u!114 &7766060302503241086
 MonoBehaviour:
   m_ObjectHideFlags: 0

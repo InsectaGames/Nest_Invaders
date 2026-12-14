@@ -124,8 +124,7 @@ public class Tutorial_canvas : MonoBehaviour
             Time.timeScale = 0f;
 
             // Preparar sprite.
-            but.image.sprite = tutorial_but_sprites[tutorialSteps];
-          
+            but.image.sprite = tutorial_but_sprites[tutorialSteps];       
 
             if (skipTutorial)
                 break;
@@ -151,17 +150,11 @@ public class Tutorial_canvas : MonoBehaviour
                 break;
             }
 
-          
-
             color.a = 0f;
 
             but.image.color = color;
             skip_text.color = color;
             skip_but.image.color = color;
-
-           
-
-           
         }
 
         // Finalizar tutorial.

@@ -11,6 +11,7 @@ public class HealthComponent : ASubject<GameEvent<bool>>
     public GameObject obj { get; private set; }
 
     public event Action<int> OnDamageTaken;
+    public event Action OnDeath;
 
     [SerializeField] private GameObject canv_health;
 
@@ -24,8 +25,6 @@ public class HealthComponent : ASubject<GameEvent<bool>>
 
     [SerializeField] private GameObject death_effect_ally;
     [SerializeField] private GameObject death_effect_enemy;
-
-    
     
     public void Initialize(Faction f, int maxHealth = 100)
     {
@@ -64,7 +63,9 @@ public class HealthComponent : ASubject<GameEvent<bool>>
             StartCoroutine(RecieveDamageAnimation());
         
         UpdateHealthUI();
-        // if(IsDead()) { Die(); }
+        
+        if (IsDead())
+            OnDeath?.Invoke();
     }
     private IEnumerator RecieveDamageAnimation()
     {

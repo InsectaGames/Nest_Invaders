@@ -21,21 +21,15 @@ public class MsgGathered : MonoBehaviour, IPoolable
         switch (r)
         {
             case Resource.FUNGUS:
-
                 selectColor = new Color(165/255,140/255,245/255);
                 resource.sprite = resource_type[0];
-
-                break;
+            break;
 
             case Resource.SPIDERWEBS:
-
                 selectColor = Color.white;
                 resource.sprite = resource_type[1];
-
-                break;
-
+            break;
         }
-
 
         countText.text = "+ " + quantity;
 

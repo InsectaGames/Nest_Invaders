@@ -8,19 +8,18 @@ public enum ProySkin
 
 public class ProyectileSkin : MonoBehaviour
 {
-
     private SpriteRenderer spr;
-   [SerializeField] private Sprite[] sprites;
+    [SerializeField] private Sprite[] sprites;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         spr = this.GetComponent<SpriteRenderer>();
 
         int select = 0;
 
-        switch (PlayerPrefs.GetString(Character.RANGED_SKIN.ToString())) {
-
+        switch (PlayerPrefs.GetString(Character.RANGED_SKIN.ToString()))
+        {
             case "1_party_hat_ranged":
                 select = 1;
                 break;
@@ -28,15 +27,8 @@ public class ProyectileSkin : MonoBehaviour
             default:
                 select = 0;
                 break;
-        
-        
         }
-
-
-        
 
         spr.sprite = sprites[select];
     }
-
-  
 }

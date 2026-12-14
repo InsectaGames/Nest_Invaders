@@ -15,7 +15,7 @@ public class LevelGameplayInitializer : MonoBehaviour
     public List<GameObject> EnemyBaseInstances { get; private set; } = new List<GameObject>();
     public GameObject ResourceAreaInstance { get; private set; }
 
-    private int destroyedEnemyBases;
+    private readonly HashSet<BaseSystem> destroyedEnemyBases = new();
     private GameFlowController gameFlowController;
     private readonly List<BaseSystem> enemyBaseSystems = new();
 
@@ -90,19 +90,24 @@ public class LevelGameplayInitializer : MonoBehaviour
 
     private void HandleEnemyBaseDestroyed(BaseSystem destroyedBase)
     {
-        destroyedEnemyBases++;
+        if (destroyedBase == null || !enemyBaseSystems.Contains(destroyedBase))
+            return;
 
-        Debug.Log($"Base enemiga destruida: {destroyedEnemyBases}/{EnemyBaseInstances.Count}");
+        if (!destroyedEnemyBases.Add(destroyedBase))
+            return;
 
-        if (destroyedEnemyBases >= EnemyBaseInstances.Count)
+        Debug.Log($"Base enemiga destruida: {destroyedEnemyBases.Count}/{enemyBaseSystems.Count}");
+
+        if (destroyedEnemyBases.Count >= enemyBaseSystems.Count)
         {
-            if (gameFlowController != null)
+            if (gameFlowController == null)
             {
-                gameFlowController.TriggerVictory();
-                Debug.Log("GameFlow encontrado :" + gameFlowController != null);
-            }
-            else
                 Debug.LogError("No se puede activar la victoria: GameFlowController es null.");
+                return;
+            }
+
+            Debug.Log("Todas las bases enemigas han sido destruidas. Activando victoria.");
+            gameFlowController.TriggerVictory();
         }
     }
 

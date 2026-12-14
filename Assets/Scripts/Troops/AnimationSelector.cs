@@ -17,8 +17,6 @@ public class AnimationSelector : MonoBehaviour
     [SerializeField] private int Ranged_skin_num;
     [SerializeField] private int Tank_skin_num;
 
-
-
     private int troopParameterHash;
     private int gathererHash;
     private int rangedHash;
@@ -38,17 +36,11 @@ public class AnimationSelector : MonoBehaviour
         rangedHash = Animator.StringToHash("Ranged_skin");
         tankHash = Animator.StringToHash("Tank_skin");
         meleeHash = Animator.StringToHash("Melee_skin");
-
-
-
-       
-
-    
     }
 
     private void Start()
     {
-         skinDatabase = GameObject.FindFirstObjectByType<SkinDatabase>(FindObjectsInactive.Include);
+        skinDatabase = GameObject.FindFirstObjectByType<SkinDatabase>(FindObjectsInactive.Include);
 
         Gath_skin_num = skinDatabase.GetSkinID(PlayerPrefs.GetString(Character.GATHERER_SKIN.ToString()));
         Ranged_skin_num = skinDatabase.GetSkinID(PlayerPrefs.GetString(Character.RANGED_SKIN.ToString()));
@@ -59,7 +51,6 @@ public class AnimationSelector : MonoBehaviour
         Debug.Log("Skin del tank " + Tank_skin_num);
         Debug.Log("Skin del melee " + Melee_skin_num);
     }
-
 
     public void ResetVisuals()
     {
@@ -75,7 +66,6 @@ public class AnimationSelector : MonoBehaviour
             spriteRenderer.flipX = false;
         }
     }
-
 
     public void Initialize(TroopDefinition definition, EnemyBaseType enemyBaseType = EnemyBaseType.NORMAL)
     {
@@ -117,8 +107,6 @@ public class AnimationSelector : MonoBehaviour
         Debug.Log("Animator Tank_skin: " + m_Animator.GetInteger(tankHash));
         Debug.Log("Animator Melee_skin: " + m_Animator.GetInteger(meleeHash));
 
-
-
         m_Animator.Update(0f);
 
         if (spriteRenderer != null)
@@ -149,18 +137,15 @@ public class AnimationSelector : MonoBehaviour
         if (Ranged_skin_num == -1)
             Ranged_skin_num = 0;
 
-
         if (Tank_skin_num == -1)
             Tank_skin_num = 0;
 
         if (Melee_skin_num == -1)
             Melee_skin_num = 0;
 
-
         Debug.Log($"Gatherer Skin: {savedGathererSkin} | ID: {Gath_skin_num}");
         Debug.Log($"Gatherer Skin: {savedRangedSkin} | ID: {Ranged_skin_num}");
         Debug.Log($"Gatherer Skin: {savedTankSkin}  | ID:  {Tank_skin_num}");
         Debug.Log($"Gatherer Skin: {savedMeleeSkin} | ID: {Melee_skin_num}");
     }
-
 }

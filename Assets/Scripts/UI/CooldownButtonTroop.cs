@@ -24,7 +24,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
 
-
     private Coroutine cooldownCoroutine;
     private Coroutine notEnoughCoroutine;
 
@@ -134,8 +133,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         notEnoughCoroutine = null;
     }
 
-
-
     public void RefreshButtonState()
     {
         if (button != null)
@@ -204,7 +201,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
             return;
     }
 
-/*
+    /*
         if (data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES)
         {
             Debug.Log("Error");
@@ -238,7 +235,8 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
             //_anim.ResetTrigger("not_enough_resources");
             PlayPressedAnimation();
         }
-    } */
+    }
+    */
 
     #region OBSERVER
 

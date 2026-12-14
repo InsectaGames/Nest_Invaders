@@ -21,7 +21,6 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
 
     private void Awake() =>  _anim = this.GetComponent<Animator>();
 
-
     public void InitializeSlot(Shop_item item)
     {
         current_item = item;
@@ -62,7 +61,6 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             apply_text.color = Color.white;
         }
     }
-
 
     public void BuyItem()
     {

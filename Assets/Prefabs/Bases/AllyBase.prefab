@@ -475,7 +475,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1587269276821944649}
-  - component: {fileID: 3868412425942461910}
+  - component: {fileID: 4763817195710513712}
   - component: {fileID: 7740885051449163098}
   - component: {fileID: 3839016442115381566}
   m_Layer: 0
@@ -506,7 +506,7 @@ Transform:
   - {fileID: 7502604451550026629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3868412425942461910
+--- !u!114 &4763817195710513712
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -515,20 +515,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 6371691722752153460}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e2ff3ae357626241bcaf43da6b40258, type: 3}
+  m_Script: {fileID: 11500000, guid: 30414e2a45f54b24ebe53a326c8d0bd1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseSystem
+  m_EditorClassIdentifier: Assembly-CSharp::AllyBase
   faction: 1
   standaloneBaseHealth: 100
   spriteRenderer: {fileID: 6223251697628281759}
   effectRenderer: {fileID: 6470804845990370895}
+  attackProductionMultiplier: 2
+  attackedRecoveryDuration: 3
+  troopPoolManager: {fileID: 0}
   resources:
   - res: 0
     cantidad: 10
   - res: 1
     cantidad: 3
   maxResources: e7030000e7030000
-  troopPoolManager: {fileID: 0}
+  AttackLv1: 1
+  AttackLv2: 3
+  AttackLv3: 5
+  HealthLv1: 1
+  HealthLv2: 3
+  HealthLv3: 5
+  GatherLv1: 1
+  GatherLv2: 3
+  GatherLv3: 5
+  HealthLevelUpgrade: 0
+  GatheringLevelUpgrade: 0
+  AttackLevelUpgrade: 0
   towerSummons:
   - towerInfo: {fileID: 11400000, guid: 1caf17b93b3bc7041b13753553578919, type: 2}
     key: 15
@@ -539,11 +553,6 @@ MonoBehaviour:
   - towerInfo: {fileID: 11400000, guid: 5d075c8ee38edbc4687906583d59d50b, type: 2}
     key: 20
   buttons: []
-  enableDebugTroopSpawning: 0
-  debugSpawnKey: 34
-  debugTroops: []
-  debugSpawnPoint: {fileID: 0}
-  debugSpawnRadius: 2
 --- !u!114 &7740885051449163098
 MonoBehaviour:
   m_ObjectHideFlags: 0

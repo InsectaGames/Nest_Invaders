@@ -1,17 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class UIMenuController : ASubject<GameEvent<string>>, ISubject<GameEvent<int>>
 {
     private List<IObserver<GameEvent<int>>> _observers = new List<IObserver<GameEvent<int>>>();
+
     [SerializeField] private Animator _animDisplay;
 
     private void Start()
     {
         _animDisplay = GetComponent<Animator>();
-
-      
     }
 
     public void OnUIButtonPressed()
