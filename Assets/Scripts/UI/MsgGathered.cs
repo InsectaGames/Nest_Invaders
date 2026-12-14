@@ -5,33 +5,29 @@ using UnityEngine.UI;
 
 public class MsgGathered : MonoBehaviour, IPoolable
 {
-    [SerializeField] private Sprite[] resource_type;
+    [SerializeField] private Sprite[] fungus_counters;
+    [SerializeField] private Sprite[] webs_counters;
 
     [SerializeField] private Image resource;
 
-    [SerializeField] private TMP_Text countText;
     [SerializeField] private Animator animator;
 
     private System.Action<MsgGathered> onFinished;
-
-    private Color selectColor;
 
     public void RecieveQuantity(Resource r , int quantity = 0)
     {
         switch (r)
         {
             case Resource.FUNGUS:
-                selectColor = new Color(165/255,140/255,245/255);
-                resource.sprite = resource_type[0];
+             
+                resource.sprite = fungus_counters[quantity - 1];
             break;
 
             case Resource.SPIDERWEBS:
-                selectColor = Color.white;
-                resource.sprite = resource_type[1];
+        
+                resource.sprite = webs_counters[quantity - 1];
             break;
         }
-
-        countText.text = "+ " + quantity;
 
         if (animator == null)
             return;
@@ -52,5 +48,5 @@ public class MsgGathered : MonoBehaviour, IPoolable
 
     public void OnDespawn() => gameObject.SetActive(false);
 
-    public void ResetState() => countText.text = "";
+    public void ResetState() => resource.sprite = null;
 }

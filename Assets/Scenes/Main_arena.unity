@@ -817,7 +817,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14.35
+  m_fontSize: 13.3
   m_fontSizeBase: 17.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3694,7 +3694,6 @@ MonoBehaviour:
   graphicRaycaster: {fileID: 995195436}
   skip_text: {fileID: 218458590}
   initialDelay: 1
-  stepDelay: 1.5
   fadeDuration: 1
 --- !u!1 &1019019506
 GameObject:
@@ -4199,6 +4198,8 @@ MonoBehaviour:
   zoomMinimo: 2
   zoomMaximo: 9
   zoomSpeed: 0.15
+  touchDragSpeed: 1
+  touchZoomSpeed: 0.01
   gameFlowController: {fileID: 0}
 --- !u!1 &1098334747
 GameObject:
