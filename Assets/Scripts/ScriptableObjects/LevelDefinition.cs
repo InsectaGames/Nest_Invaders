@@ -102,10 +102,8 @@ public class LevelDefinition : ScriptableObject
     [Header("Generación de Jefe")]
     public bool IsMidBossStage = false;
     [Min(0.1f)] public float midBossSpawnDistance = 3f;
+    public GameObject bossPrefab;
 
     [Header("Tutorial?")]
     public bool _tutorial;
-
-    public bool IsMainBossStage = false;
-    public GameObject bossPrefab;
 }

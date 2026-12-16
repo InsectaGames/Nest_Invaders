@@ -36,7 +36,7 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
 
     [SerializeField] private ParticleSystem ps;
 
-    //[SerializeField] private GameObject infection;
+    // [SerializeField] private GameObject infection;
 
     public TroopDefinition GetDefinition() => definition;
     public Faction GetFaction() => sceneFaction;
@@ -245,19 +245,30 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
 
     public BaseSystem FindBaseSystem(Faction f)
     {
-        if (bases == null)
-            return null;
+        // Actualizar las referencias para incluir los cambios de la escena.
+        bases = FindObjectsByType<BaseSystem>(FindObjectsSortMode.None);
+
+        BaseSystem closestBase = null;
+        float closestDistance = Mathf.Infinity;
 
         foreach (BaseSystem baseSystem in bases)
         {
             if (baseSystem == null || baseSystem.IsDestroyed())
                 continue;
 
-            if (baseSystem.GetFaction() == f)
-                return baseSystem;
+            if (baseSystem.GetFaction() != f)
+                continue;
+
+            float distance = Vector2.Distance(transform.position, baseSystem.transform.position);
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestBase = baseSystem;
+            }
         }
 
-        return null;
+        return closestBase;
     }
 
     public void SetTarget(Transform target)

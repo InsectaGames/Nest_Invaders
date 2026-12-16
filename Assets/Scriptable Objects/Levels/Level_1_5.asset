@@ -84,6 +84,5 @@ MonoBehaviour:
   maxNightCreatureAmount: 4
   IsMidBossStage: 1
   midBossSpawnDistance: 3
-  _tutorial: 0
-  IsMainBossStage: 0
   bossPrefab: {fileID: 1358891150988844776, guid: a40c50e7a69cd944393c7840f0a1f4a0, type: 3}
+  _tutorial: 0

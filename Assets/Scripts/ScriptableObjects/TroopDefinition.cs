@@ -31,7 +31,4 @@ public class TroopDefinition : ScriptableObject
     [SerializeField] private int maxActiveTroops = 10;
 
     public int MaxActiveTroops => maxActiveTroops;
-
-    [Header("Comportamiento")]
-    public BehaviourRunner bhvRunner;
 }

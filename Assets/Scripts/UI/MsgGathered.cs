@@ -1,4 +1,3 @@
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,14 +6,12 @@ public class MsgGathered : MonoBehaviour, IPoolable
 {
     [SerializeField] private Sprite[] fungus_counters;
     [SerializeField] private Sprite[] webs_counters;
-
     [SerializeField] private Image resource;
-
     [SerializeField] private Animator animator;
 
     private System.Action<MsgGathered> onFinished;
 
-    public void RecieveQuantity(Resource r , int quantity = 0)
+    public void RecieveQuantity(Resource r, int quantity = 0)
     {
         switch (r)
         {

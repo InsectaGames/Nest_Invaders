@@ -33,23 +33,16 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     private Animator _animator;
     private string attackAnimation;
 
-    private SpriteRenderer spr;
-    private NavMeshAgent nvm;
-
     private void Awake()
     {
         troop = GetComponent<ATroop>();
         _animator = GetComponent<Animator>();
-        spr = GetComponent<SpriteRenderer>();
-        nvm = GetComponent<NavMeshAgent>();
     }
 
     #region ESTABLECER OBJETIVO
 
     private void Update()
     {
-        UpdateSpriteVisuals();
-
         if (troop == null || troop.GetDefinition() == null)
             return;
 
@@ -59,11 +52,20 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             {
                 baseToAttack = null;
                 baseAttackTarget = null;
+
                 returningToBase = false;
                 isAttacking = false;
+                attackTarget = null;
+                enemyToAttack = null;
 
                 AttackAnimation(false);
                 troop.SetMovementStopped(false);
+
+                nextTargetUpdateTime = 0f;
+
+                // Buscar y establecer inmediatamente la siguiente base.
+                ReturnToEnemyBase();
+                return;
             }
             else if (CombatSystem.CloseEnoughToAttack(troop, baseToAttack))
             {
@@ -145,7 +147,6 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             }
         }
     }
-
     private bool CanAttackNow() => 
         (troop.GetFaction() == Faction.ENEMY && Time.time < enemyStartTime + enemyAttackPriorityDelay) ? false : true;
 
@@ -271,10 +272,10 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         }
 
         returningToBase = true;
+        nextTargetUpdateTime = 0f;
+
         troop.SetMovementStopped(false);
         troop.SetTarget(baseToAttack.transform);
-
-        nextTargetUpdateTime = Time.time + targetUpdateInterval;
     }
 
     private void HandleBaseAttack()
@@ -378,7 +379,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
     private void AttackAnimation(bool performed)
     {
-        if(attackAnimation != "tank_attacking" || attackAnimation != "melee_attacking")
+        if(attackAnimation != "tank_attacking" && attackAnimation != "melee_attacking")
             SetAttackAnimation();
         
         _animator.SetBool(attackAnimation, performed);
@@ -393,10 +394,4 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     public void FinishTankAttackAnimation() => FinishAttackAnimation();
 
     #endregion
-
-    public void UpdateSpriteVisuals()
-    {
-        spr.flipX = (nvm.velocity.x < 0);
-        //spr.flipY = (nvm.velocity.y > 0);
-    }
 }
