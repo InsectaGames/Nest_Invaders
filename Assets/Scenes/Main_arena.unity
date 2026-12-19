@@ -833,7 +833,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15.75
+  m_fontSize: 15.4
   m_fontSizeBase: 17.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2477,6 +2477,7 @@ MonoBehaviour:
   - {fileID: 294842477}
   - {fileID: 1210050850}
   - {fileID: 55638338}
+  isUpgrading: 
 --- !u!1 &685371668
 GameObject:
   m_ObjectHideFlags: 0
@@ -4181,6 +4182,7 @@ GameObject:
   - component: {fileID: 1084105867}
   - component: {fileID: 1084105870}
   - component: {fileID: 1084105871}
+  - component: {fileID: 1084105872}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4329,6 +4331,18 @@ MonoBehaviour:
   touchDragSpeed: 1
   touchZoomSpeed: 0.01
   gameFlowController: {fileID: 0}
+--- !u!114 &1084105872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084105866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10bd8e47aedb3a84eb5d085dc3e4ad2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &1098334747
 GameObject:
   m_ObjectHideFlags: 0
@@ -11815,7 +11829,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1320510276544021149, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_fontSize
-      value: 19.1
+      value: 19.15
       objectReference: {fileID: 0}
     - target: {fileID: 1320510276544021149, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_margin.w

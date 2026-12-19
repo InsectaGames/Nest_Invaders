@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [DefaultExecutionOrder(-1000)]
-public class CentipedeBodyFollow : MonoBehaviour
+public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
 {
     [Header("Referencias")]
     [SerializeField] private Transform head;
@@ -475,6 +475,7 @@ public class CentipedeBodyFollow : MonoBehaviour
 
     public void AttackAnimation(bool state)
     {
+
         isAttackingAnimation = state;
 
         // La animación de ataque debe poder reproducirse aunque el NavMeshAgent esté detenido.
@@ -494,7 +495,10 @@ public class CentipedeBodyFollow : MonoBehaviour
         }
 
         if (headAnimator != null)
+        {
             headAnimator.SetBool("centipede_attack", state);
+            UpdateObservers(new GameEvent<bool>(LogicEvent.CAMERA_SHAKE, true));
+        }
 
         if (segmentAnimators == null)
             return;

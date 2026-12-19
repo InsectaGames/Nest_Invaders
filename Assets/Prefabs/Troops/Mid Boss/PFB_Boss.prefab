@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 5382246511641222350}
   m_Layer: 0
   m_Name: PFB_Boss
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpringMiniBossTroop
   mapCenter: {x: -0.0543, y: 0.0729}
-  patrolCenterOffset: 2
+  patrolBaseClearance: 1
   patrolMajorAxis: 3
   patrolMinorAxis: 1.5
   returnStart: 0.65
@@ -201,6 +201,8 @@ MonoBehaviour:
   returnTurnSpeed: 55
   turnChangeInterval: 1.5
   attackCooldown: 3
+  combatDetectionRadius: 3
+  combatExitCooldown: 2
   reinforcementHealthThreshold: 0.5
   reinforcementCount: 3
   bodyFollow: {fileID: 7026647655867982530}

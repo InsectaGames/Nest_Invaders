@@ -23,6 +23,7 @@ TagManager:
   - Canv_vic
   - Canv_def
   - tutorial
+  - Boss
   layers:
   - Default
   - TransparentFX

@@ -18,7 +18,8 @@ public enum LogicEvent
     TUTORIAL_INCREMENT,
     UI_SOUND,
     SHOP_ITEM_BOUGHT,
-    LOW_LIFE_WARNING
+    LOW_LIFE_WARNING,
+    CAMERA_SHAKE
 }
 
 [System.Serializable]
