@@ -1,15 +1,18 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System;
 
 public class UITroopsUpgrade : ASubject<GameEvent<int>>
 {
     [SerializeField] private Button[] buttons;
-    private bool[] isUpgrading;
+    [SerializeField] private bool[] isUpgrading;
 
     private void Awake()
     {
         isUpgrading = new bool[buttons.Length];
+
+
     }
 
     // PRIMER BOTON VIDA, SEGUNDO FUERZA Y TERCERO RECOLECCION, SI NO LO HACEIS ASI TENEIS QUE CAMBIAR EL METODO UpgradeUnit de BaseSystem
@@ -18,7 +21,7 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>>
         if (id < 0 || id >= buttons.Length || isUpgrading[id])
             return;
 
-        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+        CoolDownUpgrade cooldown = buttons[id].GetComponent<CoolDownUpgrade>();
 
         if (cooldown != null && cooldown.OnCoolDown)
             return;
@@ -41,7 +44,7 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>>
 
         isUpgrading[id] = false;
 
-        ButtonCooldown cooldown = buttons[id].GetComponent<ButtonCooldown>();
+        CoolDownUpgrade cooldown = buttons[id].GetComponent<CoolDownUpgrade>();
 
         if (cooldown != null)
             cooldown.RefreshButtonState();

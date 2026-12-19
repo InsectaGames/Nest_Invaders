@@ -313,18 +313,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
 
     #endregion
 
-    #region VISUALS
 
-    private void UpdateSpriteVisuals()
-    {
-        if (spriteRenderer == null || agent == null)
-            return;
-
-        if (Mathf.Abs(agent.velocity.x) > 0.05f)
-            spriteRenderer.flipX = agent.velocity.x < 0f;
-    }
-
-    #endregion
 
     private void OnDrawGizmosSelected()
     {
