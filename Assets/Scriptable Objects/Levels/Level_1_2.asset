@@ -24,7 +24,7 @@ MonoBehaviour:
   - res: 0
     cantidad: 10
   - res: 1
-    cantidad: 0
+    cantidad: 2
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}
   startingCameraPosition: {x: 1.374555, y: 0.2518437}
   startingCameraZoom: 8
@@ -88,6 +88,5 @@ MonoBehaviour:
   maxNightCreatureAmount: 2
   IsMidBossStage: 0
   midBossSpawnDistance: 3
-  _tutorial: 0
-  IsMainBossStage: 0
   bossPrefab: {fileID: 0}
+  _tutorial: 0

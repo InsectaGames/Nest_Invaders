@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using System.Collections;
 using System;
 
-public class UITroopsUpgrade : ASubject<GameEvent<int>>
+public class UITroopsUpgrade : ASubject<GameEvent<int>> , IObserver<GameEvent<int>>
 {
     [SerializeField] private Button[] buttons;
     [SerializeField] private bool[] isUpgrading;
@@ -13,6 +13,14 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>>
         isUpgrading = new bool[buttons.Length];
 
 
+       AllyBase[] bases =  GameObject.FindObjectsByType<AllyBase>(FindObjectsSortMode.InstanceID);
+
+
+        foreach (AllyBase go in bases)
+        {
+            go.AddObserver(this);
+        }
+
     }
 
     // PRIMER BOTON VIDA, SEGUNDO FUERZA Y TERCERO RECOLECCION, SI NO LO HACEIS ASI TENEIS QUE CAMBIAR EL METODO UpgradeUnit de BaseSystem
@@ -20,14 +28,6 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>>
     {
         if (id < 0 || id >= buttons.Length || isUpgrading[id])
             return;
-
-        CoolDownUpgrade cooldown = buttons[id].GetComponent<CoolDownUpgrade>();
-
-        if (cooldown != null && cooldown.OnCoolDown)
-            return;
-
-        // Deshabilitar inmediatamente al pulsar.
-        buttons[id].interactable = false;
 
         StartCoroutine(UpgradeTroop(id));
     }
@@ -39,16 +39,26 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>>
         GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.UPGRADE_TROOP_REQUEST, id);
 
         UpdateObservers(troopSummon);
+        Debug.Log("EVENTO DE MEJORA ENVIADO " + id);
 
         yield return null;
 
         isUpgrading[id] = false;
 
-        CoolDownUpgrade cooldown = buttons[id].GetComponent<CoolDownUpgrade>();
+  
+    
+        }
 
-        if (cooldown != null)
-            cooldown.RefreshButtonState();
+    public void UpdateObserver(GameEvent<int> data)
+    {
+        if (data.logicEvent != LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE && data.logicEvent != LogicEvent.ENOUGH_RESOURCES_UPGRADE)
+            return;
+
+
+        if(data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE)
+        buttons[data.data].interactable = false; // id del evento
         else
-            buttons[id].interactable = true;
+        buttons[data.data].interactable = true;
+
     }
 }
