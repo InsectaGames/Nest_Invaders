@@ -373,10 +373,8 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         if(!def.canDropCobwebs)
             return;
         
-        int randomNumber = Utils.GetRandomInclusive(0, 100);
-        bool dropsWeb = randomNumber <= def.chanceToDropWebs;
-        bool dropsMore = randomNumber <= def.chanceToDropMore;
-        SendResourceEvent(LogicEvent.RESOURCE_GATHER_2, new ResourceSlot(Resource.SPIDERWEBS, dropsWeb ? (dropsMore ? 2 : 1) : 0));
+        int randomNumber = Utils.GetRandomInclusive(1, 2);
+        SendResourceEvent(LogicEvent.RESOURCE_GATHER_2, new ResourceSlot(Resource.SPIDERWEBS, randomNumber));
     }
 
     #endregion
