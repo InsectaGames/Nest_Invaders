@@ -30,8 +30,8 @@ public class GathererTroop : MonoBehaviour, ITroop
 
     [Header("Recolección")]
     [SerializeField] private float gatheringDuration = 5f;
-    [SerializeField] private int minAmount = 2;
-    [SerializeField] private int maxAmount = 4;
+    [SerializeField] private int minAmount = 2;  //3  //4 //5
+    [SerializeField] private int maxAmount = 4; //5  //6 //7
 
     [Header("Movimiento")]
     [SerializeField] private float arrivalTolerance = 0.2f;

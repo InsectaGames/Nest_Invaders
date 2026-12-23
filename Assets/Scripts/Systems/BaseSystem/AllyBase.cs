@@ -11,7 +11,7 @@ public struct TowerSummon
     public Key key;
 }
 
-public class AllyBase : BaseSystem
+public class AllyBase : BaseSystem //,  IObserver <GameEvent<int>>
 {
     [Header("Recursos")]
     [SerializeField] private ResourceSlot[] resources;
@@ -19,15 +19,15 @@ public class AllyBase : BaseSystem
     private Coroutine passiveResourceGeneration;
 
     [Header("Recursos necesarios para cada mejora y nivel")]
-    [SerializeField] private int AttackLv1 = 1;
-    [SerializeField] private int AttackLv2 = 3;
-    [SerializeField] private int AttackLv3 = 5;
-    [SerializeField] private int HealthLv1 = 1;
-    [SerializeField] private int HealthLv2 = 3;
-    [SerializeField] private int HealthLv3 = 5;
-    [SerializeField] private int GatherLv1 = 1;
-    [SerializeField] private int GatherLv2 = 3;
-    [SerializeField] private int GatherLv3 = 5;
+    private const int AttackLv1 = 1;
+    private const int AttackLv2 = 3;
+    private const int AttackLv3 = 5;
+    private const int HealthLv1 = 1;
+    private const int HealthLv2 = 3;
+    private const int HealthLv3 = 5;
+    private const int GatherLv1 = 1;
+    private const int GatherLv2 = 3;
+    private const int GatherLv3 = 5;
 
     // Esto tiene que ser público, no me lo toqueis.
     public int HealthLevelUpgrade = 0;
@@ -239,8 +239,8 @@ public class AllyBase : BaseSystem
             {
                 case 0: Debug.Log("No hay mejora de recoleccion"); break;
                 case 1: Debug.Log("Mejora de recoleccion 1"); definition.GatheringLevel += 1; break;
-                case 2: Debug.Log("Mejora de recoleccion 2"); definition.GatheringLevel += 1; break;
-                case 3: Debug.Log("Mejora de recoleccion 3"); definition.GatheringLevel += 1; break;
+                case 2: Debug.Log("Mejora de recoleccion 2"); definition.GatheringLevel += 2; break;
+                case 3: Debug.Log("Mejora de recoleccion 3"); definition.GatheringLevel += 3; break;
             }
         }
 
@@ -322,8 +322,10 @@ public class AllyBase : BaseSystem
                 }
             }
 
-            AdjustTroopUpgrades(definition);
-            ATroop troop = SpawnTroopFromPool(definition, EnemyBaseType.NORMAL);
+            TroopDefinition runtimeDefinition = Instantiate(definition);
+
+            AdjustTroopUpgrades(runtimeDefinition);
+            ATroop troop = SpawnTroopFromPool(runtimeDefinition, EnemyBaseType.NORMAL);
 
             if (troop == null)
             {
@@ -359,6 +361,8 @@ public class AllyBase : BaseSystem
         if (data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
             UpgradeUnit(data.data);
     }
+
+    // AQUI LA LOGICA DE MEJORAS TOCAR los debidos parametros
 
     public override void UpdateObserver(GameEvent<ResourceSlot> data)
     {
