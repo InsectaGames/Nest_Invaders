@@ -531,15 +531,6 @@ MonoBehaviour:
   - res: 1
     cantidad: 3
   maxResources: e7030000e7030000
-  AttackLv1: 1
-  AttackLv2: 3
-  AttackLv3: 5
-  HealthLv1: 1
-  HealthLv2: 3
-  HealthLv3: 5
-  GatherLv1: 1
-  GatherLv2: 3
-  GatherLv3: 5
   HealthLevelUpgrade: 0
   GatheringLevelUpgrade: 0
   AttackLevelUpgrade: 0

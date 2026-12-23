@@ -4,7 +4,6 @@ using System.Collections;
 
 public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
 {
-    private Vector3 initialPosition;
     private Coroutine shakeCoroutine;
 
     private GameObject[] bosses;
@@ -12,10 +11,8 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
     private float currentDuration;
     private float currentMagnitude;
 
-    void Awake()
-    {
-        initialPosition = transform.localPosition;
-    }
+    private Vector3 shakeOffset;
+    private Vector3 lastShakeOffset;
 
     void Start()
     {
@@ -30,9 +27,20 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
         }
     }
 
+    void LateUpdate()
+    {
+        // Quitamos el offset anterior para recuperar
+        // la posición actual del movimiento de cámara.
+        transform.localPosition -= lastShakeOffset;
+
+        // Aplicamos el nuevo offset.
+        transform.localPosition += shakeOffset;
+
+        lastShakeOffset = shakeOffset;
+    }
+
     public void Shake(float duration, float magnitude)
     {
-        // Si ya existe un Shake activo, acumulamos intensidad.
         if (shakeCoroutine != null)
         {
             currentMagnitude = Mathf.Max(currentMagnitude, magnitude);
@@ -55,16 +63,19 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
             float strength = currentMagnitude *
                              (1f - elapsed / currentDuration);
 
-            Vector3 offset = Random.insideUnitSphere * strength;
-
-            transform.localPosition = initialPosition + offset;
+            shakeOffset = Random.insideUnitSphere * strength;
 
             elapsed += Time.deltaTime;
 
             yield return null;
         }
 
-        transform.localPosition = initialPosition;
+        shakeOffset = Vector3.zero;
+
+        // Eliminar el último desplazamiento aplicado.
+        transform.localPosition -= lastShakeOffset;
+
+        lastShakeOffset = Vector3.zero;
 
         shakeCoroutine = null;
     }

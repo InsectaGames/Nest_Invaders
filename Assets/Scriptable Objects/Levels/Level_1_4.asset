@@ -31,7 +31,7 @@ MonoBehaviour:
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: 6.1, y: 7.15}
-  allyBaseHealth: 20
+  allyBaseHealth: 200
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: -6.39, y: -5.93}
@@ -76,7 +76,7 @@ MonoBehaviour:
   enemyBases:
   - type: 0
     position: {x: 10.48, y: 5.22}
-    health: 25
+    health: 250
     spawnInterval: 14
     minSpawnAmount: 1
     maxSpawnAmount: 3
@@ -92,6 +92,5 @@ MonoBehaviour:
   maxNightCreatureAmount: 3
   IsMidBossStage: 0
   midBossSpawnDistance: 3
-  _tutorial: 0
-  IsMainBossStage: 0
   bossPrefab: {fileID: 0}
+  _tutorial: 0

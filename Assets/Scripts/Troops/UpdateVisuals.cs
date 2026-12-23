@@ -79,7 +79,7 @@ public class UpdateVisuals : MonoBehaviour
                 break;
 
             case TroopType.ENEMY_TANK:
-                RotateSprite(-180f);
+                RotateSprite();
                 break;
 
             case TroopType.NIGHT_CREATURE:
