@@ -52,12 +52,12 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             current_item.character != Character.NONE)
         {
             _anim.SetBool("already", true);
-            apply_text.text = "Using";
+            apply_text.text = "Unequip";
             apply_text.color = Color.green;
         }
         else
         {
-            apply_text.text = "Apply";
+            apply_text.text = "Equip";
             apply_text.color = Color.white;
         }
     }
@@ -90,7 +90,7 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             PlayerPrefs.SetString(current_item.character.ToString(), "none");
             PlayerPrefs.Save();
             Debug.Log("Desequipada");
-            apply_text.text = "Apply";
+            apply_text.text = "Equip";
             apply_text.color = Color.white;
         }
         else
@@ -98,7 +98,7 @@ public class Shop_slot : ASubject<GameEvent<Shop_item>>
             PlayerPrefs.SetString(current_item.character.ToString(), current_item.tagItemID);
             PlayerPrefs.Save();
             Debug.Log("Equipada");
-            apply_text.text = "Using";
+            apply_text.text = "Unequip";
             apply_text.color = Color.green;
         }
     }
