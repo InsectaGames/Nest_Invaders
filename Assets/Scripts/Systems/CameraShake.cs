@@ -1,20 +1,17 @@
-
 using UnityEngine;
 using System.Collections;
 
 public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
 {
     private Coroutine shakeCoroutine;
-
     private GameObject[] bosses;
 
     private float currentDuration;
     private float currentMagnitude;
 
     private Vector3 shakeOffset;
-    private Vector3 lastShakeOffset;
 
-    void Start()
+    private void Start()
     {
         if (LevelSession.SelectedLevel.IsMidBossStage)
         {
@@ -27,16 +24,9 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
         }
     }
 
-    void LateUpdate()
+    private void LateUpdate()
     {
-        // Quitamos el offset anterior para recuperar
-        // la posición actual del movimiento de cámara.
-        transform.localPosition -= lastShakeOffset;
-
-        // Aplicamos el nuevo offset.
-        transform.localPosition += shakeOffset;
-
-        lastShakeOffset = shakeOffset;
+        transform.localPosition = shakeOffset;
     }
 
     public void Shake(float duration, float magnitude)
@@ -60,8 +50,7 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
 
         while (elapsed < currentDuration)
         {
-            float strength = currentMagnitude *
-                             (1f - elapsed / currentDuration);
+            float strength = currentMagnitude * (1f - elapsed / currentDuration);
 
             shakeOffset = Random.insideUnitSphere * strength;
 
@@ -71,12 +60,6 @@ public class CameraShake : MonoBehaviour, IObserver<GameEvent<bool>>
         }
 
         shakeOffset = Vector3.zero;
-
-        // Eliminar el último desplazamiento aplicado.
-        transform.localPosition -= lastShakeOffset;
-
-        lastShakeOffset = Vector3.zero;
-
         shakeCoroutine = null;
     }
 

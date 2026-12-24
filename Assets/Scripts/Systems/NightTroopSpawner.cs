@@ -109,8 +109,7 @@ public class NightTroopSpawner : MonoBehaviour, IObserver<GameEvent<DayTime>>
 
                 if(_anim != null)
                     _anim.SetBool("spider_despawn", true);
-            }
-                
+            }      
         }
 
         spawnedTroops.Clear();

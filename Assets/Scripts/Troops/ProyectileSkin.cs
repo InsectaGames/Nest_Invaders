@@ -2,8 +2,7 @@ using UnityEngine;
 
 public enum ProySkin
 {
-    None,
-    PARTY_HAT
+    None, PARTY_HAT
 }
 
 public class ProyectileSkin : MonoBehaviour
@@ -11,7 +10,6 @@ public class ProyectileSkin : MonoBehaviour
     private SpriteRenderer spr;
     [SerializeField] private Sprite[] sprites;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         spr = this.GetComponent<SpriteRenderer>();

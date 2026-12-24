@@ -49,6 +49,5 @@ public class Decorative_shop_overlay : MonoBehaviour
     {
         _anim.SetBool("item_bought", false);
         _anim.SetTrigger("back");
-        
     }
 }

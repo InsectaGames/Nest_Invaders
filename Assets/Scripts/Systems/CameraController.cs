@@ -38,7 +38,7 @@ public class CameraController : MonoBehaviour
 
     private void Awake()
     {
-        camara = GetComponent<Camera>();
+        camara = GetComponentInChildren<Camera>();
 
         // Buscar GameFlowController si no está asignado
         if (gameFlowController == null)

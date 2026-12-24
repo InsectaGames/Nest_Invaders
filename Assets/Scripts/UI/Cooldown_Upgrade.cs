@@ -6,7 +6,7 @@ using TMPro;
 
 public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubject<GameEvent<int>>
 {
-    [Header("Configuración")]
+    [Header("Configuraciï¿½n")]
     [SerializeField] private Button button;
     [SerializeField] private Image cooldownImage;
 
@@ -104,7 +104,6 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
     {
         Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
         button.image.color = Color.red;
-  
 
         float duration = 0.5f;
         float elapsedTime = 0f;
@@ -113,12 +112,10 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
         {
             elapsedTime += Time.deltaTime;
 
-
             button.image.color = Color.Lerp(Color.red, Color.white, elapsedTime / duration);
 
             yield return null;
         }
-
 
         button.image.color = Color.white;
         button.interactable = true;
@@ -155,15 +152,14 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
 
         if (_anim != null)
         {
-            Debug.Log("ACTIVANDO ANIMACIÓN PRESSED");
+            Debug.Log("ACTIVANDO ANIMACIï¿½N PRESSED");
             _anim.SetBool("pressed", true);
         }
         else
         {
-            Debug.LogError("No se encuentra el Animator en el botón", this);
+            Debug.LogError("No se encuentra el Animator en el botï¿½n", this);
         }
     }
-
 
     private void OnDisable()
     {
@@ -189,7 +185,7 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
     {
         Debug.Log("EVENTO RECIBIDO: " + data.logicEvent);
 
-        // Solo se reacciona si el ID coincide con el botón.
+        // Solo se reacciona si el ID coincide con el botÃ³n.
         if (data.data != buttonID)
             return;
     }

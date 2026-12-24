@@ -56,15 +56,24 @@ public class TankTroop : MonoBehaviour, ITroop, ICombatState
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)
             return;
 
+        if (isAttacking)
+        {
+            if (!CombatSystem.IsValidEnemy(troop, attackTarget))
+            {
+                CancelAttack();
+                currentTarget = null;
+            }
+            else
+            {
+                return;
+            }
+        }
+
         if (Time.time >= nextTargetUpdateTime)
         {
             nextTargetUpdateTime = Time.time + targetUpdateInterval;
             UpdateTargets();
         }
-
-        // No interrumpir una animación de ataque en curso.
-        if (isAttacking)
-            return;
 
         if (IsInCombat)
         {
@@ -286,11 +295,14 @@ public class TankTroop : MonoBehaviour, ITroop, ICombatState
 
     public void ApplyTankAttackDamage()
     {
-        if (!isAttacking || !CombatSystem.IsValidEnemy(troop, attackTarget))
+        if (!isAttacking)
             return;
 
-        if (!CombatSystem.CloseEnoughToAttack(troop, attackTarget))
+        if (!CombatSystem.IsValidEnemy(troop, attackTarget) || !CombatSystem.CloseEnoughToAttack(troop, attackTarget))
+        {
+            CancelAttack();
             return;
+        }
 
         CombatSystem.PerformAttack(troop, attackTarget);
 
@@ -316,6 +328,18 @@ public class TankTroop : MonoBehaviour, ITroop, ICombatState
             currentTarget = null;
             troop.SetMovementStopped(false);
         }
+    }
+
+    private void CancelAttack()
+    {
+        isAttacking = false;
+        attackTarget = null;
+
+        if (animator != null)
+            animator.SetBool("tank_attacking", false);
+
+        if (troop != null)
+            troop.SetMovementStopped(false);
     }
 
     #endregion

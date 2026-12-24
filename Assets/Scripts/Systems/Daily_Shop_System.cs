@@ -121,12 +121,9 @@ public class Daily_Shop_System : MonoBehaviour
         {
             int savedIndex = PlayerPrefs.GetInt(SLOT_KEY + i, -1);
 
-            if (savedIndex >= 0 &&
-                savedIndex < shop_slot_items_daily.Length &&
-                shop_slot_items_daily[savedIndex] != null)
+            if (savedIndex >= 0 && savedIndex < shop_slot_items_daily.Length && shop_slot_items_daily[savedIndex] != null)
             {
-                current_shop_items[i] =
-                    shop_slot_items_daily[savedIndex];
+                current_shop_items[i] = shop_slot_items_daily[savedIndex];
             }
             else
             {

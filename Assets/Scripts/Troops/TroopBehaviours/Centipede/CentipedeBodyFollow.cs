@@ -513,7 +513,10 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
     // Activar y desactivar segmentos según la vida del mini jefe.
     public void SetActiveBodySegmentCount(int count)
     {
-        int newCount = Mathf.Clamp(count, 0, BodySegmentCount);
+        int totalSegments = BodySegmentCount;
+
+        // Si hay segmentos intermedios, mantener siempre al menos uno.
+        int newCount = totalSegments > 0 ? Mathf.Clamp(count, 1, totalSegments) : 0;
 
         if (newCount == activeBodySegmentCount)
             return;

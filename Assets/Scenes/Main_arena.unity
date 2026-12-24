@@ -833,7 +833,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15.4
+  m_fontSize: 40.55
   m_fontSizeBase: 17.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -4169,6 +4169,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1084105869}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1050228096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1050228097}
+  - component: {fileID: 1050228098}
+  m_Layer: 0
+  m_Name: CameraPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1050228097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050228096}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1084105869}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1050228098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050228096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 686ff1d8ceb14434e8ad64f41c5b89af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  limiteInferior: {x: -20.8, y: -12.4}
+  limiteSuperior: {x: 20.8, y: 12.4}
+  keyboardSpeed: 6
+  mouseDragSpeed: 0.02
+  zoomMinimo: 2
+  zoomMaximo: 9
+  zoomSpeed: 0.15
+  touchDragSpeed: 1
+  touchZoomSpeed: 0.01
+  gameFlowController: {fileID: 0}
 --- !u!1 &1084105866
 GameObject:
   m_ObjectHideFlags: 0
@@ -4181,7 +4236,6 @@ GameObject:
   - component: {fileID: 1084105868}
   - component: {fileID: 1084105867}
   - component: {fileID: 1084105870}
-  - component: {fileID: 1084105871}
   - component: {fileID: 1084105872}
   m_Layer: 0
   m_Name: Main Camera
@@ -4257,13 +4311,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1084105866}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.8, y: 0, z: -10}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1038136767}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1050228097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1084105870
 MonoBehaviour:
@@ -4309,28 +4363,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1084105871
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1084105866}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 686ff1d8ceb14434e8ad64f41c5b89af, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraController
-  limiteInferior: {x: -20.8, y: -12.4}
-  limiteSuperior: {x: 20.8, y: 12.4}
-  keyboardSpeed: 6
-  mouseDragSpeed: 0.02
-  zoomMinimo: 2
-  zoomMaximo: 9
-  zoomSpeed: 0.15
-  touchDragSpeed: 1
-  touchZoomSpeed: 0.01
-  gameFlowController: {fileID: 0}
 --- !u!114 &1084105872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12560,7 +12592,7 @@ Animator:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1084105869}
+  - {fileID: 1050228097}
   - {fileID: 544501382}
   - {fileID: 838694187}
   - {fileID: 14944130}

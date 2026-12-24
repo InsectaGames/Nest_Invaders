@@ -113,9 +113,7 @@ public class AnimationSelector : MonoBehaviour
         {
             spriteRenderer.flipX = false;
             spriteRenderer.enabled = true;
-            spriteRenderer.color = enemyBaseType == EnemyBaseType.SPECIAL
-                ? specialFallbackTint
-                : normalFallbackTint;
+            spriteRenderer.color = enemyBaseType == EnemyBaseType.SPECIAL ? specialFallbackTint : normalFallbackTint;
         }
     }
 
