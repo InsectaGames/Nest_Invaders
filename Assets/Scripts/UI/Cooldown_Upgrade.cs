@@ -6,7 +6,7 @@ using TMPro;
 
 public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubject<GameEvent<int>>
 {
-    [Header("Configuraci�n")]
+    [Header("Configuracion")]
     [SerializeField] private Button button;
     [SerializeField] private Image cooldownImage;
 
@@ -102,7 +102,7 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
 
     private IEnumerator NotEnoughButtonAnim()
     {
-        Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
+        // Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
         button.image.color = Color.red;
 
         float duration = 0.5f;
@@ -152,12 +152,12 @@ public class CoolDownUpgrade : MonoBehaviour, IObserver<GameEvent<int>>, ISubjec
 
         if (_anim != null)
         {
-            Debug.Log("ACTIVANDO ANIMACI�N PRESSED");
+            Debug.Log("ACTIVANDO ANIMACIÓN PRESSED");
             _anim.SetBool("pressed", true);
         }
         else
         {
-            Debug.LogError("No se encuentra el Animator en el bot�n", this);
+            Debug.LogError("No se encuentra el Animator en el botón", this);
         }
     }
 

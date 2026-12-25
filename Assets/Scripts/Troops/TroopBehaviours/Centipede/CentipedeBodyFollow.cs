@@ -77,8 +77,9 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         }
 
         CreateSegments();
-        InitializeAnimations();
+        ConfigureSortingOrder();
 
+        InitializeAnimations();
         CacheSpriteAxis();
         InitializeHistory();
     }
@@ -397,14 +398,15 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         Transform tail = Instantiate(tailPrefab, head.position, head.rotation, parent);
 
         segments.Add(tail);
-
-        ConfigureSortingOrder();
     }
 
     // Configura los Sorting Layers.
     private void ConfigureSortingOrder()
     {
-        SpriteRenderer headRenderer = headSprite != null ? headSprite : head.GetComponent<SpriteRenderer>();
+        if (head == null || segments.Count == 0)
+            return;
+
+        SpriteRenderer headRenderer = headSprite != null ? headSprite : head.GetComponentInChildren<SpriteRenderer>(true);
 
         if (headRenderer == null)
             return;
@@ -412,30 +414,32 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         int baseOrder = headRenderer.sortingOrder;
         int sortingLayer = headRenderer.sortingLayerID;
 
-        // La cabeza conserva el orden original.
+        // La cabeza conserva su orden original.
         headRenderer.sortingOrder = baseOrder;
 
-        // Ordenar los segmentos del cuerpo de delante hacia atrás.
-        for (int i = 0; i < segments.Count - 1; i++)
+        // Cada segmento recibe un orden único.
+        for (int i = 0; i < segments.Count; i++)
         {
-            SpriteRenderer renderer = segments[i].GetComponentInChildren<SpriteRenderer>();
+            Transform segment = segments[i];
 
-            if (renderer == null)
+            if (segment == null)
                 continue;
 
-            renderer.sortingLayerID = sortingLayer;
-            renderer.sortingOrder = baseOrder - (i + 1);
-        }
+            SpriteRenderer[] renderers = segment.GetComponentsInChildren<SpriteRenderer>(true);
 
-        // La cola queda por encima del último segmento corporal.
-        SpriteRenderer tailRenderer = segments[segments.Count - 1].GetComponentInChildren<SpriteRenderer>();
+            // La cola siempre es el último elemento.
+            bool isTail = i == segments.Count - 1;
 
-        if (tailRenderer != null)
-        {
-            tailRenderer.sortingLayerID = sortingLayer;
+            int order = isTail ? baseOrder : baseOrder - (i + 1);
 
-            int tailOrder = baseOrder - Mathf.Max(1, bodySegmentCount - 1);
-            tailRenderer.sortingOrder = tailOrder;
+            foreach (SpriteRenderer renderer in renderers)
+            {
+                if (renderer == null)
+                    continue;
+
+                renderer.sortingLayerID = sortingLayer;
+                renderer.sortingOrder = order;
+            }
         }
     }
 

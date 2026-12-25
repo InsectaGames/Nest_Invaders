@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 
-public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubject<GameEvent<int>>
+public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserver<GameEvent<ATroop>>, ISubject<GameEvent<int>>
 {
     [Header("Configuración")]
     [SerializeField] private Button button;
@@ -19,6 +19,14 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
     private bool isOnCooldown = false;
     public bool OnCoolDown => isOnCooldown;
     public int ButtonID => buttonID;
+
+    private TroopDefinition troopDefinition;
+    private TroopPoolManager troopPoolManager;
+    private string originalCost;
+
+    [SerializeField] private float maxCostFontSize = 14f;
+    private float originalCostFontSize;
+    private bool costFontSizeCached = false;
 
     private Animator _anim;
 
@@ -47,6 +55,41 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
         cooldownImage.fillAmount = 0f;
         cooldownImage.gameObject.SetActive(false);
+    }
+
+    public void Configure(TroopDefinition definition, TroopPoolManager poolManager)
+    {
+        if (troopPoolManager != null)
+            troopPoolManager.RemoveObserver(this);
+
+        troopDefinition = definition;
+        troopPoolManager = poolManager;
+
+        if (troopDefinition == null)
+            return;
+
+        originalCost = troopDefinition.recursos != null && troopDefinition.recursos.Length > 0 ? troopDefinition.recursos[0].cantidad.ToString() : "0";
+
+        if (cost_text != null && !costFontSizeCached)
+        {
+            originalCostFontSize = cost_text.fontSize;
+            costFontSizeCached = true;
+        }
+
+        if (troopPoolManager != null)
+            troopPoolManager.AddObserver(this);
+
+        RefreshPopulationState();
+    }
+
+    private void RefreshPopulationState()
+    {
+        if (troopDefinition == null || cost_text == null)
+            return;
+
+        bool isMax = troopPoolManager != null && troopPoolManager.GetTroopCount(troopDefinition.type, Faction.ALLY) >= troopDefinition.MaxActiveTroops;
+
+        cost_text.text = isMax ? "MAX" : originalCost;
     }
 
     public void OnButtonPressed()
@@ -105,7 +148,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
 
     private IEnumerator NotEnoughButtonAnim()
     {
-        Color text_color = new Color(1f, (float)(155 / 255), (float)(155 / 255));
+        Color text_color = new Color(1f, (float)(155f / 255f), (float)(155f / 255f));
 
         troopImg.color = Color.red;
         button.image.color = Color.red;
@@ -188,17 +231,17 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
             cooldownImage.gameObject.SetActive(false);
         }
 
+        if (troopPoolManager != null)
+            troopPoolManager.RemoveObserver(this);
+
         if (button != null)
             button.interactable = true;
     }
 
-    public void UpdateObserver(GameEvent<int> data)
+    private void OnDestroy()
     {
-        Debug.Log("EVENTO RECIBIDO: " + data.logicEvent);
-
-        // Solo se reacciona si el ID coincide con el botón.
-        if (data.data != buttonID)
-            return;
+        if (troopPoolManager != null)
+            troopPoolManager.RemoveObserver(this);
     }
 
     /*
@@ -238,7 +281,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
     }
     */
 
-    #region OBSERVER
+    #region OBSERVER - SUJETO
 
     public void AddObserver(IObserver<GameEvent<int>> obs)
     {
@@ -256,6 +299,30 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>> , ISubjec
         {
             obs.UpdateObserver(data);
         }
+    }
+
+    #endregion
+
+    #region OBSERVER - OBSERVADOR
+
+    public void UpdateObserver(GameEvent<int> data)
+    {
+        Debug.Log("EVENTO RECIBIDO: " + data.logicEvent);
+
+        // Solo se reacciona si el ID coincide con el botón.
+        if (data.data != buttonID)
+            return;
+    }
+
+    public void UpdateObserver(GameEvent<ATroop> data)
+    {
+        if (data.data == null || troopDefinition == null)
+            return;
+
+        if (data.data.GetDefinition() == null || data.data.GetDefinition().type != troopDefinition.type || data.data.GetFaction() != Faction.ALLY)
+            return;
+
+        RefreshPopulationState();
     }
 
     #endregion

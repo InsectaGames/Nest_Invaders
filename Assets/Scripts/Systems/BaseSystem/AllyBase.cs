@@ -57,6 +57,11 @@ public class AllyBase : BaseSystem
         buttons = FindObjectsByType<ButtonCooldown>(FindObjectsSortMode.InstanceID);
         Array.Sort(buttons, (a, b) => a.ButtonID.CompareTo(b.ButtonID));
 
+        for (int i = 0; i < buttons.Length && i < towerSummons.Count; i++)
+        {
+            buttons[i]?.Configure(towerSummons[i].towerInfo, troopPoolManager);
+        }
+
         UITroopsGenerator generator = FindFirstObjectByType<UITroopsGenerator>();
         generator?.AddObserver(this);
 
@@ -372,9 +377,18 @@ public class AllyBase : BaseSystem
             }
 
             int leavesIndex = -1;
+
             if (consumeLeaves)
             {
+                // Comprobar primero el límite de población.
+                if (troopPoolManager != null && !troopPoolManager.CanSpawn(definition, faction))
+                {
+                    buttons[definition.ID].StartNotEnough();
+                    return null;
+                }
+
                 leavesIndex = GetResourceIndex(Resource.FUNGUS);
+
                 if (leavesIndex < 0 || resources[leavesIndex].cantidad < definition.recursos[0].cantidad)
                 {
                     Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");

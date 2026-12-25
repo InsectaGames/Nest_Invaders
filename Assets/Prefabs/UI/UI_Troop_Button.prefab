@@ -305,6 +305,7 @@ MonoBehaviour:
   cost_text: {fileID: 1320510276544021149}
   cooldownTime: 0
   buttonID: 0
+  maxCostFontSize: 14
 --- !u!95 &4247978299204819385
 Animator:
   serializedVersion: 7
@@ -359,10 +360,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 477949070948651058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.24946713}
-  m_AnchoredPosition: {x: 0, y: 1.7699738}
-  m_SizeDelta: {x: 0, y: -4.416397}
+  m_AnchorMin: {x: 0.013260054, y: 0}
+  m_AnchorMax: {x: 0.96685, y: 0.2836803}
+  m_AnchoredPosition: {x: 1.5, y: -1.7300262}
+  m_SizeDelta: {x: 7, y: -11.416397}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7051957327688533598
 CanvasRenderer:
@@ -419,12 +420,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.2
+  m_fontSize: 36
   m_fontSizeBase: 47.18
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 30.2
-  m_fontSizeMax: 72
+  m_fontSizeMin: 23.6
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -436,7 +437,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -458,7 +459,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0.47021866, z: 0, w: -2.8570766}
+  m_margin: {x: 2.1231842, y: -6.9609222, z: 4.6002045, w: -2.8570766}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

@@ -15,13 +15,17 @@ MonoBehaviour:
   ID: 0
   Name: MELEE
   type: 1
+  behaviourType: 0
   maxHealth: 120
   speed: 4
   strength: 25
   attackReach: 2
-  chanceToDropSticks: 0
+  canDropCobwebs: 0
+  chanceToDropWebs: 0
+  chanceToDropMore: 0
   recursos:
   - res: 0
     cantidad: 2
   capacity: []
-  bhvRunner: {fileID: 0}
+  GatheringLevel: 0
+  maxActiveTroops: 10
