@@ -18,6 +18,7 @@ public class UpdateVisuals : MonoBehaviour
     [SerializeField] private float flipThreshold = 0.1f;
 
     private bool initialized;
+    private bool combatFacingLocked;
 
     private void Awake()
     {
@@ -58,8 +59,12 @@ public class UpdateVisuals : MonoBehaviour
                 FlipSprite34();
                 break;
 
+            case TroopType.ENEMY_MELEE:
             case TroopType.MELEE_ATTACKER:
-                RotateSprite();
+                if (!combatFacingLocked)
+                    RotateSprite();
+                else
+                    ConserveLifeRotation();
                 break;
 
             case TroopType.TANK:
@@ -72,10 +77,6 @@ public class UpdateVisuals : MonoBehaviour
 
             case TroopType.THIEF:
                 RotateSprite(-90f);
-                break;
-
-            case TroopType.ENEMY_MELEE:
-                RotateSprite();
                 break;
 
             case TroopType.ENEMY_TANK:
@@ -106,8 +107,7 @@ public class UpdateVisuals : MonoBehaviour
 
     private void RotateSprite(float rotationOffset = 0f)
     {
-        if (lifeCanvas != null)
-            lifeCanvas.transform.rotation = initialCanvasRotation;
+        ConserveLifeRotation();
 
         Vector3 velocity = nvm.velocity;
 
@@ -124,6 +124,38 @@ public class UpdateVisuals : MonoBehaviour
         spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
     }
 
+    private void ConserveLifeRotation()
+    {
+        if (lifeCanvas != null)
+            lifeCanvas.transform.rotation = initialCanvasRotation;
+    }
+
+    #region COMBAT
+
+    public void FaceCombatTarget(Transform target)
+    {
+        if (target == null || spr == null)
+            return;
+
+        combatFacingLocked = true;
+
+        Vector3 direction = target.position - transform.position;
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
+    }
+
+    public void ReleaseCombatFacing()
+    {
+        combatFacingLocked = false;
+    }
+
+    #endregion
+
     private void LifeCanvasOffset()
     {
         if (lifeCanvas == null)
@@ -137,6 +169,8 @@ public class UpdateVisuals : MonoBehaviour
     /// </summary>
     public void ResetVisuals()
     {
+        combatFacingLocked = false;
+
         if (spr != null)
         {
             spr.transform.rotation = initialSpriteRotation;

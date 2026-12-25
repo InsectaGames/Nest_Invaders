@@ -19,6 +19,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
     private bool isAttacking;
     private ATroop attackTarget;
+    private UpdateVisuals updateVisuals;
 
     private BaseSystem baseToAttack;
     private BaseSystem baseAttackTarget;
@@ -37,6 +38,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     {
         troop = GetComponent<ATroop>();
         _animator = GetComponent<Animator>();
+        updateVisuals = GetComponent<UpdateVisuals>();
     }
 
     #region ESTABLECER OBJETIVO
@@ -125,8 +127,9 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         // Comprobar si el enemigo está dentro del alcance.
         if (CombatSystem.CloseEnoughToAttack(troop, enemyToAttack))
         {
-            // IMPORTANTE: detener completamente la navegación.
+            // Detenerse y apuntar directamente al enemigo.
             troop.SetMovementStopped(true);
+            FaceCombatTarget(enemyToAttack.transform);
 
             // Atacar cuando corresponda.
             if (Time.time >= nextAttackTime && CanAttackNow() && !isAttacking)
@@ -136,6 +139,8 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         }
         else
         {
+            ReleaseCombatFacing();
+
             // El enemigo todavía está fuera del alcance.
             troop.SetMovementStopped(false);
 
@@ -195,6 +200,8 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         isAttacking = false;
         attackTarget = null;
 
+        ReleaseCombatFacing();
+
         returningToBase = false;
 
         if (_animator != null)
@@ -218,6 +225,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         nextTargetUpdateTime = Time.time + targetUpdateInterval;
 
         // Cambiar el destino de movimiento hacia el enemigo.
+        ReleaseCombatFacing();
         troop.SetMovementStopped(false);
         troop.SetTarget(target.transform);
 
@@ -371,6 +379,8 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
 
         if (!HasValidTarget())
         {
+            ReleaseCombatFacing();
+
             enemyToAttack = null;
             troop.SetMovementStopped(false);
             returningToBase = false;
@@ -383,6 +393,28 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             SetAttackAnimation();
         
         _animator.SetBool(attackAnimation, performed);
+    }
+
+    private bool UsesForcedCombatFacing()
+    {
+        if (troop == null || troop.GetDefinition() == null)
+            return false;
+
+        TroopType type = troop.GetDefinition().type;
+
+        return type == TroopType.MELEE_ATTACKER || type == TroopType.ENEMY_MELEE;
+    }
+
+    private void FaceCombatTarget(Transform target)
+    {
+        if (UsesForcedCombatFacing())
+            updateVisuals?.FaceCombatTarget(target);
+    }
+
+    private void ReleaseCombatFacing()
+    {
+        if (UsesForcedCombatFacing())
+            updateVisuals?.ReleaseCombatFacing();
     }
 
     #endregion

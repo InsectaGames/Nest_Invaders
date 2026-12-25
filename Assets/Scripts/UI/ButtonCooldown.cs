@@ -24,7 +24,6 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
     private TroopPoolManager troopPoolManager;
     private string originalCost;
 
-    [SerializeField] private float maxCostFontSize = 14f;
     private float originalCostFontSize;
     private bool costFontSizeCached = false;
 
