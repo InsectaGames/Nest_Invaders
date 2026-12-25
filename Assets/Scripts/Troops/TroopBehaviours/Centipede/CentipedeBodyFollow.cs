@@ -38,7 +38,7 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
 
     [Header("Animación")]
     [SerializeField] private Animator headAnimator;
-
+    [SerializeField] private ATroop definitionTroop;
     private Animator[] segmentAnimators;
     private bool isMoving;
 
@@ -67,6 +67,12 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
     // Angulo del eje original del sprite, calculado una sola vez.
     private float spriteAxisAngle;
 
+    private void Awake()
+    {
+        definitionTroop = GetComponent<ATroop>();
+    }
+
+
     private void Start()
     {
         if (head == null)
@@ -82,6 +88,9 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         InitializeAnimations();
         CacheSpriteAxis();
         InitializeHistory();
+
+
+     
     }
 
     private void LateUpdate()
@@ -451,6 +460,20 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
             headAnimator = head.GetComponent<Animator>();
 
         segmentAnimators = new Animator[segments.Count];
+
+        // AQUI ACTIVAR LAS BOOLEANAS SPECIAL
+
+        bool temp = false;
+
+        if (definitionTroop.GetDefinition().ID == -10 && definitionTroop.GetDefinition().type == TroopType.SPRING_MINIBOSS)
+            temp = true;
+
+
+        foreach(Animator a in segmentAnimators)
+        {
+            a.SetBool("special", temp);
+         
+        }
 
         for (int i = 0; i < segments.Count; i++)
         {

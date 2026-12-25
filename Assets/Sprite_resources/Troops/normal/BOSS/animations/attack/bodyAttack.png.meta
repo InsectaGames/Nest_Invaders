@@ -145,7 +145,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 249
+        width: 232
         height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -167,7 +167,7 @@ TextureImporter:
         serializedVersion: 2
         x: 261
         y: 0
-        width: 249
+        width: 232
         height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -189,7 +189,7 @@ TextureImporter:
         serializedVersion: 2
         x: 503
         y: 0
-        width: 249
+        width: 232
         height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -209,9 +209,9 @@ TextureImporter:
       name: bodyAttack_6
       rect:
         serializedVersion: 2
-        x: 747
+        x: 748
         y: 0
-        width: 249
+        width: 232
         height: 232
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
