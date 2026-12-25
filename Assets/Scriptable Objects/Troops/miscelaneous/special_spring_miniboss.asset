@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad45e27b4cddd5a4b922829f5ef70b5e, type: 3}
   m_Name: special_spring_miniboss
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
-  ID: 0
-  Name: 
-  type: 0
+  ID: -10
+  Name: SPECIAL_SPRING_MINIBOSS
+  type: 9
   behaviourType: 0
-  maxHealth: 0
-  speed: 0
-  strength: 0
-  attackReach: 0
+  maxHealth: 2000
+  speed: 2
+  strength: 50
+  attackReach: 5
   canDropCobwebs: 0
   chanceToDropWebs: 0
   chanceToDropMore: 0

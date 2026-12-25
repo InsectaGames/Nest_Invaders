@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad45e27b4cddd5a4b922829f5ef70b5e, type: 3}
   m_Name: special_thief_enemy
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
-  ID: 0
-  Name: 
-  type: 0
+  ID: -103
+  Name: SPECIAL_THIEF
+  type: 7
   behaviourType: 0
   maxHealth: 0
   speed: 0

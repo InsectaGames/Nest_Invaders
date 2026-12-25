@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad45e27b4cddd5a4b922829f5ef70b5e, type: 3}
   m_Name: special_tank_enemy
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
-  ID: 0
-  Name: 
-  type: 0
-  behaviourType: 0
+  ID: -104
+  Name: SPECIAL_TANK
+  type: 6
+  behaviourType: 1
   maxHealth: 0
   speed: 0
   strength: 0
