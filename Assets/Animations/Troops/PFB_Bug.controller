@@ -137,7 +137,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 6
     m_ConditionEvent: Troop
-    m_EventTreshold: -4
+    m_EventTreshold: -101
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -9155643794344658235}
   m_Solo: 0
@@ -147,7 +147,7 @@ AnimatorStateTransition:
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
   m_ExitTime: 0.75
-  m_HasExitTime: 1
+  m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -1023,7 +1023,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 6
     m_ConditionEvent: Troop
-    m_EventTreshold: -6
+    m_EventTreshold: -103
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2517506429422159921}
   m_Solo: 0
@@ -1033,7 +1033,7 @@ AnimatorStateTransition:
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
   m_ExitTime: 0.75
-  m_HasExitTime: 1
+  m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
@@ -1834,7 +1834,7 @@ AnimatorStateTransition:
   m_Conditions:
   - m_ConditionMode: 6
     m_ConditionEvent: Troop
-    m_EventTreshold: -5
+    m_EventTreshold: -102
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -4477564122814532615}
   m_Solo: 0
@@ -1844,7 +1844,7 @@ AnimatorStateTransition:
   m_TransitionDuration: 0.25
   m_TransitionOffset: 0
   m_ExitTime: 0.75
-  m_HasExitTime: 1
+  m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
