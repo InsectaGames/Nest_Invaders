@@ -83,7 +83,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             ATroop nearbyEnemy = CombatSystem.FindClosestEnemy(troop, troop.GetDefinition().attackReach);
             bool targetingBoss  = false;
 
-            if(enemyToAttack != null)
+            if (enemyToAttack != null)
             {
                 TroopDefinition bossDefinition = enemyToAttack.GetDefinition();
                 targetingBoss = enemyToAttack != null && bossDefinition != null && bossDefinition.type == TroopType.SPRING_MINIBOSS;
@@ -155,7 +155,12 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
     private bool CanAttackNow() => 
         (troop.GetFaction() == Faction.ENEMY && Time.time < enemyStartTime + enemyAttackPriorityDelay) ? false : true;
 
-    private void SetAttackAnimation() => attackAnimation = troop.GetDefinition().type == TroopType.TANK ? "tank_attacking" : "melee_attacking";
+    private void SetAttackAnimation()
+    {
+        TroopType troopType = troop.GetDefinition().type;
+        bool isTank = troopType == TroopType.TANK || troopType == TroopType.ENEMY_TANK;
+        attackAnimation = isTank ? "tank_attacking" : "melee_attacking";
+    }
 
     public void InitializeBehaviour()
     {

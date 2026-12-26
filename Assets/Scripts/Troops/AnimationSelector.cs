@@ -77,9 +77,7 @@ public class AnimationSelector : MonoBehaviour
 
         if (skinDatabase == null)
         {
-            skinDatabase = FindFirstObjectByType<SkinDatabase>(
-                FindObjectsInactive.Include
-            );
+            skinDatabase = FindFirstObjectByType<SkinDatabase>(FindObjectsInactive.Include);
         }
 
         if (skinDatabase == null)

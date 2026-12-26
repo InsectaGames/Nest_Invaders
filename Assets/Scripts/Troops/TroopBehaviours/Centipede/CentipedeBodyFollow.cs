@@ -41,6 +41,7 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
     [SerializeField] private ATroop definitionTroop;
     private Animator[] segmentAnimators;
     private bool isMoving;
+    private bool isSpecial;
 
     private bool isAttackingAnimation;
     private bool headMovedThisFrame;
@@ -67,14 +68,10 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
     // Angulo del eje original del sprite, calculado una sola vez.
     private float spriteAxisAngle;
 
-    private void Awake()
-    {
-        definitionTroop = GetComponent<ATroop>();
-    }
-
-
     private void Start()
     {
+        definitionTroop = GetComponent<ATroop>();
+
         if (head == null)
         {
             Debug.LogError("CentipedeBodyFollow: No se ha asignado Head.", this);
@@ -88,9 +85,6 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         InitializeAnimations();
         CacheSpriteAxis();
         InitializeHistory();
-
-
-     
     }
 
     private void LateUpdate()
@@ -103,6 +97,27 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
         FixHeadRotation();
         UpdateAnimationState();
         UpdateHealthCanvasPosition();
+    }
+
+    public void SetSpecialVariant(bool special)
+    {
+        isSpecial = special;
+        ApplySpecialVariant();
+    }
+
+    private void ApplySpecialVariant()
+    {
+        if (headAnimator != null)
+            headAnimator.SetBool("special", isSpecial);
+
+        if (segmentAnimators == null)
+            return;
+
+        foreach (Animator animator in segmentAnimators)
+        {
+            if (animator != null)
+                animator.SetBool("special", isSpecial);
+        }
     }
 
     private void FixHeadRotation()
@@ -455,25 +470,10 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
     // Inicializar los Animator.
     private void InitializeAnimations()
     {
-        // Obtener el Animator de la cabeza si no está asignado.
         if (headAnimator == null && head != null)
             headAnimator = head.GetComponent<Animator>();
 
         segmentAnimators = new Animator[segments.Count];
-
-        // AQUI ACTIVAR LAS BOOLEANAS SPECIAL
-
-        bool temp = false;
-
-        if (definitionTroop.GetDefinition().ID == -10 && definitionTroop.GetDefinition().type == TroopType.SPRING_MINIBOSS)
-            temp = true;
-
-
-        foreach(Animator a in segmentAnimators)
-        {
-            a.SetBool("special", temp);
-         
-        }
 
         for (int i = 0; i < segments.Count; i++)
         {
@@ -486,10 +486,8 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
             if (animator == null)
                 continue;
 
-            // La cola siempre ocupa la última posición.
             bool isTail = i == segments.Count - 1;
 
-            // Alternar la fase de los segmentos del cuerpo.
             if (!isTail && i % 2 == 1)
                 animator.Play(0, 0, 0.5f);
             else
@@ -498,11 +496,12 @@ public class CentipedeBodyFollow : ASubject<GameEvent<bool>>
 
         if (headAnimator != null)
             headAnimator.Play(0, 0, 0f);
+
+        ApplySpecialVariant();
     }
 
     public void AttackAnimation(bool state)
     {
-
         isAttackingAnimation = state;
 
         // La animación de ataque debe poder reproducirse aunque el NavMeshAgent esté detenido.

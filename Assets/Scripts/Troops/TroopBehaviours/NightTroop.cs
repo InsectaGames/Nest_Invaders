@@ -158,7 +158,6 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
 
         foreach (Collider2D detectedCollider in detectedObjects)
         {
-
             if (detectedCollider == null)
                 continue;
 
@@ -204,7 +203,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         {
             troop.SetMovementStopped(true);
 
-            if (!attackAnimationActive && Time.time >= nextAttackTime || !isAttacking)
+            if (!attackAnimationActive && !isAttacking && Time.time >= nextAttackTime)
             {
                 StartAttackAnimation();
             }

@@ -143,6 +143,11 @@ public class ATroop : ASubject<GameEvent<ResourceSlot>>, IPoolable
         if (animationSelector != null)
             animationSelector.Initialize(definition, enemyBaseType);
 
+        CentipedeBodyFollow bodyFollow = GetComponent<CentipedeBodyFollow>();
+
+        if (bodyFollow != null)
+            bodyFollow.SetSpecialVariant(enemyBaseType == EnemyBaseType.SPECIAL);
+
         if (troopCollider != null)
             troopCollider.enabled = true;
 

@@ -16,10 +16,10 @@ MonoBehaviour:
   Name: SPECIAL_ENEM_MELEE
   type: 2
   behaviourType: 1
-  maxHealth: 0
-  speed: 0
-  strength: 0
-  attackReach: 0
+  maxHealth: 120
+  speed: 5
+  strength: 30
+  attackReach: 2
   canDropCobwebs: 0
   chanceToDropWebs: 0
   chanceToDropMore: 0

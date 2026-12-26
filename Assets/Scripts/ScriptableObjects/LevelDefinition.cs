@@ -94,6 +94,7 @@ public class LevelDefinition : ScriptableObject
     [Header("Generación de enemigos")]
     [Min(1)] public int chanceToSpawnMore = 10;
     public EnemySummons[] enemyTroops;
+    public TroopDefinition[] specialEnemyTroops;
     public TroopDefinition defaultTroop;
 
     [Header("Generación de criaturas de noche")]

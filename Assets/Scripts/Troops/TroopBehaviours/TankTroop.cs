@@ -147,6 +147,10 @@ public class TankTroop : MonoBehaviour, ITroop, ICombatState
 
     private void UpdateTargets()
     {
+        // Mantener el objetivo actual mientras siga siendo válido.
+        if (IsInCombat)
+            return;
+
         // Asegurar que tenemos localizado el punto de recolección.
         if (gatherPoint == null)
             FindGatherPoint();

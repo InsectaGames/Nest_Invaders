@@ -16,10 +16,10 @@ MonoBehaviour:
   Name: SPECIAL_TANK
   type: 6
   behaviourType: 1
-  maxHealth: 0
-  speed: 0
-  strength: 0
-  attackReach: 0
+  maxHealth: 250
+  speed: 2
+  strength: 35
+  attackReach: 2
   canDropCobwebs: 0
   chanceToDropWebs: 0
   chanceToDropMore: 0

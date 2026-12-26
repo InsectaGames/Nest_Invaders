@@ -80,6 +80,10 @@ MonoBehaviour:
     chance: 40
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
     chance: 30
+  specialEnemyTroops:
+  - {fileID: 11400000, guid: 051119a387c677e4a9f8d45d178fb734, type: 2}
+  - {fileID: 11400000, guid: ce85766b1bd688e45983d2bad9d7f875, type: 2}
+  - {fileID: 11400000, guid: d2b79f3b0b60ac445ad2c5697d5684d9, type: 2}
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 4
   IsMidBossStage: 1

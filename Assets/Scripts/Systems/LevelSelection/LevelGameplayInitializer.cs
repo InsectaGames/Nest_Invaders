@@ -176,6 +176,11 @@ public class LevelGameplayInitializer : MonoBehaviour
         miniBoss.ConfigureProtectedBase(protectedBase);
         protectedBase.ConfigureGuardian(bossTroop);
 
-        bossTroop.Initialize(definition, Faction.ENEMY, null);
+        // Obtener la variante de la base protegida.
+        EnemyBase enemyBase = protectedBase.GetComponent<EnemyBase>();
+        EnemyBaseType baseType = enemyBase != null ? enemyBase.GetEnemyBaseType() : EnemyBaseType.NORMAL;
+
+        // Inicializar el ciempiés con la variante correspondiente.
+        bossTroop.Initialize(definition, Faction.ENEMY, null, baseType);
     }
 }

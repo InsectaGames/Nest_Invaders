@@ -33,6 +33,8 @@ public class EnemyBase : BaseSystem
     private float enemySpawnInterval;
     private Coroutine enemySpawnCoroutine;
 
+    public EnemyBaseType GetEnemyBaseType() => (enemyBaseDefinition != null) ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
+
     protected override void Awake()
     {
         base.Awake();
@@ -220,6 +222,14 @@ public class EnemyBase : BaseSystem
 
         EnemyBaseType baseType = enemyBaseDefinition != null ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
 
+         if (baseType == EnemyBaseType.SPECIAL)
+        {
+            definition = GetSpecialTroopDefinition(definition);
+
+            if (definition == null)
+                return;
+        }
+
         ATroop troop = SpawnTroopFromPool(definition, baseType);
 
         if (troop == null)
@@ -243,6 +253,29 @@ public class EnemyBase : BaseSystem
             StopCoroutine(enemySpawnCoroutine);
             enemySpawnCoroutine = null;
         }
+    }
+
+    private TroopDefinition GetSpecialTroopDefinition(TroopDefinition normalDefinition)
+    {
+        if (normalDefinition == null)
+            return null;
+
+        TroopDefinition[] specialTroops = LevelSession.SelectedLevel.specialEnemyTroops;
+
+        if (specialTroops == null)
+            return null;
+
+        int specialID = normalDefinition.ID - 100;
+
+        foreach (TroopDefinition specialTroop in specialTroops)
+        {
+            if (specialTroop != null && specialTroop.ID == specialID)
+                return specialTroop;
+        }
+
+        Debug.LogError($"[EnemyBase] No se ha encontrado la variante especial de {normalDefinition.Name}. ID esperado: {specialID}.", this);
+
+        return null;
     }
 
     #endregion

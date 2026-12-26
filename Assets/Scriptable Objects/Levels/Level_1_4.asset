@@ -31,7 +31,7 @@ MonoBehaviour:
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: 6.1, y: 7.15}
-  allyBaseHealth: 200
+  allyBaseHealth: 2000
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: -6.39, y: -5.93}
@@ -83,11 +83,12 @@ MonoBehaviour:
   chanceToSpawnMore: 30
   enemyTroops:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
-    chance: 60
+    chance: 0
   - enemyTroop: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
-    chance: 20
+    chance: 100
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
-    chance: 20
+    chance: 0
+  specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 3
   IsMidBossStage: 0

@@ -16,10 +16,10 @@ MonoBehaviour:
   Name: SPECIAL_THIEF
   type: 7
   behaviourType: 0
-  maxHealth: 0
-  speed: 0
-  strength: 0
-  attackReach: 0
+  maxHealth: 75
+  speed: 6
+  strength: 30
+  attackReach: 2
   canDropCobwebs: 0
   chanceToDropWebs: 0
   chanceToDropMore: 0
