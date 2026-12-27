@@ -73,5 +73,8 @@ TagManager:
   - name: Lifebar
     uniqueID: 635156791
     locked: 0
+  - name: Particles
+    uniqueID: 2398368593
+    locked: 0
   m_RenderingLayers:
   - Default
