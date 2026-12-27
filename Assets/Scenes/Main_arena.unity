@@ -817,7 +817,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16.1
+  m_fontSize: 17.05
   m_fontSizeBase: 17.6
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3325,6 +3325,10 @@ PrefabInstance:
     - target: {fileID: 1009571538876456919, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2203161228271600018, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
+      propertyPath: ButtonID
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2279608105578987137, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_text
@@ -11545,6 +11549,10 @@ PrefabInstance:
     - target: {fileID: 1009571538876456919, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2203161228271600018, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
+      propertyPath: ButtonID
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2279608105578987137, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_text

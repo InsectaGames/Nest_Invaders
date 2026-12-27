@@ -11,7 +11,9 @@ public struct TowerSummon
     public Key key;
 }
 
-public class AllyBase : BaseSystem
+
+
+public class AllyBase : BaseSystem 
 {
     [Header("Recursos")]
     [SerializeField] private ResourceSlot[] resources;
@@ -42,6 +44,7 @@ public class AllyBase : BaseSystem
     private readonly System.Threading.Mutex spawnerMutex = new();
     private readonly List<IObserver<GameEvent<bool>>> observers = new();
 
+
     protected override void Awake()
     {
         base.Awake();
@@ -69,7 +72,6 @@ public class AllyBase : BaseSystem
         upgrades?.AddObserver(this);
         Debug.Log("Me suscribi a las mejoras : " + upgrades.name);
 
-        CheckAvailabilityUpgrades();
             
         passiveResourceGeneration = StartCoroutine(GenerateResourcesPassively());
     }
@@ -241,13 +243,16 @@ public class AllyBase : BaseSystem
                 break;
         }
 
+        UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHER_2, new ResourceSlot(Resource.SPIDERWEBS, resources[1].cantidad)));
 
-        
+
     }
 
 
-    public void CheckAvailabilityUpgrades()
+    public bool[] CheckAvailabilityUpgrades()
     {
+        bool[] availables = { false, false, false };
+
         int spiderwebsAmount = GetSpiderwebs();
 
         // 0 = Vida
@@ -260,9 +265,9 @@ public class AllyBase : BaseSystem
         };
 
         if (healthCost == -1 || spiderwebsAmount < healthCost)
-            UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE, 0));
+            availables[0] = false;
         else
-            UpdateObservers(new GameEvent<int>(LogicEvent.ENOUGH_RESOURCES_UPGRADE, 0));
+            availables[0] = true;
 
 
         // 1 = Ataque
@@ -275,9 +280,9 @@ public class AllyBase : BaseSystem
         };
 
         if (attackCost == -1 || spiderwebsAmount < attackCost)
-            UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE, 1));
+            availables[1] = false;
         else
-            UpdateObservers(new GameEvent<int>(LogicEvent.ENOUGH_RESOURCES_UPGRADE, 1));
+            availables[1] = true;
 
 
         // 2 = Gathering
@@ -290,9 +295,13 @@ public class AllyBase : BaseSystem
         };
 
         if (gatheringCost == -1 || spiderwebsAmount < gatheringCost)
-            UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE, 2));
+            availables[2] = false;
         else
-            UpdateObservers(new GameEvent<int>(LogicEvent.ENOUGH_RESOURCES_UPGRADE, 2));
+            availables[2] = true;
+
+
+        return availables;
+
     }
 
     public override void AdjustTroopUpgrades(TroopDefinition definition)
@@ -434,11 +443,27 @@ public class AllyBase : BaseSystem
             SpawnUnit(data.data);
 
         if (data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
-        { 
-            CheckAvailabilityUpgrades();
-            UpgradeUnit(data.data);
+        {
+
+
+            bool[] ok = CheckAvailabilityUpgrades();
+
+
+            if (ok[data.data])
+            {
+                Debug.Log("Recibido , te mejoro :" + data.data);
+               UpgradeUnit(data.data);
+               UpdateObservers(data);
+            }
+            else
+            {
+                Debug.Log("No puedes mejorar");
+                UpdateObservers(new GameEvent<int>(LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE, data.data));
+
+            }
+             
         }
-            
+
     }
 
     // AQUI LA LOGICA DE MEJORAS TOCAR los debidos parametros
@@ -471,11 +496,12 @@ public class AllyBase : BaseSystem
 
             case Resource.SPIDERWEBS:
                 UpdateObservers(new GameEvent<ResourceSlot>(LogicEvent.RESOURCE_GATHERED_2, new ResourceSlot(Resource.SPIDERWEBS, data.data.cantidad)));
-                CheckAvailabilityUpgrades();
                 break;
         }
 
         Debug.Log($"Ahora tengo {resources[index].cantidad} del recurso {resources[index].res}");
     }
+
+
 
 }

@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.23500001, y: 0.42700002}
   m_AnchorMax: {x: 0.76500005, y: 0.7798213}
-  m_AnchoredPosition: {x: 0.000019073486, y: 0.29999924}
+  m_AnchoredPosition: {x: 0.000015258789, y: 0.29999924}
   m_SizeDelta: {x: -0.10559845, y: 0.5154991}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8364361474357160994
@@ -86,13 +86,14 @@ GameObject:
   - component: {fileID: 8043260372001432920}
   - component: {fileID: 2027269450895037952}
   - component: {fileID: 587668952857313397}
-  m_Layer: 5
+  - component: {fileID: 8587507906079372215}
+  m_Layer: 8
   m_Name: fog_anim (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8043260372001432920
 RectTransform:
   m_ObjectHideFlags: 0
@@ -150,6 +151,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &8587507906079372215
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 332342854975936567}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &1194791294326231886
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,13 +324,14 @@ GameObject:
   - component: {fileID: 3416163019315030858}
   - component: {fileID: 6064904786987762232}
   - component: {fileID: 3047641705824929923}
-  m_Layer: 5
+  - component: {fileID: 8413349125169256603}
+  m_Layer: 8
   m_Name: fog_anim (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3416163019315030858
 RectTransform:
   m_ObjectHideFlags: 0
@@ -364,6 +389,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &8413349125169256603
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520981029278683304}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &1911022489827025982
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,13 +423,14 @@ GameObject:
   - component: {fileID: 7095059245247429168}
   - component: {fileID: 7341170575749547752}
   - component: {fileID: 327965245795259260}
-  m_Layer: 5
+  - component: {fileID: 8831970953062436728}
+  m_Layer: 8
   m_Name: fog_anim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7095059245247429168
 RectTransform:
   m_ObjectHideFlags: 0
@@ -439,6 +488,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &8831970953062436728
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911022489827025982}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &2383876268060647132
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,13 +522,14 @@ GameObject:
   - component: {fileID: 7802400305959520377}
   - component: {fileID: 4636051461490851093}
   - component: {fileID: 1948993913003211451}
-  m_Layer: 5
+  - component: {fileID: 2481905903592546609}
+  m_Layer: 8
   m_Name: fog_anim (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7802400305959520377
 RectTransform:
   m_ObjectHideFlags: 0
@@ -514,6 +587,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &2481905903592546609
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2383876268060647132}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &2551167480692310686
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,7 +644,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.076000005, y: 0.79200006}
   m_AnchorMax: {x: 0.93283474, y: 0.91400003}
-  m_AnchoredPosition: {x: -0.50001526, y: 0.29999924}
+  m_AnchoredPosition: {x: -0.50001526, y: 0.30000305}
   m_SizeDelta: {x: -0.3274994, y: -0.62799835}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3541008357845655967
@@ -737,13 +833,14 @@ GameObject:
   - component: {fileID: 4905590069373154230}
   - component: {fileID: 3285850304864489289}
   - component: {fileID: 846280858725753655}
-  m_Layer: 5
+  - component: {fileID: 4022629634912444981}
+  m_Layer: 8
   m_Name: fog_anim (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4905590069373154230
 RectTransform:
   m_ObjectHideFlags: 0
@@ -801,6 +898,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &4022629634912444981
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5284923861108765034}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &5508917520392682677
 GameObject:
   m_ObjectHideFlags: 0
@@ -812,13 +932,14 @@ GameObject:
   - component: {fileID: 7414343613619294883}
   - component: {fileID: 328651288011887978}
   - component: {fileID: 2456201356392207157}
-  m_Layer: 5
+  - component: {fileID: 8543040026394066350}
+  m_Layer: 8
   m_Name: fog_anim (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7414343613619294883
 RectTransform:
   m_ObjectHideFlags: 0
@@ -876,6 +997,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &8543040026394066350
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5508917520392682677}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &6373480356472433983
 GameObject:
   m_ObjectHideFlags: 0
@@ -887,13 +1031,14 @@ GameObject:
   - component: {fileID: 4156733723339458815}
   - component: {fileID: 869062915459210614}
   - component: {fileID: 4573502832437846392}
-  m_Layer: 5
+  - component: {fileID: 4272278133721480467}
+  m_Layer: 8
   m_Name: fog_anim (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4156733723339458815
 RectTransform:
   m_ObjectHideFlags: 0
@@ -951,6 +1096,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &4272278133721480467
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6373480356472433983}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &6425055063892639928
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,6 +1132,7 @@ GameObject:
   - component: {fileID: 7254799761502815047}
   - component: {fileID: 1009571538876456919}
   - component: {fileID: 2203161228271600018}
+  - component: {fileID: 7098218962901429658}
   m_Layer: 5
   m_Name: Button_improve
   m_TagString: Untagged
@@ -1097,6 +1266,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13ffdfdc035a5de4b8da3a3bf779e123, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade_anim_recieve
+  but: {fileID: 1009571538876456919}
+  ButtonID: 0
+  localLevel: 0
+  but_cost_img: {fileID: 7140295741629148017}
+  costs_img:
+  - {fileID: -3853485057500843331, guid: 340cb07a358aa8c4cae7640e780d49f1, type: 3}
+  - {fileID: 7170486434090829569, guid: 3dba336be09f5df4d8d1874102a3f8d8, type: 3}
+  - {fileID: 5089952848239012833, guid: b888ab9e4ba99ea45baf7ea19bb05a45, type: 3}
+  lvl_text: {fileID: 3485851809216767278}
+--- !u!95 &7098218962901429658
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6425055063892639928}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9dad760ba177b884db62f753b2bf3c77, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7785993613277878783
 GameObject:
   m_ObjectHideFlags: 0
@@ -1108,13 +1308,14 @@ GameObject:
   - component: {fileID: 656797574291453414}
   - component: {fileID: 9209650056906386761}
   - component: {fileID: 8196495181739279076}
-  m_Layer: 5
+  - component: {fileID: 3951160337082769473}
+  m_Layer: 8
   m_Name: fog_anim (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &656797574291453414
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1172,6 +1373,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &3951160337082769473
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7785993613277878783}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 100
+  m_TargetDisplay: 0
 --- !u!1 &8002632354677131781
 GameObject:
   m_ObjectHideFlags: 0

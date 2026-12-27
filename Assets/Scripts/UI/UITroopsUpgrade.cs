@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using System;
 
-public class UITroopsUpgrade : ASubject<GameEvent<int>> , IObserver<GameEvent<int>>
+
+public class UITroopsUpgrade : ASubject<GameEvent<int>>
 {
     [SerializeField] private Button[] buttons;
     [SerializeField] private bool[] isUpgrading;
@@ -12,12 +12,7 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>> , IObserver<GameEvent<in
     {
         isUpgrading = new bool[buttons.Length];
 
-       AllyBase[] bases =  GameObject.FindObjectsByType<AllyBase>(FindObjectsSortMode.InstanceID);
-
-        foreach (AllyBase go in bases)
-        {
-            go.AddObserver(this);
-        }
+  
     }
 
     // PRIMER BOTON VIDA, SEGUNDO FUERZA Y TERCERO RECOLECCION, SI NO LO HACEIS ASI TENEIS QUE CAMBIAR EL METODO UpgradeUnit de BaseSystem
@@ -33,7 +28,7 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>> , IObserver<GameEvent<in
     {
         isUpgrading[id] = true;
 
-        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.UPGRADE_TROOP_REQUEST, id);
+        GameEvent<int> troopSummon = new GameEvent<int>(LogicEvent.UPGRADE_TROOP_REQUEST, id );
 
         UpdateObservers(troopSummon);
         Debug.Log("EVENTO DE MEJORA ENVIADO " + id);
@@ -43,11 +38,4 @@ public class UITroopsUpgrade : ASubject<GameEvent<int>> , IObserver<GameEvent<in
         isUpgrading[id] = false;
     }
 
-    public void UpdateObserver(GameEvent<int> data)
-    {
-        if (data.logicEvent != LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE && data.logicEvent != LogicEvent.ENOUGH_RESOURCES_UPGRADE)
-            return;
-
-        buttons[data.data].interactable = (data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE) ? false : true;
-    }
 }
