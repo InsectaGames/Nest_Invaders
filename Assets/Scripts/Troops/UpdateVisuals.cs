@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,7 +11,6 @@ public class UpdateVisuals : MonoBehaviour
 
     [SerializeField] private Canvas lifeCanvas;
 
-    private Quaternion initialCanvasRotation;
     private Quaternion initialSpriteRotation;
 
     private Vector3 offset = new Vector3(-0.041f, 0.752f, 0f);
@@ -25,15 +25,13 @@ public class UpdateVisuals : MonoBehaviour
         spr = GetComponent<SpriteRenderer>();
         nvm = GetComponent<NavMeshAgent>();
 
-        if (lifeCanvas != null)
-            initialCanvasRotation = lifeCanvas.transform.rotation;
-
         if (spr != null)
             initialSpriteRotation = spr.transform.rotation;
     }
 
     /// <summary>
-    /// Se llama cada vez que la tropa se inicializa, incluso cuando procede del Object Pool.
+    /// Se llama cada vez que la tropa se inicializa,
+    /// incluso cuando procede del Object Pool.
     /// </summary>
     public void InitializeVisuals(TroopType type)
     {
@@ -48,8 +46,6 @@ public class UpdateVisuals : MonoBehaviour
         if (!initialized)
             return;
 
-        LifeCanvasOffset();
-
         if (nvm == null || spr == null)
             return;
 
@@ -63,8 +59,6 @@ public class UpdateVisuals : MonoBehaviour
             case TroopType.MELEE_ATTACKER:
                 if (!combatFacingLocked)
                     RotateSprite();
-                else
-                    ConserveLifeRotation();
                 break;
 
             case TroopType.TANK:
@@ -89,12 +83,22 @@ public class UpdateVisuals : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Actualiza la barra después de las rotaciones del personaje.
+    /// La barra mantiene su posición relativa y su rotación global.
+    /// </summary>
+    private void LateUpdate()
+    {
+        if (!initialized || lifeCanvas == null)
+            return;
+
+        LifeCanvasOffset();
+    }
+
     private void FlipSprite34()
     {
-        // Usar velocity.x refleja hacia dónde se mueve realmente el personaje en ese frame
         float horizontalMovement = nvm.velocity.x;
 
-        // Solo cambia la orientación si supera el umbral; si está dentro de [-0.1, 0.1], conserva el valor anterior
         if (horizontalMovement > flipThreshold)
         {
             spr.flipX = false;
@@ -107,8 +111,6 @@ public class UpdateVisuals : MonoBehaviour
 
     private void RotateSprite(float rotationOffset = 0f)
     {
-        ConserveLifeRotation();
-
         Vector3 velocity = nvm.velocity;
 
         // Si está parado, conserva la última orientación.
@@ -122,12 +124,6 @@ public class UpdateVisuals : MonoBehaviour
         angle += rotationOffset;
 
         spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
-    }
-
-    private void ConserveLifeRotation()
-    {
-        if (lifeCanvas != null)
-            lifeCanvas.transform.rotation = initialCanvasRotation;
     }
 
     #region COMBAT
@@ -156,12 +152,20 @@ public class UpdateVisuals : MonoBehaviour
 
     #endregion
 
+    /// <summary>
+    /// Mantiene la barra encima del personaje,
+    /// independientemente de la rotación de su padre.
+    /// </summary>
     private void LifeCanvasOffset()
     {
         if (lifeCanvas == null)
             return;
 
+        // Posición global relativa al personaje.
         lifeCanvas.transform.position = transform.position + offset;
+
+        // Ignorar la rotación heredada del padre.
+        lifeCanvas.transform.rotation = Quaternion.identity;
     }
 
     /// <summary>
@@ -179,8 +183,7 @@ public class UpdateVisuals : MonoBehaviour
 
         if (lifeCanvas != null)
         {
-            lifeCanvas.transform.rotation = initialCanvasRotation;
-            lifeCanvas.transform.position = transform.position + offset;
+            LifeCanvasOffset();
         }
     }
 }

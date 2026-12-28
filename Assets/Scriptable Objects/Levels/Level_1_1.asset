@@ -80,10 +80,10 @@ MonoBehaviour:
   enemyTroops:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
     chance: 100
+  specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 0
   IsMidBossStage: 0
   midBossSpawnDistance: 3
-  _tutorial: 1
-  IsMainBossStage: 0
   bossPrefab: {fileID: 0}
+  _tutorial: 0
