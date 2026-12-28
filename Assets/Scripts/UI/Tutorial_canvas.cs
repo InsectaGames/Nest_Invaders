@@ -9,18 +9,16 @@ public class Tutorial_canvas : MonoBehaviour
     [Header("Tutorial")]
     [SerializeField] public Sprite[] tutorial_but_sprites;
     [SerializeField] public Button but;
-    [SerializeField] public Button skip_but;
 
     [Header("Canvas")]
     [SerializeField] private GraphicRaycaster graphicRaycaster;
-    [SerializeField] private TMP_Text skip_text;
 
     [Header("Timing")]
-    [SerializeField] private float initialDelay = 2f;
+    [SerializeField] private float initialDelay = 2.5f;
     [SerializeField] private float fadeDuration = 0.5f;
 
     private int tutorialSteps;
-    private bool skipTutorial;
+
     private bool canContinue;
 
     public void OnTutorialButtonPressed()
@@ -32,11 +30,7 @@ public class Tutorial_canvas : MonoBehaviour
         tutorialSteps++;
     }
 
-    public void OnSkipButtonPressed()
-    {
-        skipTutorial = true;
-    }
-
+ 
     private void Start()
     {
         gameObject.SetActive(LevelSession.SelectedLevel._tutorial);
@@ -48,10 +42,6 @@ public class Tutorial_canvas : MonoBehaviour
         color.a = 0f;
 
         but.image.color = color;
-        skip_but.image.color = color;
-        skip_text.color = color;
-
-        skip_but.interactable = false;
         but.interactable = false;
 
         graphicRaycaster.enabled = false;
@@ -73,8 +63,7 @@ public class Tutorial_canvas : MonoBehaviour
             color.a = Mathf.Lerp(color.a, 0f, elapsed / fadeDuration);
 
             but.image.color = color;
-            skip_text.color = color;
-            skip_but.image.color = color;
+
 
             yield return null;
         }
@@ -82,12 +71,11 @@ public class Tutorial_canvas : MonoBehaviour
         color.a = 0f;
 
         but.image.color = color;
-        skip_text.color = color;
-        skip_but.image.color = color;
-
         graphicRaycaster.enabled = false;
         but.interactable = false;
-        skip_but.interactable = false;
+        canContinue = false;
+
+        gameObject.SetActive(false);
     }
 
     private IEnumerator TutorialRoutine()
@@ -99,26 +87,23 @@ public class Tutorial_canvas : MonoBehaviour
             but.image.sprite = tutorial_but_sprites[tutorialSteps];
             Color color = but.image.color;
             color.a = 0f;
-            while (elapsed < fadeDuration && !skipTutorial)
+            while (elapsed < fadeDuration)
             {
                 elapsed += Time.unscaledDeltaTime;
 
                 color.a = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
 
                 but.image.color = color;
-                skip_but.image.color = color;
-                skip_text.color = color;
 
                 yield return null;
             }
 
             but.image.color = color;
-            skip_text.color = color;
-            skip_but.image.color = color;
+
 
             graphicRaycaster.enabled = true;
 
-        while (tutorialSteps < tutorial_but_sprites.Length && !skipTutorial)
+        while (tutorialSteps < tutorial_but_sprites.Length)
         {
             // Pausar juego.
             Time.timeScale = 0f;
@@ -126,48 +111,32 @@ public class Tutorial_canvas : MonoBehaviour
             // Preparar sprite.
             but.image.sprite = tutorial_but_sprites[tutorialSteps];       
 
-            if (skipTutorial)
-                break;
-
             color.a = 1f;
 
             but.image.color = color;
 
             but.interactable = true;
-            skip_but.interactable = true;
+
 
             canContinue = true;
 
             // Esperar pulsación o Skip.
-            yield return new WaitUntil(() => !canContinue || skipTutorial);
+            yield return new WaitUntil(() => !canContinue);
 
             but.interactable = false;
-            skip_but.interactable = false;
-
-            if (skipTutorial)
-            {
-                yield return StartCoroutine(FinalFadeButtonTutorial());
-                break;
-            }
 
             color.a = 0f;
 
-            but.image.color = color;
-            skip_text.color = color;
-            skip_but.image.color = color;
+               but.image.color = color;
+           //   skip_text.color = color;
+           //   skip_but.image.color = color;
         }
 
         // Finalizar tutorial.
         Time.timeScale = 1f;
+        
+        StartCoroutine(FinalFadeButtonTutorial());
 
-        canContinue = false;
-
-        graphicRaycaster.enabled = false;
-
-        but.interactable = false;
-        skip_but.interactable = false;
-
-        gameObject.SetActive(false);
     }
 
     private void OnDisable()
