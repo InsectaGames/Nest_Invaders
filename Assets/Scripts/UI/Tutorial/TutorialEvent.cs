@@ -25,6 +25,9 @@ public class TutorialEvent : ASubject<GameEvent<int>>,
 
     private void Start()
     {
+
+
+
         if (button == null)
             button = GetComponent<Button>();
 

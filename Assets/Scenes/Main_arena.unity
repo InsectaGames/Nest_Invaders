@@ -3825,6 +3825,7 @@ MonoBehaviour:
   - {fileID: 1192461789}
   - {fileID: 2012678205}
   - {fileID: 1914783510}
+  cameraForced: {fileID: 1050228099}
   graphicRaycaster: {fileID: 995195436}
   initialDelay: 1
   stepDelay: 0.5
@@ -4194,6 +4195,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1050228097}
   - component: {fileID: 1050228098}
+  - component: {fileID: 1050228099}
   m_Layer: 0
   m_Name: CameraPivot
   m_TagString: Untagged
@@ -4210,7 +4212,7 @@ Transform:
   m_GameObject: {fileID: 1050228096}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0.74, y: 3.68, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4239,6 +4241,20 @@ MonoBehaviour:
   touchDragSpeed: 1
   touchZoomSpeed: 0.01
   gameFlowController: {fileID: 0}
+--- !u!114 &1050228099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050228096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d3e9516128334e48a89ee65fa182541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraForcedTutorial
+  TutorialStep: 2
+  tutorialPos: {x: 0.74, y: 3.68, z: -10}
 --- !u!1 &1084105866
 GameObject:
   m_ObjectHideFlags: 0
@@ -5861,7 +5877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.14901961}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

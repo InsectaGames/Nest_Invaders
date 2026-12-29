@@ -22,6 +22,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
     [Header("Tutorial Events")]
     [SerializeField] private TutorialEvent[] tutorialEvents;
+    [SerializeField] private CameraForcedTutorial cameraForced;
 
     [Header("Canvas")]
     [SerializeField] private GraphicRaycaster graphicRaycaster;
@@ -79,6 +80,9 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
             // El botón escucha al Canvas.
             AddObserver(tutorialEvent);
         }
+
+        //AddObserver(cameraForced);
+
 
         SetButtonAlpha(0f);
 
@@ -144,6 +148,15 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
         while (tutorialSteps < tutorial_but_sprites.Length)
         {
+
+            if (tutorialSteps == 1 && cameraForced != null)
+            {
+                yield return cameraForced.MoveTo(
+                    cameraForced.OriginalPos,
+                    cameraForced.TutorialPos,
+                    0.5f
+                );
+            }
             // Pausar el juego para mostrar la explicación.
             Time.timeScale = 0f;
 
@@ -161,6 +174,16 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
             // Esperar a que el jugador pulse el botón del tutorial.
             yield return new WaitUntil(() => !canContinue);
+
+
+            if (tutorialSteps == 2 && cameraForced != null)
+            {
+                yield return cameraForced.MoveTo(
+                    cameraForced.TutorialPos,
+                    cameraForced.OriginalPos,
+                    0.5f
+                );
+            }
 
             but.interactable = false;
             graphicRaycaster.enabled = false;
