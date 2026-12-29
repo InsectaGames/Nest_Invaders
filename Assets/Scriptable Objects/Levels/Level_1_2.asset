@@ -84,9 +84,11 @@ MonoBehaviour:
     chance: 70
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
     chance: 30
+  specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 2
   IsMidBossStage: 0
   midBossSpawnDistance: 3
   bossPrefab: {fileID: 0}
   _tutorial: 0
+  forcedFirstTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}

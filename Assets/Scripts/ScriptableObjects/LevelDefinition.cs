@@ -107,4 +107,5 @@ public class LevelDefinition : ScriptableObject
 
     [Header("Tutorial?")]
     public bool _tutorial;
+    public TroopDefinition forcedFirstTroop;
 }

@@ -35,9 +35,16 @@ public class EnemyBase : BaseSystem
 
     public EnemyBaseType GetEnemyBaseType() => (enemyBaseDefinition != null) ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
 
+    private Tutorial_canvas tutorial_Canvas;
+    private bool forcedSummon;
+
     protected override void Awake()
     {
         base.Awake();
+
+        forcedSummon = IsFirstTroopForced();
+        tutorial_Canvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
+
         if (spriteRenderer != null)
             defaultBaseSprite = spriteRenderer.sprite;
     }
@@ -61,6 +68,12 @@ public class EnemyBase : BaseSystem
 
         if (level != null)
             ConfigureEnemySpawner();
+    }
+
+    private bool IsFirstTroopForced()
+    {
+        LevelDefinition level = LevelSession.SelectedLevel;
+        return level != null ? level.forcedFirstTroop != null : false;
     }
 
     private void ConfigureBaseAppearance()
@@ -164,23 +177,36 @@ public class EnemyBase : BaseSystem
         if (faction != Faction.ENEMY || enemyTroops.Count == 0)
             return;
 
-        int minAmount = enemyBaseDefinition.minSpawnAmount;
-        int maxAmount = enemyBaseDefinition.maxSpawnAmount;
-        int targetAmount = Utils.GetRandom(minAmount, maxAmount + 1);
-
-        for (int i = 0; i < targetAmount; i++)
+        if(forcedSummon)
         {
-            TroopDefinition definition = GetUnitToSpawn();
-            if (definition == null)
-                continue;
+            TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
+            // Debug.Log($"Forzando primer enemigo: {forcedTroop}");
 
-            SpawnConfiguredTroop(definition);
+            SpawnConfiguredTroop(forcedTroop);
+            tutorial_Canvas.TriggerEnemyTutorial(forcedTroop);
 
-            if (i >= minAmount - 1)
+            forcedSummon = false;
+        }
+        else
+        {
+            int minAmount = enemyBaseDefinition.minSpawnAmount;
+            int maxAmount = enemyBaseDefinition.maxSpawnAmount;
+            int targetAmount = Utils.GetRandom(minAmount, maxAmount + 1);
+
+            for (int i = 0; i < targetAmount; i++)
             {
-                float roll = Utils.GetRandom(0, 100);
-                if (roll > LevelSession.SelectedLevel.chanceToSpawnMore)
-                    break;
+                TroopDefinition definition = GetUnitToSpawn();
+                if (definition == null)
+                    continue;
+
+                SpawnConfiguredTroop(definition);
+
+                if (i >= minAmount - 1)
+                {
+                    float roll = Utils.GetRandom(0, 100);
+                    if (roll > LevelSession.SelectedLevel.chanceToSpawnMore)
+                        break;
+                }
             }
         }
     }

@@ -193,5 +193,7 @@ public class BaseSystem : ASubject<GameEvent<ResourceSlot>>, ISubject<GameEvent<
             observers.Add(observer);
     }
 
+    public bool ContainsObserver(IObserver<GameEvent<int>> observer) => observers.Contains(observer);
+
     public void RemoveObserver(IObserver<GameEvent<int>> observer) => observers.Remove(observer);
 }

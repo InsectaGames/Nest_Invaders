@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 241a3cc0e382cbd4db5a04167c82d551, type: 3}
   m_Name: Tutorial
   m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
-  ID: 1
-  Name: Level_1_1
+  ID: 0
+  Name: Tutorial
   difficulty: 0
   nextLevel: {fileID: 0}
   dayLength: 75
@@ -85,3 +85,4 @@ MonoBehaviour:
   midBossSpawnDistance: 3
   bossPrefab: {fileID: 0}
   _tutorial: 1
+  forcedFirstTroop: {fileID: 0}

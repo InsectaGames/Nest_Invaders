@@ -1286,6 +1286,10 @@ PrefabInstance:
       value: -0.11409998
       objectReference: {fileID: 0}
     - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0000019073486
+      objectReference: {fileID: 0}
+    - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0.14880371
       objectReference: {fileID: 0}
@@ -1348,6 +1352,10 @@ PrefabInstance:
     - target: {fileID: 6537142147203483346, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_Name
       value: UI_Troop_Button_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6922470754209448665, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.102775574
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2229,7 +2237,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.58958733, y: 0.017778408}
   m_AnchorMax: {x: 0.98750013, y: 0.42072928}
-  m_AnchoredPosition: {x: 1.507721, y: -1.0621033}
+  m_AnchoredPosition: {x: 1.5077515, y: -1.0621338}
   m_SizeDelta: {x: -2.1555004, y: 1.1796999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &668479395
@@ -3240,7 +3248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.10991669
+      value: -0.10992432
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3781,6 +3789,15 @@ MonoBehaviour:
   - {fileID: -1320567280313765878, guid: a99c8e1837fc4e040bad94a95c8a2203, type: 3}
   - {fileID: -3426395051870268485, guid: e83ae0e965fda3542b6798864c18e553, type: 3}
   - {fileID: 47569991424894584, guid: 684c20720cf302d45b85e818597425aa, type: 3}
+  enemyTutorials:
+  - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
+    tutorialSprite: {fileID: -4184495242073472675, guid: a064394c973b9a7469f183269f913358, type: 3}
+  - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
+    tutorialSprite: {fileID: 1416692182866510589, guid: 8972b537b0d50dc4ba13acd60eabff59, type: 3}
+  - enemyTroop: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
+    tutorialSprite: {fileID: -6011300190337364199, guid: 151496a4979317d43bbf2f3745f7528e, type: 3}
+  - enemyTroop: {fileID: 11400000, guid: 5eb00bf453c375f43bcda817a5926496, type: 2}
+    tutorialSprite: {fileID: 21300000, guid: 38897fd39799afb4fbbd85b50ccf28f7, type: 3}
   but: {fileID: 965545108}
   graphicRaycaster: {fileID: 995195436}
   initialDelay: 1
@@ -4652,11 +4669,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.099990845
+      value: 0.099975586
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.10990143
+      value: -0.1098938
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4816,6 +4833,10 @@ PrefabInstance:
       value: -0.11409998
       objectReference: {fileID: 0}
     - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0000019073486
+      objectReference: {fileID: 0}
+    - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0.14880371
       objectReference: {fileID: 0}
@@ -4890,6 +4911,10 @@ PrefabInstance:
     - target: {fileID: 6537142147203483346, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_Name
       value: UI_Troop_Button_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6922470754209448665, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.102775574
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5235,6 +5260,10 @@ PrefabInstance:
       value: -0.11409998
       objectReference: {fileID: 0}
     - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0000019073486
+      objectReference: {fileID: 0}
+    - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0.14880371
       objectReference: {fileID: 0}
@@ -5313,6 +5342,10 @@ PrefabInstance:
     - target: {fileID: 6537142147203483346, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_Name
       value: UI_Troop_Button_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6922470754209448665, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.102775574
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11464,7 +11497,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.10990143
+      value: -0.1098938
       objectReference: {fileID: 0}
     - target: {fileID: 7390268988389324518, guid: af8e6ba8bbb02794ab1e3f56c1257b1f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -11833,6 +11866,10 @@ PrefabInstance:
       value: -0.11409998
       objectReference: {fileID: 0}
     - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.0000019073486
+      objectReference: {fileID: 0}
+    - target: {fileID: 1996546287405885217, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0.14880371
       objectReference: {fileID: 0}
@@ -11907,6 +11944,10 @@ PrefabInstance:
     - target: {fileID: 6537142147203483346, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
       propertyPath: m_Name
       value: UI_Troop_Button_4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6922470754209448665, guid: 70a714d98cc4a8745bddf2c20990f3d5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.102775574
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -2,12 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Upgrade_anim_recieve : MonoBehaviour , IObserver <GameEvent<int>>
+public class Upgrade_anim_recieve : MonoBehaviour, IObserver<GameEvent<int>>
 {
-
-
-    Animator _anim;
-
+    private Animator _anim;
 
     [SerializeField] private Button but;
     [SerializeField] private int ButtonID;
@@ -17,31 +14,29 @@ public class Upgrade_anim_recieve : MonoBehaviour , IObserver <GameEvent<int>>
     [SerializeField] private Sprite[] costs_img;
     [SerializeField] private TMP_Text lvl_text;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         _anim = GetComponent<Animator>();
-
 
         AllyBase[] bases = FindObjectsByType<AllyBase>(FindObjectsSortMode.InstanceID);
         but = this.GetComponent<Button>();
 
         foreach(AllyBase aB in bases)
+        {
+            if(aB.ContainsObserver(this))
+                aB.RemoveObserver(this);
+            
             aB.AddObserver(this);
+        }
     }
 
-
-    public void UpdateUIValors()
+    public void UpdateUIValues()
     {
-
         if (localLevel >= 3)
         {
             lvl_text.text = "Level " + localLevel;
             but_cost_img.gameObject.SetActive(false);
             but.interactable = false;
-
-
         }
         else
         {
@@ -53,21 +48,10 @@ public class Upgrade_anim_recieve : MonoBehaviour , IObserver <GameEvent<int>>
             Debug.Log("Sprite seleccionado: " + costs_img[localLevel]);
             but_cost_img.sprite = costs_img[localLevel];
             lvl_text.text = "Level " + localLevel;
-
         }
-
     }
 
-
-    public void OnButtonUIUpgradeCallback()
-    {
-
-
-        UpdateUIValors();
-
-    }
-    
-
+    public void OnButtonUIUpgradeCallback() => UpdateUIValues();
 
     public void UpdateObserver(GameEvent<int> data)
     {
@@ -77,23 +61,14 @@ public class Upgrade_anim_recieve : MonoBehaviour , IObserver <GameEvent<int>>
         if (data.data != ButtonID)
             return;
 
-
         if(data.logicEvent == LogicEvent.UPGRADE_TROOP_REQUEST)
         {
-
             localLevel++;
             _anim.SetTrigger("upgrade");
-
         }
         else if(data.logicEvent == LogicEvent.NOT_ENOUGH_RESOURCES_UPGRADE)
         {
-
             _anim.SetTrigger("not");
-
-
         }
-
-
     }
-
 }

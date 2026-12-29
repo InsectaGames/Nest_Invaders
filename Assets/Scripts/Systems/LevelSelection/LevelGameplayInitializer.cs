@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using System.Collections.Generic;
 using System;
+using System.Collections;
 
 public class LevelGameplayInitializer : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class LevelGameplayInitializer : MonoBehaviour
     private GameFlowController gameFlowController;
     private readonly List<BaseSystem> enemyBaseSystems = new();
 
+    private Tutorial_canvas tutorialCanvas;
+
     private void Awake()
     {
         if (GameTestMode.IsBehaviourTestScene)
@@ -34,6 +37,8 @@ public class LevelGameplayInitializer : MonoBehaviour
             Debug.LogError("LevelGameplayInitializer: No hay ningún nivel seleccionado.", this);
             return;
         }
+
+        tutorialCanvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
 
         GameObject controllerObject = GameObject.FindGameObjectWithTag("GameFlowController");
         gameFlowController = FindFirstObjectByType<GameFlowController>();
@@ -181,6 +186,18 @@ public class LevelGameplayInitializer : MonoBehaviour
         EnemyBaseType baseType = enemyBase != null ? enemyBase.GetEnemyBaseType() : EnemyBaseType.NORMAL;
 
         // Inicializar el ciempiés con la variante correspondiente.
-        bossTroop.Initialize(definition, Faction.ENEMY, null, baseType);
+        bool bossInitialized = bossTroop.Initialize(definition, Faction.ENEMY, null, baseType);
+        LevelDefinition currentLevel = LevelSession.SelectedLevel;
+        if (bossInitialized && currentLevel != null && currentLevel.ID != 5)
+        {
+            StartCoroutine(BossTutorialCoroutine(definition));
+        }
+    }
+
+    private IEnumerator BossTutorialCoroutine(TroopDefinition definition)
+    {
+        yield return new WaitForSeconds(0.5f);
+
+        tutorialCanvas?.TriggerEnemyTutorial(definition);
     }
 }
