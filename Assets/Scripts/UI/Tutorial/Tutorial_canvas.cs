@@ -5,13 +5,6 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-[System.Serializable]
-public struct EnemyTutorial
-{
-    public TroopDefinition enemyTroop;
-    public Sprite tutorialSprite;
-}
-
 public class Tutorial_canvas : ASubject<GameEvent<int>>,
     IObserver<GameEvent<int>>
 {
@@ -26,6 +19,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
     [Header("Canvas")]
     [SerializeField] private GraphicRaycaster graphicRaycaster;
+    [SerializeField] private GraphicRaycaster graphicRaycaster_enemy;
 
     [Header("Timing")]
     [SerializeField] private float initialDelay = 2.5f;
@@ -134,6 +128,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
     private IEnumerator TutorialRoutine()
     {
         normalTutorialRunning = true;
+        graphicRaycaster_enemy.enabled = false;
 
         HideTryItYourself();
 

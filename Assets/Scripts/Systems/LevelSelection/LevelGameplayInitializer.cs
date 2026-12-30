@@ -20,7 +20,7 @@ public class LevelGameplayInitializer : MonoBehaviour
     private GameFlowController gameFlowController;
     private readonly List<BaseSystem> enemyBaseSystems = new();
 
-    private Tutorial_canvas tutorialCanvas;
+    private EnemyTutorialCanvas tutorialCanvas;
 
     private void Awake()
     {
@@ -38,7 +38,7 @@ public class LevelGameplayInitializer : MonoBehaviour
             return;
         }
 
-        tutorialCanvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
+        tutorialCanvas = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
 
         GameObject controllerObject = GameObject.FindGameObjectWithTag("GameFlowController");
         gameFlowController = FindFirstObjectByType<GameFlowController>();

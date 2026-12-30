@@ -35,7 +35,7 @@ public class EnemyBase : BaseSystem
 
     public EnemyBaseType GetEnemyBaseType() => (enemyBaseDefinition != null) ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
 
-    private Tutorial_canvas tutorial_Canvas;
+    private EnemyTutorialCanvas tutorial_Canvas;
     private bool forcedSummon;
 
     protected override void Awake()
@@ -43,7 +43,7 @@ public class EnemyBase : BaseSystem
         base.Awake();
 
         forcedSummon = IsFirstTroopForced();
-        tutorial_Canvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
+        tutorial_Canvas = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
 
         if (spriteRenderer != null)
             defaultBaseSprite = spriteRenderer.sprite;
@@ -183,7 +183,7 @@ public class EnemyBase : BaseSystem
             // Debug.Log($"Forzando primer enemigo: {forcedTroop}");
 
             SpawnConfiguredTroop(forcedTroop);
-            tutorial_Canvas.TriggerEnemyTutorial(forcedTroop);
+            tutorial_Canvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
 
             forcedSummon = false;
         }

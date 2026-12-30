@@ -87,4 +87,5 @@ MonoBehaviour:
   midBossSpawnDistance: 3
   bossPrefab: {fileID: 0}
   _tutorial: 0
+  _forcedTroop: 1
   forcedFirstTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
