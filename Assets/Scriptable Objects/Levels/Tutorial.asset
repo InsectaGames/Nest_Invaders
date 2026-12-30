@@ -22,7 +22,7 @@ MonoBehaviour:
   passiveAmount: 3
   initialResources:
   - res: 0
-    cantidad: 10
+    cantidad: 11
   - res: 1
     cantidad: 0
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}

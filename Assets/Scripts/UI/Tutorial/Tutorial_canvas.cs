@@ -49,7 +49,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
     private Coroutine blinkCoroutine;
 
     // Pasos que necesitan pulsar un botón externo.
-    [SerializeField]public readonly int[] observerSteps = { 4, 6 };
+    [SerializeField]public readonly int[] observerSteps = { 4, 6 , 8 , 10 , 13};
 
     private bool IsObserverStep(int step)
     {

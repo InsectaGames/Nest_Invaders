@@ -3809,6 +3809,16 @@ MonoBehaviour:
   - {fileID: -1320567280313765878, guid: a99c8e1837fc4e040bad94a95c8a2203, type: 3}
   - {fileID: -3426395051870268485, guid: e83ae0e965fda3542b6798864c18e553, type: 3}
   - {fileID: 47569991424894584, guid: 684c20720cf302d45b85e818597425aa, type: 3}
+  - {fileID: -3711179135851967783, guid: 8fca7cfc3cfd86c4db21483e85f57867, type: 3}
+  - {fileID: 4993937102035398952, guid: 6566eb3a200845445a052f922f547312, type: 3}
+  - {fileID: -1669347067419931300, guid: fbc28a205a7e0be4d88ec7adab0728fc, type: 3}
+  - {fileID: -2280337362175743910, guid: 40307819514455c4196b093585adf2fe, type: 3}
+  - {fileID: -4965872163360285871, guid: d5e4f2a8943eb464a88c501a20e6a8e6, type: 3}
+  - {fileID: -2161387256255041204, guid: 5958d83d7d11ed24caa7874f5ab510e9, type: 3}
+  - {fileID: -6177347126232723829, guid: da623c61697755349837571379aa591a, type: 3}
+  - {fileID: -4649314888664774483, guid: aea367e6080b4e24f8a6b01a573891d7, type: 3}
+  - {fileID: 681069071445144481, guid: 856db3aa14ad1a54bb0c23e30410c6d3, type: 3}
+  - {fileID: -8259073576804499417, guid: 121e68e74e1c5c94d87f4eba556cb0db, type: 3}
   enemyTutorials:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
     tutorialSprite: {fileID: -4184495242073472675, guid: a064394c973b9a7469f183269f913358, type: 3}
@@ -3832,13 +3842,11 @@ MonoBehaviour:
   fadeDuration: 1
   tryItYourselfImage: {fileID: 1493787411}
   tryItYourselfSprites:
-  - {fileID: 8769056941870079611, guid: 5b3f6b1857c006c428256c324e2bb8b7, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 260fad4981f135f4e9e0b2e842cc52c7, type: 3}
+  - {fileID: 21300000, guid: c911d0b4a5a789e4897627d5c591c567, type: 3}
+  - {fileID: 21300000, guid: dc58e3a1505aa2c4c8e215c40206915b, type: 3}
+  - {fileID: 21300000, guid: 1e1a0ae715d593245981dfc5afe02df5, type: 3}
+  - {fileID: 21300000, guid: 5852625cbec4bd9408a280a8448c3996, type: 3}
   blinkSpeed: 0.4
 --- !u!1 &1019019506
 GameObject:
@@ -11425,7 +11433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialEvent
   button: {fileID: 0}
-  TutorialStep: 10
+  TutorialStep: 13
   highlightColor: {r: 0, g: 1, b: 0, a: 1}
   blinkSpeed: 0.5
 --- !u!1001 &1918381816
