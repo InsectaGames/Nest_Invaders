@@ -16,13 +16,13 @@ MonoBehaviour:
   Name: Level_1_3
   difficulty: 1
   nextLevel: {fileID: 11400000, guid: 03e042a0638e5f74d8479341094a85bd, type: 2}
-  dayLength: 100
+  dayLength: 70
   nightLength: 40
   passiveCooldown: 40
   passiveAmount: 2
   initialResources:
   - res: 0
-    cantidad: 999
+    cantidad: 10
   - res: 1
     cantidad: 0
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}
@@ -70,8 +70,8 @@ MonoBehaviour:
   enemyBases:
   - type: 0
     position: {x: 10.48, y: 5.49}
-    health: 15
-    spawnInterval: 16
+    health: 1500
+    spawnInterval: 13
     minSpawnAmount: 1
     maxSpawnAmount: 2
   chanceToSpawnMore: 30
@@ -80,9 +80,12 @@ MonoBehaviour:
     chance: 70
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
     chance: 30
+  specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
-  maxNightCreatureAmount: 2
+  maxNightCreatureAmount: 5
   IsMidBossStage: 1
   midBossSpawnDistance: 3
   bossPrefab: {fileID: 1358891150988844776, guid: a40c50e7a69cd944393c7840f0a1f4a0, type: 3}
   _tutorial: 0
+  _forcedTroop: 0
+  forcedFirstTroop: {fileID: 0}

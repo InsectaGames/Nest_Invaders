@@ -17,21 +17,21 @@ MonoBehaviour:
   difficulty: 1
   nextLevel: {fileID: 11400000, guid: 44fc952439a48a3489f5d7f76c1cdfe6, type: 2}
   dayLength: 75
-  nightLength: 15
+  nightLength: 30
   passiveCooldown: 30
   passiveAmount: 2
   initialResources:
   - res: 0
     cantidad: 10
   - res: 1
-    cantidad: 2
+    cantidad: 0
   Map: {fileID: 4686648788942503854, guid: 0620543b3da6e4e48ac71e83ac6bf59d, type: 3}
   startingCameraPosition: {x: 1.374555, y: 0.2518437}
   startingCameraZoom: 8
   allyBase: {fileID: 6371691722752153460, guid: 590e03311d085fe4383a3784076737ce, type: 3}
   allyBasePositions:
   - {x: -12.57, y: -4.68}
-  allyBaseHealth: 1200
+  allyBaseHealth: 2000
   resourceArea: {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   resourceAreaPositions:
   - {x: -0.73, y: -7.61}
@@ -74,11 +74,11 @@ MonoBehaviour:
   enemyBases:
   - type: 0
     position: {x: 12.78221, y: 5.984345}
-    health: 1200
-    spawnInterval: 12
+    health: 2000
+    spawnInterval: 10
     minSpawnAmount: 1
     maxSpawnAmount: 2
-  chanceToSpawnMore: 10
+  chanceToSpawnMore: 5
   enemyTroops:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
     chance: 70
@@ -86,7 +86,7 @@ MonoBehaviour:
     chance: 30
   specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
-  maxNightCreatureAmount: 2
+  maxNightCreatureAmount: 5
   IsMidBossStage: 0
   midBossSpawnDistance: 3
   bossPrefab: {fileID: 0}

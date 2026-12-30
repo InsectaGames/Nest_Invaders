@@ -17,7 +17,7 @@ MonoBehaviour:
   type: 5
   behaviourType: 0
   maxHealth: 300
-  speed: 2
+  speed: 3
   strength: 30
   attackReach: 2
   canDropCobwebs: 0
@@ -28,4 +28,4 @@ MonoBehaviour:
     cantidad: 5
   capacity: []
   GatheringLevel: 0
-  maxActiveTroops: 3
+  maxActiveTroops: 5

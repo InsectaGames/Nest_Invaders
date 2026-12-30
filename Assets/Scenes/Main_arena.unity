@@ -3559,7 +3559,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopPoolManager
   prefab: {fileID: 6056719398558215712, guid: 635548a63e85ac345aca59f0048ac24d, type: 3}
-  initialSize: 80
+  initialSize: 100
 --- !u!4 &924418201
 Transform:
   m_ObjectHideFlags: 0
@@ -4599,7 +4599,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 48
+  m_fontSize: 35.9
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5356,7 +5356,7 @@ MonoBehaviour:
   - {fileID: 8176547193288410923, guid: 461a4fd3c2fd6524388c3fcc9dcf5b70, type: 3}
   - {fileID: 21300000, guid: ffb977707c4a9704688dc00142e1ee7f, type: 3}
   - {fileID: 7584708220467188952, guid: 370ecb9e4c8474640bc8e55bed5411af, type: 3}
-  - {fileID: 9120211361127971695, guid: 82705573029c7154c9cb4b02aab1b025, type: 3}
+  - {fileID: 21300000, guid: 82705573029c7154c9cb4b02aab1b025, type: 3}
   pointsOfInterest:
   - {fileID: 5277817564068839378, guid: 6ea6268769f164c4b8dc2898888434bc, type: 3}
   surface: {fileID: 1241456675}
@@ -6251,7 +6251,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 53.1
+  m_fontSize: 36.25
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

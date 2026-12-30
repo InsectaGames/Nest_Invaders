@@ -118,8 +118,8 @@ public class EnemyBase : BaseSystem
             return;
         }
 
-        if (enemyBaseDefinition.spawnInterval <= 0f || enemyBaseDefinition.minSpawnAmount < 1 ||
-            enemyBaseDefinition.maxSpawnAmount < enemyBaseDefinition.minSpawnAmount)
+        if (enemyBaseDefinition.spawnInterval <= 0f || enemyBaseDefinition.minSpawnAmount < 1)// ||
+            //enemyBaseDefinition.maxSpawnAmount < enemyBaseDefinition.minSpawnAmount)
         {
             Debug.LogError("BaseSystem: La configuración de generación de tropas no es válida.", this);
             return;
@@ -179,12 +179,13 @@ public class EnemyBase : BaseSystem
 
         if(forcedSummon)
         {
-            TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
-            // Debug.Log($"Forzando primer enemigo: {forcedTroop}");
-
-            SpawnConfiguredTroop(forcedTroop);
-            tutorial_Canvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
-
+            // CAMBIAR PARA TUTORIAL DE ENEMIGOS
+            //TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
+            //// Debug.Log($"Forzando primer enemigo: {forcedTroop}");
+            //
+            //SpawnConfiguredTroop(forcedTroop);
+            //tutorial_Canvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
+            //
             forcedSummon = false;
         }
         else

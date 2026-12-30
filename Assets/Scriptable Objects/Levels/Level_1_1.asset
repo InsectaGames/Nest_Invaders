@@ -73,7 +73,7 @@ MonoBehaviour:
   - type: 0
     position: {x: 9.13, y: 4.7}
     health: 1000
-    spawnInterval: 15
+    spawnInterval: 10
     minSpawnAmount: 1
     maxSpawnAmount: 1
   chanceToSpawnMore: 1
