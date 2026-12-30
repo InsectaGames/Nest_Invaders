@@ -5,8 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class Tutorial_canvas : ASubject<GameEvent<int>>,
-    IObserver<GameEvent<int>>
+public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 {
     [Header("Tutorial")]
     [SerializeField] public Sprite[] tutorial_but_sprites;
@@ -33,6 +32,13 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
     private bool normalTutorialRunning;
     private bool enemyTutorialRunning;
 
+    private bool isShowingExplanation;
+    private bool tutorialCompleted;
+
+    public bool IsHoldingGame => isShowingExplanation || (enemyTutorialRunning && Time.timeScale == 0f);
+
+    public bool IsTutorialCompleted => tutorialCompleted && !enemyTutorialRunning;
+
     private readonly HashSet<TroopDefinition> shownEnemyTutorials = new();
 
     [Header("Try It Yourself")]
@@ -55,12 +61,14 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
         if (tryItYourselfImage != null)
             tryItYourselfImage.gameObject.SetActive(false);
 
-        if (LevelSession.SelectedLevel == null ||
-            !LevelSession.SelectedLevel._tutorial)
+        if (LevelSession.SelectedLevel == null || !LevelSession.SelectedLevel._tutorial)
         {
+            tutorialCompleted = true;
             graphicRaycaster.enabled = false;
             return;
         }
+
+        tutorialCompleted = false;
 
         // Suscripción bidireccional.
         foreach (TutorialEvent tutorialEvent in tutorialEvents)
@@ -76,7 +84,6 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
         }
 
         //AddObserver(cameraForced);
-
 
         SetButtonAlpha(0f);
 
@@ -123,8 +130,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
         tutorialSteps++;
     }
 
-
-
+    // Corrutina para tutorial.
     private IEnumerator TutorialRoutine()
     {
         normalTutorialRunning = true;
@@ -132,8 +138,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
         HideTryItYourself();
 
-        if (tutorial_but_sprites == null ||
-            tutorial_but_sprites.Length == 0)
+        if (tutorial_but_sprites == null || tutorial_but_sprites.Length == 0)
         {
             normalTutorialRunning = false;
             yield break;
@@ -153,6 +158,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
                 );
             }
             // Pausar el juego para mostrar la explicación.
+            isShowingExplanation = true;
             Time.timeScale = 0f;
 
             // Preparar el sprite actual.
@@ -170,6 +176,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
             // Esperar a que el jugador pulse el botón del tutorial.
             yield return new WaitUntil(() => !canContinue);
 
+            isShowingExplanation = false;
 
             if (tutorialSteps == 2 && cameraForced != null)
             {
@@ -200,6 +207,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
                 );
 
                 // Reanudar el juego.
+                isShowingExplanation = false;
                 Time.timeScale = 1f;
 
                 // Mostrar el indicador Try It Yourself.
@@ -215,15 +223,11 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
                 yield return new WaitForSecondsRealtime(initialDelay);
 
                 // Pausar de nuevo.
+                isShowingExplanation = true;
                 Time.timeScale = 0f;
 
                 // Restaurar los botones externos.
-                UpdateObservers(
-                    new GameEvent<int>(
-                        LogicEvent.TUTORIAL_STEP_CHANGED,
-                        -1
-                    )
-                );
+                UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_STEP_CHANGED, -1));
             }
 
             // Los pasos normales avanzan directamente
@@ -238,18 +242,16 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>,
 
         HideTryItYourself();
 
-        UpdateObservers(
-            new GameEvent<int>(
-                LogicEvent.TUTORIAL_STEP_CHANGED,
-                -1
-            )
-        );
+        UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_STEP_CHANGED, -1));
 
         yield return FadeButton(0f);
 
         Time.timeScale = 1f;
 
         graphicRaycaster.enabled = false;
+
+        isShowingExplanation = false;
+        tutorialCompleted = true;
 
         gameObject.SetActive(false);
 

@@ -20,6 +20,9 @@ public class CombatSystem
         if (attacker.GetFaction() == target.GetFaction())
             return;
 
+        if (target is EnemyBase enemyBase && enemyBase.IsTutorialInvulnerable)
+            return;
+
         if (target.IsProtected())
             return;
 

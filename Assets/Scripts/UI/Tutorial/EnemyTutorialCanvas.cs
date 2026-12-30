@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 [System.Serializable]
 public struct EnemyTutorial
 {
@@ -13,32 +12,20 @@ public struct EnemyTutorial
 
 public class EnemyTutorialCanvas : MonoBehaviour
 {
-
     [SerializeField] public Button but_continue;
     [SerializeField] public Image enemy_sprite;
-
     [SerializeField] public EnemyTutorial[] enemyTutorials;
 
     private bool normalTutorialRunning;
     private bool enemyTutorialRunning;
-
     private bool canContinue;
+
+    public bool IsTutorialRunning => enemyTutorialRunning;
 
     [Header("Canvas")]
     [SerializeField] private GraphicRaycaster graphicRaycaster;
-   
-
-
-    Animator _anim;
-
 
     private readonly HashSet<TroopDefinition> shownEnemyTutorials = new();
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        _anim = GetComponent<Animator>();
-    }
 
     #region ENEMY TUTORIAL
 
@@ -70,7 +57,7 @@ public class EnemyTutorialCanvas : MonoBehaviour
     {
         float previousTimeScale = Time.timeScale;
 
-        // Preparar el único sprite del enemigo.
+        // Preparar el Ãºnico sprite del enemigo.
         enemy_sprite.sprite = tutorialSprite;
         but_continue.interactable = false;
         canContinue = false;
@@ -78,7 +65,7 @@ public class EnemyTutorialCanvas : MonoBehaviour
         graphicRaycaster.enabled = true;
 
         // Mostrar el tutorial. CON ANIMACION
-      //  SetButtonAlpha(1f);
+        // SetButtonAlpha(1f);
 
         Time.timeScale = 0f;
 
@@ -91,7 +78,7 @@ public class EnemyTutorialCanvas : MonoBehaviour
         but_continue.interactable = false;
 
         // Ocultar el tutorial.
-      //  yield return FadeButton(0f);
+        // yield return FadeButton(0f);
 
         graphicRaycaster.enabled = false;
 

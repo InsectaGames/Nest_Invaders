@@ -74,7 +74,11 @@ public class GameFlowController : ASubject<GameEvent<string>>
 
     #region MENU
 
-    public void StartGame() =>  ReturnToLevelSelection();
+    public void StartGame()
+    {
+        LevelSession.ClearSelection();
+        ReturnToLevelSelection();
+    }
 
     public void ShopScene() => SetSceneChange(shopScene);
     
@@ -154,7 +158,7 @@ public class GameFlowController : ASubject<GameEvent<string>>
     }
 
     private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
-    private void OnDisable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    private void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
@@ -203,12 +207,18 @@ public class GameFlowController : ASubject<GameEvent<string>>
 
     public void ResumeGame()
     {
-        if(gamePaused)
-        {
-            gamePaused = false;
-            pauseMenu.SetActive(false);
-            Time.timeScale = 1;
-        }
+        if (!gamePaused)
+            return;
+
+        gamePaused = false;
+        pauseMenu.SetActive(false);
+
+        Tutorial_canvas tutorial = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
+        EnemyTutorialCanvas enemyTutorial = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
+
+        bool tutorialHoldingTime = (tutorial != null && tutorial.IsHoldingGame) || (enemyTutorial != null && enemyTutorial.IsTutorialRunning);
+
+        Time.timeScale = tutorialHoldingTime ? 0f : 1f;
     }
 
     public void ReturnToMenu()
@@ -263,6 +273,29 @@ public class GameFlowController : ASubject<GameEvent<string>>
         gamePaused = true;
 
         vic_anim.gameObject.SetActive(true);
+
+        bool isTutorial = completedLevel._tutorial;
+
+        Transform panel = vic_anim.transform.Find("Panel");
+        if (panel != null)
+        {
+            Transform nextButton = panel.Find("Nxt_lvl");
+            Transform menuButton = panel.Find("Menu");
+
+            if (nextButton != null)
+                nextButton.gameObject.SetActive(!isTutorial);
+
+            if (isTutorial && menuButton is RectTransform menuRect)
+            {
+                Vector2 buttonSize = menuRect.rect.size;
+
+                menuRect.anchorMin = new Vector2(0.5f, 0.5f);
+                menuRect.anchorMax = new Vector2(0.5f, 0.5f);
+                menuRect.sizeDelta = buttonSize;
+                menuRect.anchoredPosition = Vector2.zero;
+            }
+        }
+
         UpdateObservers(new GameEvent<string>(LogicEvent.TRIGGER_VICTORY, "VICTORY"));
         // vic_anim.SetTrigger("trigger_victory");
     }

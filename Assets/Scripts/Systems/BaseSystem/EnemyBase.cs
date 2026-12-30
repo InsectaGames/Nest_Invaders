@@ -35,15 +35,30 @@ public class EnemyBase : BaseSystem
 
     public EnemyBaseType GetEnemyBaseType() => (enemyBaseDefinition != null) ? enemyBaseDefinition.type : EnemyBaseType.NORMAL;
 
-    private EnemyTutorialCanvas tutorial_Canvas;
     private bool forcedSummon;
+
+    private Tutorial_canvas tutorialCanvas;
+    private EnemyTutorialCanvas enemyTutorialCanvas;
+
+    public bool IsTutorialInvulnerable
+    {
+        get
+        {
+            if (LevelSession.SelectedLevel == null || !LevelSession.SelectedLevel._tutorial)
+                return false;
+
+            return (tutorialCanvas != null && !tutorialCanvas.IsTutorialCompleted) ||
+                (enemyTutorialCanvas != null && enemyTutorialCanvas.IsTutorialRunning);
+        }
+    }
 
     protected override void Awake()
     {
         base.Awake();
 
         forcedSummon = IsFirstTroopForced();
-        tutorial_Canvas = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
+        tutorialCanvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
+        enemyTutorialCanvas = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
 
         if (spriteRenderer != null)
             defaultBaseSprite = spriteRenderer.sprite;
