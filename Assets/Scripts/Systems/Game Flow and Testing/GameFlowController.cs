@@ -150,22 +150,7 @@ public class GameFlowController : ASubject<GameEvent<string>>
     {
         Time.timeScale = 1f;
         gamePaused = false;
-
-
-
-        if (LevelSession.SelectedLevel._tutorial)
-        {
-            SetSceneChange("Menu");
-
-        }
-        else
-        {
-
-          SetSceneChange(levelSelectionScene);
-
-        }
-
-      
+        SetSceneChange(levelSelectionScene);
     }
 
     private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
