@@ -22,7 +22,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
     [Header("Timing")]
     [SerializeField] private float initialDelay = 2.5f;
-    [SerializeField] private float stepDelay = 0.5f;
+    // [SerializeField] private float stepDelay = 0.5f;
     [SerializeField] private float fadeDuration = 0.5f;
 
     private int tutorialSteps;

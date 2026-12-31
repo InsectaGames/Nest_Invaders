@@ -484,10 +484,15 @@ public class AudioManager : Singleton<AudioManager>, IObserver<GameEvent<string>
             return;
         }
 
+        Debug.Log($"Iniciando música de resultado: {musicName} - {Time.unscaledTime}");
+
         musicSource.Stop();
         musicSource.loop = false;
         musicSource.clip = clip;
+        musicSource.time = 0f;
         musicSource.Play();
+
+        Debug.Log($"AudioSource reproduciendo: {musicSource.isPlaying}");
     }
 
     // Método para detener la música de fondo.

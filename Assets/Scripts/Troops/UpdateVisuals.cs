@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,13 +11,14 @@ public class UpdateVisuals : MonoBehaviour
     [SerializeField] private Canvas lifeCanvas;
 
     private Quaternion initialSpriteRotation;
-
     private Vector3 offset = new Vector3(-0.041f, 0.752f, 0f);
 
     [SerializeField] private float flipThreshold = 0.1f;
 
     private bool initialized;
+
     private bool combatFacingLocked;
+    private Transform combatTarget;
 
     private void Awake()
     {
@@ -43,43 +43,36 @@ public class UpdateVisuals : MonoBehaviour
 
     private void Update()
     {
-        if (!initialized)
-            return;
-
-        if (nvm == null || spr == null)
+        if (!initialized || nvm == null || spr == null)
             return;
 
         switch (def)
         {
             case TroopType.GATHERER:
-                FlipSprite34();
-                break;
-
-            case TroopType.ENEMY_MELEE:
-            case TroopType.MELEE_ATTACKER:
-                if (!combatFacingLocked)
-                    RotateSprite();
-                break;
-
             case TroopType.TANK:
-                FlipSprite34();
-                break;
-
             case TroopType.RANGED_ATTACKER:
                 FlipSprite34();
-                break;
+            break;
+
+            case TroopType.MELEE_ATTACKER:
+            case TroopType.ENEMY_MELEE:
+            case TroopType.ENEMY_TANK:
+                if (combatFacingLocked && combatTarget != null)
+                    RotateTowardsTarget(combatTarget);
+                else
+                    RotateSprite();
+            break;
 
             case TroopType.THIEF:
                 RotateSprite(-90f);
-                break;
-
-            case TroopType.ENEMY_TANK:
-                RotateSprite();
-                break;
+            break;
 
             case TroopType.NIGHT_CREATURE:
-                RotateSprite(-180f);
-                break;
+            if (combatFacingLocked && combatTarget != null)
+                    RotateTowardsTarget(combatTarget);
+                else
+                    RotateSprite(/*-180f*/);
+            break;
         }
     }
 
@@ -126,14 +119,10 @@ public class UpdateVisuals : MonoBehaviour
         spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
     }
 
-    #region COMBAT
-
-    public void FaceCombatTarget(Transform target)
+    private void RotateTowardsTarget(Transform target)
     {
-        if (target == null || spr == null)
+        if (target == null)
             return;
-
-        combatFacingLocked = true;
 
         Vector3 direction = target.position - transform.position;
 
@@ -145,9 +134,23 @@ public class UpdateVisuals : MonoBehaviour
         spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
     }
 
+    #region COMBAT
+
+    public void FaceCombatTarget(Transform target)
+    {
+        if (target == null)
+            return;
+
+        combatFacingLocked = true;
+        combatTarget = target;
+
+        RotateTowardsTarget(target);
+    }
+
     public void ReleaseCombatFacing()
     {
         combatFacingLocked = false;
+        combatTarget = null;
     }
 
     #endregion
@@ -174,6 +177,7 @@ public class UpdateVisuals : MonoBehaviour
     public void ResetVisuals()
     {
         combatFacingLocked = false;
+        combatTarget = null;
 
         if (spr != null)
         {

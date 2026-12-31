@@ -39,6 +39,18 @@ public class Utils
     public static bool KeyPressed(Key key) => Keyboard.current != null && key != Key.None && Keyboard.current[key].wasPressedThisFrame;
     public static bool KeyHeld(Key key) => Keyboard.current != null && key != Key.None && Keyboard.current[key].isPressed;
 
+    public static char GetCharacterFromKey(KeyControl key)
+    {
+        Key keyCode = key.keyCode;
+
+        if (keyCode >= Key.A && keyCode <= Key.Z)
+        {
+            return (char)('A' + (keyCode - Key.A));
+        }
+
+        return '\0';
+    }
+
     // RATÓN
     public static bool MouseActive() => Mouse.current != null;
     public static Vector2 GetMousePos() => Mouse.current.position.ReadValue();

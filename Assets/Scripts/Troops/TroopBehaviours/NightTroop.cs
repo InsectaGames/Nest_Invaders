@@ -36,10 +36,10 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
 
     private Animator animator;
     private bool attackAnimationActive;
-    private bool isAttacking;
 
     private NavMeshAgent agent;
     private SpriteRenderer spriteRenderer;
+    private UpdateVisuals updateVisuals;
 
     private void Awake()
     {
@@ -47,6 +47,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         agent = GetComponent<NavMeshAgent>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        updateVisuals = GetComponent<UpdateVisuals>();
 
         if (spriteRenderer != null)
             originalColor = spriteRenderer.color;
@@ -81,7 +82,9 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         else
         {
             currentTarget = null;
-            isAttacking = false;
+            attackAnimationActive = false;
+
+            updateVisuals?.ReleaseCombatFacing();
 
             HandleWandering();
         }
@@ -107,7 +110,6 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         nextWanderTime = 0f;
 
         attackAnimationActive = false;
-        isAttacking = false;
 
         if (animator != null)
         {
@@ -134,12 +136,11 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         nextWanderTime = 0f;
 
         attackAnimationActive = false;
-        isAttacking = false;
+
+        updateVisuals?.ReleaseCombatFacing();
 
         if (animator != null)
-        {
             animator.SetBool("spider_attacking", false);
-        }
 
         if (spriteRenderer != null)
             spriteRenderer.color = originalColor;
@@ -189,8 +190,9 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         if (!IsInCombat)
         {
             currentTarget = null;
-            isAttacking = false;
             attackAnimationActive = false;
+
+            updateVisuals?.ReleaseCombatFacing();
 
             if (animator != null)
                 animator.SetBool("spider_attacking", false);
@@ -199,19 +201,18 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
             return;
         }
 
+        // Mantener la orientación hacia el enemigo durante el combate.
+        updateVisuals?.FaceCombatTarget(currentTarget.transform);
+
         if (CombatSystem.CloseEnoughToAttack(troop, currentTarget))
         {
             troop.SetMovementStopped(true);
 
-            if (!attackAnimationActive && !isAttacking && Time.time >= nextAttackTime)
-            {
+            if (!attackAnimationActive && Time.time >= nextAttackTime)
                 StartAttackAnimation();
-            }
         }
         else
         {
-            isAttacking = false;
-
             attackAnimationActive = false;
 
             if (animator != null)
@@ -227,9 +228,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
         if (!IsInCombat)
             return;
 
-        isAttacking = true;
         attackAnimationActive = true;
-
         nextAttackTime = Time.time + attackCooldown;
 
         if (animator != null)
@@ -253,7 +252,6 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
             targetHealth.Die();
 
             currentTarget = null;
-            isAttacking = false;
             attackAnimationActive = false;
 
             if (animator != null)
@@ -266,7 +264,7 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
     public void FinishNightAttackAnimation()
     {
         attackAnimationActive = false;
-        isAttacking = false;
+        animator.SetBool("spider_attacking", false);
     }
 
     #endregion
@@ -311,8 +309,6 @@ public class NightTroop : MonoBehaviour, ITroop, ICombatState
     }
 
     #endregion
-
-
 
     private void OnDrawGizmosSelected()
     {

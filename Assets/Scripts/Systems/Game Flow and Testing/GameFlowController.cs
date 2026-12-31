@@ -339,12 +339,10 @@ public class GameFlowController : ASubject<GameEvent<string>>
         PlayerPrefs.DeleteKey("DailyShopSlot_1");
         PlayerPrefs.DeleteKey("DailyShopSlot_2");
 
-
         PlayerPrefs.DeleteKey("0_gatherer_miner_hat");
         PlayerPrefs.DeleteKey("1_party_hat_ranged");
         PlayerPrefs.DeleteKey("2_nerdy_golem_glasses");
         PlayerPrefs.DeleteKey("3_moustache_ant");
-
 
         PlayerPrefs.Save();
 

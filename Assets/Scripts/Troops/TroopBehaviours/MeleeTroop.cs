@@ -103,10 +103,15 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         // Comprobar si el objetivo actual sigue siendo válido.
         if (!HasValidTarget())
         {
+            ReleaseCombatFacing();
+
             enemyToAttack = null;
+            isAttacking = false;
+            attackTarget = null;
+
+            AttackAnimation(false);
             troop.SetMovementStopped(false);
 
-            // Buscar un nuevo enemigo.
             ATroop closestEnemy = CombatSystem.FindClosestEnemy(troop, troop.GetDefinition().attackReach);
 
             if (closestEnemy != null)
@@ -115,7 +120,6 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
             }
             else
             {
-                AttackAnimation(false);
                 ReturnToEnemyBase();
                 return;
             }
@@ -287,6 +291,7 @@ public class MeleeTroop : MonoBehaviour, ITroop, ICombatState
         returningToBase = true;
         nextTargetUpdateTime = 0f;
 
+        ReleaseCombatFacing();
         troop.SetMovementStopped(false);
         troop.SetTarget(baseToAttack.transform);
     }
