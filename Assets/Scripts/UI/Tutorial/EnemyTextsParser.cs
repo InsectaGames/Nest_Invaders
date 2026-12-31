@@ -11,16 +11,12 @@ public struct EnemyTextData
     public string name;
     public string description;
     public bool isBoss;
-    public Sprite sprite;
 }
 
 public class EnemyParser : MonoBehaviour
 {
     [Header("Enemy Data File")]
     [SerializeField] private TextAsset enemyTextAsset;
-
-    [Header("Enemy Sprites (Same order as TXT)")]
-    [SerializeField] private Sprite[] enemySprites;
 
     public EnemyTextData[] enemies;
 
@@ -43,8 +39,6 @@ public class EnemyParser : MonoBehaviour
             new[] { '\r', '\n' },
             StringSplitOptions.RemoveEmptyEntries
         );
-
-        int spriteIndex = 0;
 
         foreach (string line in lines)
         {
@@ -71,33 +65,15 @@ public class EnemyParser : MonoBehaviour
                 continue;
             }
 
-            // Assign sprite according to enemy index
-            Sprite enemySprite = null;
-
-            if (enemySprites != null &&
-                spriteIndex < enemySprites.Length)
-            {
-                enemySprite = enemySprites[spriteIndex];
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "Missing sprite for enemy: " + fields[2]
-                );
-            }
-
             EnemyTextData enemy = new EnemyTextData
             {
                 id = fields[0],
                 isBoss = isBoss,
                 name = fields[2],
-                description = fields[3],
-                sprite = enemySprite
+                description = fields[3]
             };
 
             enemyList.Add(enemy);
-
-            spriteIndex++;
         }
 
         enemies = enemyList.ToArray();

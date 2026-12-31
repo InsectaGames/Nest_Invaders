@@ -8,12 +8,26 @@ public struct EnemyTutorial
 {
     public TroopDefinition enemyTroop;
     public Sprite tutorialSprite;
+    public EnemyTextData enemyTextData;
+
+
+    
+
+    public void SetInfo(EnemyTextData info)
+    {
+        enemyTextData = info;
+    }
 }
 
 public class EnemyTutorialCanvas : MonoBehaviour
 {
+
+
+    Animator _anim;
     [SerializeField] public Button but_continue;
     [SerializeField] public Image enemy_sprite;
+
+    [SerializeField] public EnemyParser eP;
     [SerializeField] public EnemyTutorial[] enemyTutorials;
 
     private bool normalTutorialRunning;
@@ -26,6 +40,17 @@ public class EnemyTutorialCanvas : MonoBehaviour
     [SerializeField] private GraphicRaycaster graphicRaycaster;
 
     private readonly HashSet<TroopDefinition> shownEnemyTutorials = new();
+
+
+    void Start()
+    {
+        _anim = GetComponent<Animator>();
+        eP = GetComponent<EnemyParser>();
+        graphicRaycaster.enabled = false;
+
+
+    }
+
 
     #region ENEMY TUTORIAL
 
@@ -46,6 +71,11 @@ public class EnemyTutorialCanvas : MonoBehaviour
             // Mostrar sprite para et.tutorialSprite.
             Debug.Log($"Mostrando tutorial de {troop}");
             shownEnemyTutorials.Add(troop);
+
+            EnemyTextData etd = eP.GetEnemy(troop.name);
+
+            et.SetInfo(etd);
+
             enemyTutorialRunning = true;
 
             StartCoroutine(EnemyTutorialRoutine(et.tutorialSprite));
