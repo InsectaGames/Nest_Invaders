@@ -1,0 +1,7 @@
+####################
+#ENEMY DESCRIPTIONS#
+####################
+1|false|"Earwig"|"This is common melee and attacks to your base and your bugs"
+2|false|"Dragonfly"|"This is a bug that attacks your slugs and steals resources"
+3|false|"Ladybug"|"This is a defensive enemy that attacks your troops"
+4|true|"Centipede"|"This is a formidable bug that makes damage area"

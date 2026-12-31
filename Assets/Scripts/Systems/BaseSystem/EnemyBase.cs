@@ -195,12 +195,12 @@ public class EnemyBase : BaseSystem
         if(forcedSummon)
         {
             // CAMBIAR PARA TUTORIAL DE ENEMIGOS
-            //TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
-            //// Debug.Log($"Forzando primer enemigo: {forcedTroop}");
-            //
-            //SpawnConfiguredTroop(forcedTroop);
-            //tutorial_Canvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
-            //
+            TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
+            // Debug.Log($"Forzando primer enemigo: {forcedTroop}");
+            
+            SpawnConfiguredTroop(forcedTroop);
+            enemyTutorialCanvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
+            
             forcedSummon = false;
         }
         else

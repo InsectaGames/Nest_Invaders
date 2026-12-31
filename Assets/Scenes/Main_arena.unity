@@ -3937,7 +3937,6 @@ MonoBehaviour:
   graphicRaycaster: {fileID: 995195436}
   graphicRaycaster_enemy: {fileID: 1866713345}
   initialDelay: 1
-  stepDelay: 0.5
   fadeDuration: 1
   tryItYourselfImage: {fileID: 1493787411}
   tryItYourselfSprites:
@@ -6908,6 +6907,7 @@ GameObject:
   - component: {fileID: 1866713347}
   - component: {fileID: 1866713346}
   - component: {fileID: 1866713345}
+  - component: {fileID: 1866713349}
   m_Layer: 5
   m_Name: Enemy_tutorial_canvas
   m_TagString: Untagged
@@ -7002,6 +7002,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1866713349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866713344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd33721a9215104c8da3233e34cf6eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTextsParser
+  enemyTextAsset: {fileID: 4900000, guid: c5c38015822796a4d98307c5c22d4733, type: 3}
+  enemies: []
 --- !u!1 &1869103537
 GameObject:
   m_ObjectHideFlags: 0

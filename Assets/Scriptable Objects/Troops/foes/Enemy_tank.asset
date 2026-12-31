@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: Enemy_tank
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -4
-  Name: TANK_ENEMY
+  Name: Ladybug
   type: 6
   behaviourType: 1
   maxHealth: 250
   speed: 2
   strength: 35
   attackReach: 2
-  chanceToDropSticks: 0
+  canDropCobwebs: 0
+  chanceToDropWebs: 0
+  chanceToDropMore: 0
   recursos: []
   capacity: []
-  bhvRunner: {fileID: 0}
+  GatheringLevel: 0
+  maxActiveTroops: 10

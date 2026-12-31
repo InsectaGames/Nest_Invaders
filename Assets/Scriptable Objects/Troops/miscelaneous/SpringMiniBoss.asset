@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: SpringMiniBoss
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -9
-  Name: SPRING_MIDBOSS
+  Name: Centipede
   type: 9
   behaviourType: 0
   maxHealth: 2000
   speed: 2
   strength: 50
   attackReach: 5
-  chanceToDropSticks: 0
+  canDropCobwebs: 0
+  chanceToDropWebs: 0
+  chanceToDropMore: 0
   recursos: []
   capacity: []
-  bhvRunner: {fileID: 0}
+  GatheringLevel: 0
+  maxActiveTroops: 10
