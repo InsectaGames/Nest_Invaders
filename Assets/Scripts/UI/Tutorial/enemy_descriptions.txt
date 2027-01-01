@@ -1,7 +1,7 @@
 ####################
 #ENEMY DESCRIPTIONS#
 ####################
-1|false|"Earwig"|"This is common melee and attacks to your base and your bugs"
-2|false|"Dragonfly"|"This is a bug that attacks your slugs and steals resources"
-3|false|"Ladybug"|"This is a defensive enemy that attacks your troops"
-4|true|"Centipede"|"This is a formidable bug that makes damage area"
+1|false|"Earwig"|"A melee attacker who targets the closest enemy possible to strike"
+2|false|"Dragonfly"|"A speedy disruptive bug who targets mainly your slugs, keep an eye on them!!!"
+3|false|"Ladybug"|"A heavy bug with lots of health, you'll need more than one bug to defeat them"
+4|true|"Centipede"|"A formidable bug that hits your units in its radius with AoE attacks, it will also spawn reinforcements at low health!!!"
