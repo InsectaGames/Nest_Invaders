@@ -34,10 +34,15 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
     private Coroutine cooldownCoroutine;
     private Coroutine notEnoughCoroutine;
 
+    private TutorialEvent tutorialEvent;
+
+
+
     private void Start()
     {
         _anim = this.GetComponent<Animator>();
         button = this.GetComponent<Button>();
+        tutorialEvent = GetComponent<TutorialEvent>();
 
         // GameObject.Find("UI_Controller").GetComponent<UITroopsGenerator>().AddObserver(this);
 
@@ -125,7 +130,9 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
         cooldownImage.gameObject.SetActive(false);
 
         isOnCooldown = false;
-        button.interactable = true;
+
+        RefreshButtonState();
+
 
         _anim.SetBool("pressed", false);
 
@@ -177,8 +184,19 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
 
     public void RefreshButtonState()
     {
-        if (button != null)
-            button.interactable = !isOnCooldown;
+        if (button == null)
+            return;
+
+        if (tutorialEvent != null && !tutorialEvent.TutorialFinished)
+        {
+            if (tutorialEvent.IsTutorialControlled || tutorialEvent.EventCompleted)
+            {
+                button.interactable = false;
+                return;
+            }
+        }
+
+        button.interactable = !isOnCooldown;
     }
 
     public void StartNotEnough()

@@ -155,8 +155,15 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
             isShowingExplanation = true;
             Time.timeScale = 0f;
 
-            // Preparar el sprite actual.
-            but.image.sprite = tutorial_but_sprites[tutorialSteps];
+            if (tutorialSteps == 2 && cameraForced != null)
+            {
+                but.image.sprite = tutorial_but_sprites[tutorialSteps];
+                yield return cameraForced.MoveTo(cameraForced.TutorialPos, cameraForced.OriginalPos, 0.5f);
+
+            }else{
+
+                but.image.sprite = tutorial_but_sprites[tutorialSteps];
+            }
 
             SetButtonAlpha(1f);
 
@@ -172,10 +179,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
             isShowingExplanation = false;
 
-            if (tutorialSteps == 2 && cameraForced != null)
-            {
-                yield return cameraForced.MoveTo(cameraForced.TutorialPos, cameraForced.OriginalPos, 0.5f);
-            }
+           
 
             but.interactable = false;
             graphicRaycaster.enabled = false;
@@ -227,8 +231,8 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
         HideTryItYourself();
 
-        UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_STEP_CHANGED, -1));
-
+        //UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_STEP_CHANGED, -1));
+        UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_FINISHED, -1));
         yield return FadeButton(0f);
 
         Time.timeScale = 1f;
@@ -237,6 +241,9 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
         isShowingExplanation = false;
         tutorialCompleted = true;
+
+
+       
 
         gameObject.SetActive(false);
 
