@@ -27,17 +27,11 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
     private bool canContinue;
     private bool waitingForEvent;
 
-    private bool normalTutorialRunning;
-    private bool enemyTutorialRunning;
-
     private bool isShowingExplanation;
     private bool tutorialCompleted;
 
-    public bool IsHoldingGame => isShowingExplanation || (enemyTutorialRunning && Time.timeScale == 0f);
-
-    public bool IsTutorialCompleted => tutorialCompleted && !enemyTutorialRunning;
-
-    private readonly HashSet<TroopDefinition> shownEnemyTutorials = new();
+    public bool IsHoldingGame => isShowingExplanation || Time.timeScale == 0f;
+    public bool IsTutorialCompleted => tutorialCompleted;
 
     [Header("Try It Yourself")]
     [SerializeField] private Image tryItYourselfImage;
@@ -131,14 +125,12 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
     // Corrutina para tutorial.
     private IEnumerator TutorialRoutine()
     {
-        normalTutorialRunning = true;
         graphicRaycaster_enemy.enabled = false;
 
         HideTryItYourself();
 
         if (tutorial_but_sprites == null || tutorial_but_sprites.Length == 0)
         {
-            normalTutorialRunning = false;
             yield break;
         }
 
@@ -246,8 +238,6 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
        
 
         gameObject.SetActive(false);
-
-        normalTutorialRunning = false;
     }
 
 
@@ -324,69 +314,6 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
         blinkCoroutine = null;
     }
-
-    #region ENEMY TUTORIAL
-
-    public void TriggerEnemyTutorial(TroopDefinition troop)
-    {
-        if (troop == null || enemyTutorialRunning || normalTutorialRunning)
-            return;
-
-        // Evitar mostrar varias veces el tutorial del mismo enemigo.
-        if (shownEnemyTutorials.Contains(troop))
-            return;
-
-        foreach (EnemyTutorial et in enemyTutorials)
-        {
-            if (et.enemyTroop != troop || et.tutorialSprite == null)
-                continue;
-
-            // Mostrar sprite para et.tutorialSprite.
-            Debug.Log($"Mostrando tutorial de {troop}");
-            shownEnemyTutorials.Add(troop);
-            enemyTutorialRunning = true;
-
-            StartCoroutine(EnemyTutorialRoutine(et.tutorialSprite));
-            return;
-        }
-    }
-
-    private IEnumerator EnemyTutorialRoutine(Sprite tutorialSprite)
-    {
-        float previousTimeScale = Time.timeScale;
-
-        // Preparar el único sprite del enemigo.
-        but.image.sprite = tutorialSprite;
-        but.interactable = false;
-        canContinue = false;
-
-        graphicRaycaster.enabled = true;
-
-        // Mostrar el tutorial.
-        SetButtonAlpha(1f);
-
-        Time.timeScale = 0f;
-
-        but.interactable = true;
-        canContinue = true;
-
-        // Esperar a que el jugador cierre el tutorial.
-        yield return new WaitUntil(() => !canContinue);
-
-        but.interactable = false;
-
-        // Ocultar el tutorial.
-        yield return FadeButton(0f);
-
-        graphicRaycaster.enabled = false;
-
-        // Restaurar el tiempo anterior.
-        Time.timeScale = previousTimeScale;
-
-        enemyTutorialRunning = false;
-    }
-
-    #endregion
 
     #region VISUALS
 

@@ -16,7 +16,7 @@ MonoBehaviour:
   Name: Debug_Stage
   difficulty: 0
   nextLevel: {fileID: 0}
-  dayLength: 5
+  dayLength: 500
   nightLength: 250
   passiveCooldown: 15
   passiveAmount: 3
@@ -78,12 +78,12 @@ MonoBehaviour:
     maxSpawnAmount: 1
   chanceToSpawnMore: 1
   enemyTroops:
-  - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
-    chance: 40
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
-    chance: 30
+    chance: 99
+  - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
+    chance: 0
   - enemyTroop: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
-    chance: 30
+    chance: 0
   specialEnemyTroops: []
   defaultTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
   maxNightCreatureAmount: 5
@@ -92,4 +92,5 @@ MonoBehaviour:
   bossPrefab: {fileID: 0}
   _tutorial: 0
   _forcedTroop: 0
-  forcedFirstTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
+  forcedFirstTroop: {fileID: 0}
+  _debug: 1
