@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,8 +34,6 @@ public class EnemyTutorialCanvas : MonoBehaviour
 
     [Header("Enemy Tutorials")]
     [SerializeField] public EnemyTutorial[] enemyTutorials;
-
-
 
     private bool normalTutorialRunning;
     private bool enemyTutorialRunning;
@@ -95,16 +92,10 @@ public class EnemyTutorialCanvas : MonoBehaviour
             // Obtener información del parser.
             EnemyTextData etd = eP.GetEnemy(troop.NameTroop);
 
-            Debug.Log(
-    $"[EnemyTutorial] Nombre: {etd.nameTroop} | " +
-    $"IsBoss: {etd.isBoss} | " +
-    $"Tropa: {troop.NameTroop}"
-);
+            Debug.Log($"[EnemyTutorial] Nombre: {etd.nameTroop} | IsBoss: {etd.isBoss} | Tropa: {troop.NameTroop}");
 
             // Actualizar el elemento original del array.
             enemyTutorials[i].SetInfo(etd);
-
-
 
             shownEnemyTutorials.Add(troop);
 
@@ -121,12 +112,8 @@ public class EnemyTutorialCanvas : MonoBehaviour
         }
     }
 
-
-
-
     private IEnumerator EnemyTutorialRoutine(bool isBoss)
     {
-
         if (!isBoss)
             yield return new WaitForSeconds(1f);
 
@@ -168,8 +155,6 @@ public class EnemyTutorialCanvas : MonoBehaviour
         enemy_name.gameObject.SetActive(false);
         enemy_description.gameObject.SetActive(false);
         ned_text.gameObject.SetActive(false);
-
-
     }
 
     public void ContinueTutorial()

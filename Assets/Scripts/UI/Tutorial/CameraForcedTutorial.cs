@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -30,10 +29,7 @@ public class CameraForcedTutorial : MonoBehaviour, IObserver<GameEvent<int>>
             StartCoroutine(MoveTo(tutorialPos, originalPos, 0.5f));
     }
 
-    public IEnumerator MoveTo(
-        Vector3 startPosition,
-        Vector3 targetPosition,
-        float duration)
+    public IEnumerator MoveTo(Vector3 startPosition, Vector3 targetPosition, float duration)
     {
         float elapsedTime = 0f;
 
@@ -41,17 +37,9 @@ public class CameraForcedTutorial : MonoBehaviour, IObserver<GameEvent<int>>
         {
             float t = Mathf.Clamp01(elapsedTime / duration);
 
-            Vector2 newPosition = Vector2.Lerp(
-                 startPosition,
-                 targetPosition,
-                 t
-                 );
+            Vector2 newPosition = Vector2.Lerp(startPosition, targetPosition, t);
 
-            transform.position = new Vector3(
-                newPosition.x,
-                newPosition.y,
-                transform.position.z
-            );
+            transform.position = new Vector3(newPosition.x, newPosition.y, transform.position.z);
 
             elapsedTime += Time.unscaledDeltaTime;
 

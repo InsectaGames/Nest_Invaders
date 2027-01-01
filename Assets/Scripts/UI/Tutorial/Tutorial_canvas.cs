@@ -1,9 +1,7 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
 
 public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 {
@@ -49,7 +47,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
     private Coroutine blinkCoroutine;
 
     // Pasos que necesitan pulsar un botón externo.
-    [SerializeField]public readonly int[] observerSteps = { 4, 6 , 8 , 10 , 13};
+    [SerializeField]public readonly int[] observerSteps = { 4, 6 , 8 , 10 , 13 };
 
     private bool IsObserverStep(int step)
     {
@@ -151,11 +149,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
             if (tutorialSteps == 1 && cameraForced != null)
             {
-                yield return cameraForced.MoveTo(
-                    cameraForced.OriginalPos,
-                    cameraForced.TutorialPos,
-                    0.5f
-                );
+                yield return cameraForced.MoveTo(cameraForced.OriginalPos, cameraForced.TutorialPos, 0.5f);
             }
             // Pausar el juego para mostrar la explicación.
             isShowingExplanation = true;
@@ -180,11 +174,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
 
             if (tutorialSteps == 2 && cameraForced != null)
             {
-                yield return cameraForced.MoveTo(
-                    cameraForced.TutorialPos,
-                    cameraForced.OriginalPos,
-                    0.5f
-                );
+                yield return cameraForced.MoveTo(cameraForced.TutorialPos, cameraForced.OriginalPos, 0.5f);
             }
 
             but.interactable = false;
@@ -199,12 +189,7 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
                 yield return FadeButton(0f);
 
                 // Activar el botón externo correspondiente.
-                UpdateObservers(
-                    new GameEvent<int>(
-                        LogicEvent.TUTORIAL_STEP_CHANGED,
-                        tutorialSteps
-                    )
-                );
+                UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_STEP_CHANGED, tutorialSteps));
 
                 // Reanudar el juego.
                 isShowingExplanation = false;
@@ -270,14 +255,10 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
         // Buscar la posición del paso dentro de observerSteps.
         int spriteIndex = System.Array.IndexOf(observerSteps, step);
 
-        if (spriteIndex < 0 ||
-            tryItYourselfSprites == null ||
-            spriteIndex >= tryItYourselfSprites.Length ||
-            tryItYourselfSprites[spriteIndex] == null)
+        if (spriteIndex < 0 || tryItYourselfSprites == null || 
+            spriteIndex >= tryItYourselfSprites.Length || tryItYourselfSprites[spriteIndex] == null)
         {
-            Debug.LogWarning(
-                $"No hay sprite Try It Yourself asignado para el paso {step}."
-            );
+            Debug.LogWarning($"No hay sprite Try It Yourself asignado para el paso {step}.");
             return;
         }
 
@@ -323,14 +304,11 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
     }
     private IEnumerator BlinkTryItYourself()
     {
-        while (tryItYourselfImage != null &&
-               tryItYourselfImage.gameObject.activeInHierarchy)
+        while (tryItYourselfImage != null && tryItYourselfImage.gameObject.activeInHierarchy)
         {
             Color color = tryItYourselfImage.color;
 
-            color.a = (Mathf.Sin(
-                Time.unscaledTime * blinkSpeed * Mathf.PI * 2f
-            ) + 1f) * 0.5f;
+            color.a = (Mathf.Sin(Time.unscaledTime * blinkSpeed * Mathf.PI * 2f) + 1f) * 0.5f;
 
             tryItYourselfImage.color = color;
 
@@ -402,7 +380,6 @@ public class Tutorial_canvas : ASubject<GameEvent<int>>, IObserver<GameEvent<int
     }
 
     #endregion
-
 
     #region VISUALS
 

@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -20,10 +19,7 @@ public class EnemyParser : MonoBehaviour
 
     public EnemyTextData[] enemies;
 
-    private void Awake()
-    {
-        Parse();
-    }
+    private void Awake() => Parse();
 
     public void Parse()
     {
@@ -94,9 +90,7 @@ public class EnemyParser : MonoBehaviour
 
             if (c == '"')
             {
-                if (insideQuotes &&
-                    i + 1 < line.Length &&
-                    line[i + 1] == '"')
+                if (insideQuotes &&  i + 1 < line.Length && line[i + 1] == '"')
                 {
                     current.Append('"');
                     i++;

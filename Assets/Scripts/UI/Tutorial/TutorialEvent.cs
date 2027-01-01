@@ -1,10 +1,8 @@
-
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TutorialEvent : ASubject<GameEvent<int>>,
-    IObserver<GameEvent<int>>
+public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 {
     [Header("Button")]
     [SerializeField] public Button button;
@@ -25,9 +23,6 @@ public class TutorialEvent : ASubject<GameEvent<int>>,
 
     private void Start()
     {
-
-
-
         if (button == null)
             button = GetComponent<Button>();
 
@@ -38,40 +33,33 @@ public class TutorialEvent : ASubject<GameEvent<int>>,
             return;
         }
 
-        // Guardar configuración original
+        // Guardar configuraciÃ³n original
         originalInteractable = button.interactable;
 
-        targetGraphic = button.targetGraphic != null
-            ? button.targetGraphic
-            : button.image;
+        targetGraphic = button.targetGraphic != null ? button.targetGraphic : button.image;
 
         if (targetGraphic != null)
             originalColor = targetGraphic.color;
 
-        // Añadir nuestro evento sin eliminar los OnClick existentes.
+        // AÃ±adir nuestro evento sin eliminar los OnClick existentes.
         button.onClick.AddListener(OnButtonTriedIncrement);
     }
 
-    // Se ejecuta cuando el jugador pulsa este botón.
+    // Se ejecuta cuando el jugador pulsa este botÃ³n.
     // El resto de funciones normales del Button siguen funcionando.
     public void OnButtonTriedIncrement()
     {
         if (!forcedByTutorial)
             return;
 
-        // Protección contra múltiples pulsaciones
+        // ProtecciÃ³n contra mÃºltiples pulsaciones
         forcedByTutorial = false;
 
         button.interactable = false;
 
         StopHighlight();
 
-        UpdateObservers(
-            new GameEvent<int>(
-                LogicEvent.TUTORIAL_INCREMENT,
-                TutorialStep
-            )
-        );
+        UpdateObservers(new GameEvent<int>(LogicEvent.TUTORIAL_INCREMENT, TutorialStep));
     }
 
     public void UpdateObserver(GameEvent<int> data)
@@ -79,7 +67,7 @@ public class TutorialEvent : ASubject<GameEvent<int>>,
         if (data.logicEvent != LogicEvent.TUTORIAL_STEP_CHANGED)
             return;
 
-        // -1 significa que ningún botón está siendo forzado.
+        // -1 significa que ningÃºn botÃ³n estÃ¡ siendo forzado.
         if (data.data == -1)
         {
             RestoreButton();
