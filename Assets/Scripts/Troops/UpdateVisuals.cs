@@ -130,8 +130,9 @@ public class UpdateVisuals : MonoBehaviour
             return;
 
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        float rotationOffset = def == TroopType.THIEF ? -90f : 0f;
 
-        spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle);
+        spr.transform.rotation = initialSpriteRotation * Quaternion.Euler(0f, 0f, angle + rotationOffset);
     }
 
     #region COMBAT

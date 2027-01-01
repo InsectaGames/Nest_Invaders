@@ -1,4 +1,3 @@
-
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AI;
@@ -7,6 +6,7 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
 {
     private ATroop troop;
     private NavMeshAgent agent;
+    private UpdateVisuals updateVisuals;
 
     public TroopType Type => TroopType.THIEF;
 
@@ -38,10 +38,17 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
     private float nextAttackTime;
     private float nextWanderTime;
 
+    private Animator animator;
+    private bool attackAnimationActive;
+    private ATroop attackTarget;
+    private BaseSystem baseAttackTarget;
+
     private void Awake()
     {
         troop = GetComponent<ATroop>();
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();
+        updateVisuals = GetComponent<UpdateVisuals>();
     }
 
     private void Update()
@@ -100,6 +107,13 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         nextAttackTime = 0f;
         WaitedTime = 0f;
         nextWanderTime = 0f;
+
+        attackAnimationActive = false;
+        attackTarget = null;
+        baseAttackTarget = null;
+
+        if (animator != null)
+            animator.SetBool("thief_attacking", false);
 
         FindGatherPoint();
 
@@ -195,6 +209,12 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         if (!IsInCombat)
         {
             currentTarget = null;
+            attackAnimationActive = false;
+            attackTarget = null;
+
+            if (animator != null)
+                animator.SetBool("thief_attacking", false);
+
             troop.SetMovementStopped(false);
             return;
         }
@@ -202,38 +222,87 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         if (CombatSystem.CloseEnoughToAttack(troop, currentTarget))
         {
             troop.SetMovementStopped(true);
+            
+            updateVisuals?.FaceCombatTarget(currentTarget.transform);
 
-            if (Time.time >= nextAttackTime)
-            {
-                AttackTarget();
-                nextAttackTime = Time.time + attackCooldown;
-            }
+            if (!attackAnimationActive && Time.time >= nextAttackTime)
+                StartAttackAnimation(currentTarget);
         }
         else
         {
+            attackAnimationActive = false;
+            attackTarget = null;
+
+            updateVisuals?.ReleaseCombatFacing();
+
+            if (animator != null)
+                animator.SetBool("thief_attacking", false);
+
             troop.SetMovementStopped(false);
             troop.SetTarget(currentTarget.transform);
         }
     }
 
-    private void AttackTarget()
+    private void StartAttackAnimation(ATroop target)
     {
-        if (!IsInCombat)
+        if (!CombatSystem.IsValidEnemy(troop, target))
+            return;
+
+        attackAnimationActive = true;
+        attackTarget = target;
+        baseAttackTarget = null;
+
+        nextAttackTime = Time.time + attackCooldown;
+
+        if (animator != null)
+            animator.SetBool("thief_attacking", true);
+    }
+
+    public void ApplyThiefAttackDamage()
+    {
+        if (!attackAnimationActive)
+            return;
+
+        // Ataque a una tropa.
+        if (attackTarget != null)
         {
-            currentTarget = null;
+            if (!CombatSystem.IsValidEnemy(troop, attackTarget))
+                return;
+
+            if (!CombatSystem.CloseEnoughToAttack(troop, attackTarget))
+                return;
+
+            CombatSystem.PerformAttack(troop, attackTarget);
+
+            HealthComponent targetHealth = attackTarget.GetHealth();
+
+            if (targetHealth != null && targetHealth.IsDead())
+            {
+                targetHealth.Die();
+                currentTarget = null;
+            }
+
             return;
         }
 
-        CombatSystem.PerformAttack(troop, currentTarget);
-
-        HealthComponent targetHealth = currentTarget.GetHealth();
-
-        if (targetHealth != null && targetHealth.IsDead())
+        // Ataque a una base.
+        if (baseAttackTarget != null)
         {
-            targetHealth.Die();
-            currentTarget = null;
-            troop.SetMovementStopped(false);
+            if (baseAttackTarget.IsDestroyed() || !CombatSystem.CloseEnoughToAttack(troop, baseAttackTarget))
+                return;
+
+            CombatSystem.PerformAttack(troop, baseAttackTarget);
         }
+    }
+
+    public void FinishThiefAttackAnimation()
+    {
+        attackAnimationActive = false;
+        attackTarget = null;
+        baseAttackTarget = null;
+
+        if (animator != null)
+            animator.SetBool("thief_attacking", false);
     }
 
     #endregion
@@ -292,6 +361,7 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         if (baseToAttack == null || baseToAttack.IsDestroyed())
         {
             baseToAttack = null;
+            attackingBase = false;
             FindEnemyBase();
 
             if (baseToAttack == null)
@@ -302,10 +372,16 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
         {
             troop.SetMovementStopped(true);
 
-            if (Time.time >= nextAttackTime)
+            if (!attackAnimationActive && Time.time >= nextAttackTime)
             {
-                CombatSystem.PerformAttack(troop, baseToAttack);
+                attackAnimationActive = true;
+                baseAttackTarget = baseToAttack;
+                attackTarget = null;
+
                 nextAttackTime = Time.time + attackCooldown;
+
+                if (animator != null)
+                    animator.SetBool("thief_attacking", true);
             }
         }
         else
@@ -313,7 +389,9 @@ public class ThiefTroop : MonoBehaviour, ITroop, ICombatState
             troop.SetMovementStopped(false);
 
             if (!agent.hasPath || (agent.destination - baseToAttack.transform.position).sqrMagnitude > 0.1f)
+            {
                 troop.SetTarget(baseToAttack.transform);
+            }
         }
     }
 

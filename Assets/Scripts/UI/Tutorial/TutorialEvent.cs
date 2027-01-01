@@ -136,11 +136,7 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 
             if (targetGraphic != null)
             {
-                targetGraphic.color = Color.Lerp(
-                    originalColor,
-                    highlightColor,
-                    pulse
-                );
+                targetGraphic.color = Color.Lerp(originalColor, highlightColor, pulse);
             }
 
             yield return null;

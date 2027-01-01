@@ -74,6 +74,9 @@ public class EnemyTutorialCanvas : MonoBehaviour
 
     public void TriggerEnemyTutorial(TroopDefinition troop)
     {
+        if(LevelSession.SelectedLevel._debug)
+            return;
+        
         if (troop == null || enemyTutorialRunning || normalTutorialRunning)
             return;
 
