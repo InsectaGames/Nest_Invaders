@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Melee_Attacker
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: 0
-  Name: MELEE
+  NameTroop: Ant
   type: 1
   behaviourType: 0
   maxHealth: 120
@@ -29,3 +29,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 10
+  lvl_appears: {fileID: 0}

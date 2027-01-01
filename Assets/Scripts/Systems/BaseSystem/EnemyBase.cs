@@ -57,6 +57,7 @@ public class EnemyBase : BaseSystem
         base.Awake();
 
         forcedSummon = IsFirstTroopForced();
+        
         tutorialCanvas = FindFirstObjectByType<Tutorial_canvas>(FindObjectsInactive.Include);
         enemyTutorialCanvas = FindFirstObjectByType<EnemyTutorialCanvas>(FindObjectsInactive.Include);
 
@@ -189,44 +190,89 @@ public class EnemyBase : BaseSystem
 
     private void SpawnEnemyUnit()
     {
-        if (faction != Faction.ENEMY || enemyTroops.Count == 0)
+        if (faction != Faction.ENEMY)
             return;
 
-        if(forcedSummon)
+        // PRIMERO: gestionar la tropa forzada.
+        // No comprobamos enemyTroops.Count porque un boss puede no estar en esa lista.
+        if (forcedSummon)
         {
-            // CAMBIAR PARA TUTORIAL DE ENEMIGOS
             TroopDefinition forcedTroop = LevelSession.SelectedLevel.forcedFirstTroop;
-            // Debug.Log($"Forzando primer enemigo: {forcedTroop}");
-            
-            SpawnConfiguredTroop(forcedTroop);
-            enemyTutorialCanvas.TriggerEnemyTutorial(forcedTroop); // FORZAR LA TROPA
-            
-            forcedSummon = false;
-        }
-        else
-        {
-            int minAmount = enemyBaseDefinition.minSpawnAmount;
-            int maxAmount = enemyBaseDefinition.maxSpawnAmount;
-            int targetAmount = Utils.GetRandom(minAmount, maxAmount + 1);
 
-            for (int i = 0; i < targetAmount; i++)
+            if (forcedTroop == null)
             {
-                TroopDefinition definition = GetUnitToSpawn();
-                if (definition == null)
-                    continue;
+                Debug.LogWarning("No hay una tropa forzada configurada.");
+                forcedSummon = false;
+                return;
+            }
 
-                SpawnConfiguredTroop(definition);
+            if (enemyTutorialCanvas == null || enemyTutorialCanvas.eP == null)
+            {
+                Debug.LogError("EnemyTutorialCanvas o EnemyParser no están asignados.");
+                return;
+            }
 
-                if (i >= minAmount - 1)
-                {
-                    float roll = Utils.GetRandom(0, 100);
-                    if (roll > LevelSession.SelectedLevel.chanceToSpawnMore)
-                        break;
-                }
+            EnemyTextData enemyData =
+                enemyTutorialCanvas.eP.GetEnemy(forcedTroop.NameTroop);
+
+            if (enemyData.nameTroop == null)
+            {
+                Debug.LogWarning($"No se encontraron datos para: {forcedTroop.NameTroop}");
+                forcedSummon = false;
+                return;
+            }
+
+            // CASO ESPECIAL: BOSS.
+            if (enemyData.isBoss)
+            {
+                Debug.Log($"Boss detectado: {enemyData.nameTroop}. No se realizará Spawn.");
+
+                forcedSummon = false;
+
+                // Lanzar directamente el tutorial.
+                enemyTutorialCanvas.TriggerEnemyTutorial(forcedTroop);
+
+                return;
+            }
+
+            // CASO NORMAL: enemigo que sí debe aparecer mediante la base.
+            Debug.Log($"Generando enemigo forzado: {forcedTroop.NameTroop}");
+
+            SpawnConfiguredTroop(forcedTroop);
+
+            enemyTutorialCanvas.TriggerEnemyTutorial(forcedTroop);
+
+            forcedSummon = false;
+
+            return;
+        }
+
+        // A partir de aquí, spawns normales.
+        if (enemyTroops.Count == 0)
+            return;
+
+        int minAmount = enemyBaseDefinition.minSpawnAmount;
+        int maxAmount = enemyBaseDefinition.maxSpawnAmount;
+        int targetAmount = Utils.GetRandom(minAmount, maxAmount + 1);
+
+        for (int i = 0; i < targetAmount; i++)
+        {
+            TroopDefinition definition = GetUnitToSpawn();
+
+            if (definition == null)
+                continue;
+
+            SpawnConfiguredTroop(definition);
+
+            if (i >= minAmount - 1)
+            {
+                float roll = Utils.GetRandom(0, 100);
+
+                if (roll > LevelSession.SelectedLevel.chanceToSpawnMore)
+                    break;
             }
         }
     }
-
     private TroopDefinition GetUnitToSpawn()
     {
         float totalProbability = 0f;
@@ -277,7 +323,7 @@ public class EnemyBase : BaseSystem
         if (troop == null)
             Debug.LogWarning("No se ha podido invocar la tropa enemiga.", this);
         else
-            Debug.Log($"Tropa enemiga creada: {definition.Name}");
+            Debug.Log($"Tropa enemiga creada: {definition.NameTroop}");
     }
 
     protected override void UpdateFaction()
@@ -315,7 +361,7 @@ public class EnemyBase : BaseSystem
                 return specialTroop;
         }
 
-        Debug.LogError($"[EnemyBase] No se ha encontrado la variante especial de {normalDefinition.Name}. ID esperado: {specialID}.", this);
+        Debug.LogError($"[EnemyBase] No se ha encontrado la variante especial de {normalDefinition.NameTroop}. ID esperado: {specialID}.", this);
 
         return null;
     }

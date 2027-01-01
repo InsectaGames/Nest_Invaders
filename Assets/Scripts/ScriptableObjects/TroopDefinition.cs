@@ -6,7 +6,7 @@ public class TroopDefinition : ScriptableObject
 {
     [Header("General")]
     public int ID;
-    public string Name;
+    public string NameTroop;
     public TroopType type;
     
     [Tooltip("Comportamiento que ejecutará la tropa. Si es none, utilizará su propio tipo.")]
@@ -31,4 +31,7 @@ public class TroopDefinition : ScriptableObject
     [SerializeField] private int maxActiveTroops = 10;
 
     public int MaxActiveTroops => maxActiveTroops;
+
+    [Header("First appears")]
+    [SerializeField] private LevelDefinition lvl_appears;
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_melee
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -2
-  Name: Earwig
+  NameTroop: Earwig
   type: 2
   behaviourType: 1
   maxHealth: 120
@@ -27,3 +27,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 10
+  lvl_appears: {fileID: 11400000, guid: a249ed31de429694abc49cdb3afe6d60, type: 2}

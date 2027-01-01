@@ -400,7 +400,7 @@ public class AllyBase : BaseSystem
 
                 if (leavesIndex < 0 || resources[leavesIndex].cantidad < definition.recursos[0].cantidad)
                 {
-                    Debug.LogWarning($"No se puede crear {definition.Name}: no hay suficientes hojas.");
+                    Debug.LogWarning($"No se puede crear {definition.NameTroop}: no hay suficientes hojas.");
                     buttons[definition.ID].StartNotEnough();
                     return null;
                 }
@@ -426,7 +426,7 @@ public class AllyBase : BaseSystem
                 UpdateObservers(new GameEvent<int>(LogicEvent.TROOP_PLACED, definition.ID));
                 buttons[definition.ID].PressSucess();
 
-                Debug.Log($"Tropa aliada creada: {definition.Name}. Hojas restantes: {resources[leavesIndex].cantidad}");
+                Debug.Log($"Tropa aliada creada: {definition.NameTroop}. Hojas restantes: {resources[leavesIndex].cantidad}");
             }
 
             return troop;

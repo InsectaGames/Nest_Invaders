@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_tank
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -4
-  Name: Ladybug
+  NameTroop: Ladybug
   type: 6
   behaviourType: 1
   maxHealth: 250
@@ -27,3 +27,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 10
+  lvl_appears: {fileID: 11400000, guid: 03e042a0638e5f74d8479341094a85bd, type: 2}

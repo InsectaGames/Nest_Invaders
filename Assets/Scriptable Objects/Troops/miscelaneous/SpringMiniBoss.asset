@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpringMiniBoss
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -9
-  Name: Centipede
+  NameTroop: Centipede
   type: 9
   behaviourType: 0
   maxHealth: 2000
@@ -27,3 +27,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 10
+  lvl_appears: {fileID: 11400000, guid: 44fc952439a48a3489f5d7f76c1cdfe6, type: 2}

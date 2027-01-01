@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tank
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: 3
-  Name: TANK
+  NameTroop: Golem
   type: 5
   behaviourType: 0
   maxHealth: 300
@@ -29,3 +29,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 5
+  lvl_appears: {fileID: 0}

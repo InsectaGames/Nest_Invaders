@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_Thief
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: -3
-  Name: Dragonfly
+  NameTroop: Dragonfly
   type: 7
   behaviourType: 0
   maxHealth: 75
@@ -27,3 +27,4 @@ MonoBehaviour:
   capacity: []
   GatheringLevel: 0
   maxActiveTroops: 10
+  lvl_appears: {fileID: 11400000, guid: c3e568ad52417aa498e26bc7ce132656, type: 2}

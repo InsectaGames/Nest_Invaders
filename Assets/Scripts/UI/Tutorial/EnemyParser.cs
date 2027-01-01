@@ -8,7 +8,7 @@ using UnityEngine;
 public struct EnemyTextData
 {
     public string id;
-    public string name;
+    public string nameTroop;
     public string description;
     public bool isBoss;
 }
@@ -69,7 +69,7 @@ public class EnemyParser : MonoBehaviour
             {
                 id = fields[0],
                 isBoss = isBoss,
-                name = fields[2],
+                nameTroop = fields[2],
                 description = fields[3]
             };
 
@@ -126,7 +126,7 @@ public class EnemyParser : MonoBehaviour
     {
         foreach (EnemyTextData enemy in enemies)
         {
-            if (enemy.name.Equals(
+            if (enemy.nameTroop.Equals(
                 name,
                 StringComparison.OrdinalIgnoreCase))
             {

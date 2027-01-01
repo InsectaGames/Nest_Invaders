@@ -13,17 +13,20 @@ MonoBehaviour:
   m_Name: Gatherer
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: 1
-  Name: GATHERER
+  NameTroop: Slug
   type: 3
   behaviourType: 0
   maxHealth: 100
   speed: 2
   strength: 0
   attackReach: 0
-  chanceToDropSticks: 0
+  canDropCobwebs: 0
+  chanceToDropWebs: 0
+  chanceToDropMore: 0
   recursos:
   - res: 0
     cantidad: 1
   capacity: []
+  GatheringLevel: 0
   maxActiveTroops: 10
-  bhvRunner: {fileID: 0}
+  lvl_appears: {fileID: 0}

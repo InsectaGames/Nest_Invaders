@@ -1,7 +1,10 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+using BehaviourAPI.Core;
 
 [System.Serializable]
 public struct EnemyTutorial
@@ -9,9 +12,6 @@ public struct EnemyTutorial
     public TroopDefinition enemyTroop;
     public Sprite tutorialSprite;
     public EnemyTextData enemyTextData;
-
-
-    
 
     public void SetInfo(EnemyTextData info)
     {
@@ -21,19 +21,28 @@ public struct EnemyTutorial
 
 public class EnemyTutorialCanvas : MonoBehaviour
 {
+    private Animator _anim;
 
-
-    Animator _anim;
+    [Header("UI References")]
     [SerializeField] public Button but_continue;
     [SerializeField] public Image enemy_sprite;
+    [SerializeField] private TMP_Text enemy_name;
+    [SerializeField] private TMP_Text enemy_description;
+    [SerializeField] private TMP_Text ned_text;
 
+    [Header("Parser")]
     [SerializeField] public EnemyParser eP;
+
+    [Header("Enemy Tutorials")]
     [SerializeField] public EnemyTutorial[] enemyTutorials;
+
+
 
     private bool normalTutorialRunning;
     private bool enemyTutorialRunning;
-    private bool canContinue;
 
+    private bool animationFinished;
+    private bool continueRequested;
     public bool IsTutorialRunning => enemyTutorialRunning;
 
     [Header("Canvas")]
@@ -41,16 +50,28 @@ public class EnemyTutorialCanvas : MonoBehaviour
 
     private readonly HashSet<TroopDefinition> shownEnemyTutorials = new();
 
-
-    void Start()
+    private void Awake()
     {
         _anim = GetComponent<Animator>();
         eP = GetComponent<EnemyParser>();
-        graphicRaycaster.enabled = false;
 
+        if (_anim == null)
+            Debug.LogError("No se encuentra Animator.");
 
+        if (eP == null)
+            Debug.LogError("No se encuentra EnemyParser.");
+
+        if (graphicRaycaster != null)
+            graphicRaycaster.enabled = false;
     }
 
+    private void Start()
+    {
+        _anim.updateMode = AnimatorUpdateMode.UnscaledTime;
+
+        but_continue.onClick.AddListener(ContinueTutorial);
+        but_continue.interactable = false;
+    }
 
     #region ENEMY TUTORIAL
 
@@ -59,63 +80,111 @@ public class EnemyTutorialCanvas : MonoBehaviour
         if (troop == null || enemyTutorialRunning || normalTutorialRunning)
             return;
 
-        // Evitar mostrar varias veces el tutorial del mismo enemigo.
         if (shownEnemyTutorials.Contains(troop))
             return;
 
-        foreach (EnemyTutorial et in enemyTutorials)
+        for (int i = 0; i < enemyTutorials.Length; i++)
         {
+            EnemyTutorial et = enemyTutorials[i];
+
             if (et.enemyTroop != troop || et.tutorialSprite == null)
                 continue;
 
-            // Mostrar sprite para et.tutorialSprite.
             Debug.Log($"Mostrando tutorial de {troop}");
+
+            // Obtener información del parser.
+            EnemyTextData etd = eP.GetEnemy(troop.NameTroop);
+
+            Debug.Log(
+    $"[EnemyTutorial] Nombre: {etd.nameTroop} | " +
+    $"IsBoss: {etd.isBoss} | " +
+    $"Tropa: {troop.NameTroop}"
+);
+
+            // Actualizar el elemento original del array.
+            enemyTutorials[i].SetInfo(etd);
+
+
+
             shownEnemyTutorials.Add(troop);
 
-            EnemyTextData etd = eP.GetEnemy(troop.name);
-
-            et.SetInfo(etd);
+            // Preparar la información visual.
+            enemy_sprite.sprite = et.tutorialSprite;
+            enemy_name.text = etd.nameTroop;
+            enemy_description.text = etd.description;
 
             enemyTutorialRunning = true;
 
-            StartCoroutine(EnemyTutorialRoutine(et.tutorialSprite));
+            StartCoroutine(EnemyTutorialRoutine(etd.isBoss));
+
             return;
         }
     }
 
-    private IEnumerator EnemyTutorialRoutine(Sprite tutorialSprite)
+
+
+
+    private IEnumerator EnemyTutorialRoutine(bool isBoss)
     {
+
+        if (!isBoss)
+            yield return new WaitForSeconds(1f);
+
         float previousTimeScale = Time.timeScale;
 
-        // Preparar el único sprite del enemigo.
-        enemy_sprite.sprite = tutorialSprite;
+        animationFinished = false;
+        continueRequested = false;
+
         but_continue.interactable = false;
-        canContinue = false;
-
         graphicRaycaster.enabled = true;
-
-        // Mostrar el tutorial. CON ANIMACION
-        // SetButtonAlpha(1f);
 
         Time.timeScale = 0f;
 
-        but_continue.interactable = true;
-        canContinue = true;
+        Debug.Log($"[EnemyTutorial] Lanzando animación. Boss: {isBoss}");
 
-        // Esperar a que el jugador cierre el tutorial.
-        yield return new WaitUntil(() => !canContinue);
+        // Limpiar el trigger contrario para evitar conflictos.
+        _anim.ResetTrigger("enemy_shown");
+        _anim.ResetTrigger("boss_shown");
+
+        if (isBoss)
+            _anim.SetTrigger("boss_shown");
+        else
+            _anim.SetTrigger("enemy_shown");
+
+        yield return new WaitUntil(() => animationFinished);
+
+        yield return new WaitUntil(() => continueRequested);
 
         but_continue.interactable = false;
-
-        // Ocultar el tutorial.
-        // yield return FadeButton(0f);
-
         graphicRaycaster.enabled = false;
 
-        // Restaurar el tiempo anterior.
         Time.timeScale = previousTimeScale;
 
         enemyTutorialRunning = false;
+
+        // Desactivar visuales 
+        but_continue.gameObject.SetActive(false);
+        enemy_sprite.gameObject.SetActive(false);
+        enemy_name.gameObject.SetActive(false);
+        enemy_description.gameObject.SetActive(false);
+        ned_text.gameObject.SetActive(false);
+
+
+    }
+
+    public void ContinueTutorial()
+    {
+        if (!animationFinished || continueRequested)
+            return;
+
+        continueRequested = true;
+        but_continue.interactable = false;
+    }
+
+    public void OnTutorialAnimationFinished()
+    {
+        animationFinished = true;
+        but_continue.interactable = true;
     }
 
     #endregion

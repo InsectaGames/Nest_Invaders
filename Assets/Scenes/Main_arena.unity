@@ -2178,7 +2178,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1.1412964, y: 0.4859085}
+  m_AnchoredPosition: {x: -1.1412964, y: 0.48591614}
   m_SizeDelta: {x: -0.7440338, y: -0.04626465}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &667534451
@@ -2193,7 +2193,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 7deb2d46409aeb94e9bddbde86bdd2f9, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -3997,28 +3997,28 @@ MonoBehaviour:
     tutorialSprite: {fileID: -4184495242073472675, guid: a064394c973b9a7469f183269f913358, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
     tutorialSprite: {fileID: 1416692182866510589, guid: 8972b537b0d50dc4ba13acd60eabff59, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
     tutorialSprite: {fileID: -6011300190337364199, guid: 151496a4979317d43bbf2f3745f7528e, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 5eb00bf453c375f43bcda817a5926496, type: 2}
     tutorialSprite: {fileID: 21300000, guid: 38897fd39799afb4fbbd85b50ccf28f7, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   but: {fileID: 965545108}
@@ -6327,7 +6327,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6464,7 +6464,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6994,7 +6994,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1762245070}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1866713350}
+        m_TargetAssemblyTypeName: EnemyTutorialCanvas, Assembly-CSharp
+        m_MethodName: ContinueTutorial
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1866713344
 GameObject:
   m_ObjectHideFlags: 0
@@ -7007,8 +7019,8 @@ GameObject:
   - component: {fileID: 1866713347}
   - component: {fileID: 1866713346}
   - component: {fileID: 1866713345}
-  - component: {fileID: 1866713349}
   - component: {fileID: 1866713350}
+  - component: {fileID: 1866713352}
   - component: {fileID: 1866713351}
   m_Layer: 5
   m_Name: Enemy_tutorial_canvas
@@ -7100,18 +7112,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1866713349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866713344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bd33721a9215104c8da3233e34cf6eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyTextsParser
 --- !u!114 &1866713350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7126,37 +7126,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTutorialCanvas
   but_continue: {fileID: 1762245072}
   enemy_sprite: {fileID: 2030301254}
+  enemy_name: {fileID: 1521165767}
+  enemy_description: {fileID: 1581426358}
+  ned_text: {fileID: 1093569986}
   eP: {fileID: 0}
   enemyTutorials:
   - enemyTroop: {fileID: 11400000, guid: c4401d6c4d9d0114983f59b93539643a, type: 2}
     tutorialSprite: {fileID: -1910613804782674738, guid: a064394c973b9a7469f183269f913358, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 994c70ab7a57ca340b45c7490435f7c8, type: 2}
     tutorialSprite: {fileID: 1416692182866510589, guid: 8972b537b0d50dc4ba13acd60eabff59, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 29e7b4e17c995254bb82a76322a161dd, type: 2}
     tutorialSprite: {fileID: -4461336438069017002, guid: 151496a4979317d43bbf2f3745f7528e, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
   - enemyTroop: {fileID: 11400000, guid: 5eb00bf453c375f43bcda817a5926496, type: 2}
-    tutorialSprite: {fileID: -751343755424362975, guid: c41ccc22f0a149640a51e006d791b627, type: 3}
+    tutorialSprite: {fileID: 21300000, guid: c41ccc22f0a149640a51e006d791b627, type: 3}
     enemyTextData:
       id: 
-      name: 
+      nameTroop: 
       description: 
       isBoss: 0
-  graphicRaycaster: {fileID: 0}
+  graphicRaycaster: {fileID: 1866713345}
 --- !u!95 &1866713351
 Animator:
   serializedVersion: 7
@@ -7169,7 +7172,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 5e9da9b991067de4e94da3b5c7beddb7, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -7179,6 +7182,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1866713352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866713344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd33721a9215104c8da3233e34cf6eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyParser
+  enemyTextAsset: {fileID: 4900000, guid: c5c38015822796a4d98307c5c22d4733, type: 3}
+  enemies: []
 --- !u!1 &1869103537
 GameObject:
   m_ObjectHideFlags: 0

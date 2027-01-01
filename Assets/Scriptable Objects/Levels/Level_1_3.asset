@@ -88,4 +88,4 @@ MonoBehaviour:
   bossPrefab: {fileID: 1358891150988844776, guid: a40c50e7a69cd944393c7840f0a1f4a0, type: 3}
   _tutorial: 0
   _forcedTroop: 0
-  forcedFirstTroop: {fileID: 0}
+  forcedFirstTroop: {fileID: 11400000, guid: 5eb00bf453c375f43bcda817a5926496, type: 2}

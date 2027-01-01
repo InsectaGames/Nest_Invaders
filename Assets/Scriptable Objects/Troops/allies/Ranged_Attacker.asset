@@ -13,16 +13,20 @@ MonoBehaviour:
   m_Name: Ranged_Attacker
   m_EditorClassIdentifier: Assembly-CSharp::TroopDefinition
   ID: 2
-  Name: RANGED
+  NameTroop: Wasp
   type: 4
   behaviourType: 0
   maxHealth: 100
   speed: 3
   strength: 20
   attackReach: 5
-  chanceToDropSticks: 0
+  canDropCobwebs: 0
+  chanceToDropWebs: 0
+  chanceToDropMore: 0
   recursos:
   - res: 0
     cantidad: 3
   capacity: []
-  bhvRunner: {fileID: 0}
+  GatheringLevel: 0
+  maxActiveTroops: 10
+  lvl_appears: {fileID: 0}
