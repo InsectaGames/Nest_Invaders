@@ -22,14 +22,14 @@ public class AllyBase : BaseSystem
 
     [Header("Recursos necesarios para cada mejora y nivel")]
     private const int AttackLv1 = 1;
-    private const int AttackLv2 = 3;
-    private const int AttackLv3 = 5;
+    private const int AttackLv2 = 2;
+    private const int AttackLv3 = 3;
     private const int HealthLv1 = 1;
-    private const int HealthLv2 = 3;
-    private const int HealthLv3 = 5;
+    private const int HealthLv2 = 2;
+    private const int HealthLv3 = 3;
     private const int GatherLv1 = 1;
-    private const int GatherLv2 = 3;
-    private const int GatherLv3 = 5;
+    private const int GatherLv2 = 2;
+    private const int GatherLv3 = 3;
 
     // Esto tiene que ser público, no me lo toqueis.
     public int HealthLevelUpgrade = 0;

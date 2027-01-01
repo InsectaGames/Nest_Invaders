@@ -1272,8 +1272,8 @@ MonoBehaviour:
   but_cost_img: {fileID: 7140295741629148017}
   costs_img:
   - {fileID: -3853485057500843331, guid: 340cb07a358aa8c4cae7640e780d49f1, type: 3}
+  - {fileID: -7407960142281044472, guid: 5aedb2f4056083b4a9f76f64be4f051c, type: 3}
   - {fileID: 7170486434090829569, guid: 3dba336be09f5df4d8d1874102a3f8d8, type: 3}
-  - {fileID: 5089952848239012833, guid: b888ab9e4ba99ea45baf7ea19bb05a45, type: 3}
   lvl_text: {fileID: 3485851809216767278}
 --- !u!95 &7098218962901429658
 Animator:
