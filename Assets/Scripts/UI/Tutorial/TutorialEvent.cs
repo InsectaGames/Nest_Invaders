@@ -28,6 +28,10 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
     private ButtonCooldown buttonCooldown;
 
     public bool IsTutorialControlled => tutorialStarted && !TutorialFinished;
+
+    public bool CanInteractDuringTutorial =>
+    IsTutorialControlled && forcedByTutorial && !eventCompleted;
+
     private bool tutorialStarted;
 
     public bool TutorialFinished { get; private set; }
@@ -51,6 +55,14 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 
         // Guardar configuración original
         originalInteractable = button.interactable;
+
+
+        if (LevelSession.SelectedLevel != null &&
+    LevelSession.SelectedLevel._tutorial)
+        {
+            tutorialStarted = true;
+            button.interactable = false;
+        }
 
         targetGraphic = button.targetGraphic != null ? button.targetGraphic : button.image;
 
@@ -87,16 +99,11 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 
     public void UpdateObserver(GameEvent<int> data)
     {
-        if (data.logicEvent != LogicEvent.TUTORIAL_STEP_CHANGED && data.logicEvent != LogicEvent.TUTORIAL_FINISHED)
-            return;
-
-
-        if(data.logicEvent == LogicEvent.TUTORIAL_FINISHED){
-
+        if (data.logicEvent == LogicEvent.TUTORIAL_FINISHED)
+        {
             tutorialStarted = false;
             TutorialFinished = true;
             forcedByTutorial = false;
-            eventCompleted = true;
 
             StopHighlight();
 
@@ -106,8 +113,10 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
                 button.interactable = originalInteractable;
 
             return;
-        
         }
+
+        if (data.logicEvent != LogicEvent.TUTORIAL_STEP_CHANGED)
+            return;
 
         // -1 significa que ningún botón está siendo forzado.
         if (data.data == -1)
@@ -115,6 +124,9 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
             RestoreButton();
             return;
         }
+
+        // Desde este momento, el tutorial controla todos los botones.
+        tutorialStarted = true;
 
         if (data.data == TutorialStep)
         {
@@ -128,12 +140,19 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 
     private void EnableTutorialForced()
     {
+        if (eventCompleted)
+        {
+            button.interactable = false;
+            return;
+        }
 
         tutorialStarted = true;
-
         forcedByTutorial = true;
 
-        button.interactable = true;
+        if (buttonCooldown != null)
+            buttonCooldown.RefreshButtonState();
+        else
+            button.interactable = true;
 
         StopHighlight();
 
@@ -151,16 +170,18 @@ public class TutorialEvent : ASubject<GameEvent<int>>, IObserver<GameEvent<int>>
 
     private void RestoreButton()
     {
-        tutorialStarted = false;
         forcedByTutorial = false;
 
         StopHighlight();
 
-        // Los botones que ya completaron su evento
-        // permanecen desactivados.
-        button.interactable = originalInteractable && !eventCompleted;
-    }
+        if (tutorialStarted && !TutorialFinished)
+        {
+            button.interactable = false;
+            return;
+        }
 
+        button.interactable = originalInteractable;
+    }
     private void StopHighlight()
     {
         if (highlightCoroutine != null)

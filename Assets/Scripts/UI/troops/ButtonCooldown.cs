@@ -177,7 +177,7 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
         troopImg.color = Color.white;
         button.image.color = Color.white;
         cost_text.color = Color.white;
-        button.interactable = true;
+        RefreshButtonState();
         yield return null;
         notEnoughCoroutine = null;
     }
@@ -187,15 +187,17 @@ public class ButtonCooldown : MonoBehaviour, IObserver<GameEvent<int>>, IObserve
         if (button == null)
             return;
 
-        if (tutorialEvent != null && !tutorialEvent.TutorialFinished)
+        // Si el tutorial está realmente en marcha,
+        // tiene prioridad sobre el cooldown.
+        if (tutorialEvent != null && tutorialEvent.IsTutorialControlled)
         {
-            if (tutorialEvent.IsTutorialControlled || tutorialEvent.EventCompleted)
-            {
-                button.interactable = false;
-                return;
-            }
+            button.interactable =
+                tutorialEvent.CanInteractDuringTutorial && !isOnCooldown;
+
+            return;
         }
 
+        // Gameplay normal o tutorial finalizado.
         button.interactable = !isOnCooldown;
     }
 
